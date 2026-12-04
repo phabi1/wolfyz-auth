@@ -1,5 +1,5 @@
 parameters:
-    level: 5
+    level: 6
     paths:
         - src
     bootstrapFiles:
@@ -7,3 +7,8 @@ parameters:
     # Their values depend on the environment: don't let PHPStan assume them.
     dynamicConstantNames:
         - APP_ENV
+
+# Errors found when raising to level 6, to be fixed progressively: once one
+# is fixed, regenerate with "vendor/bin/phpstan analyse --generate-baseline".
+includes:
+    - phpstan-baseline.neon
