@@ -31,9 +31,6 @@ class ProfileControllerTest extends UserTestCase
         if (!defined('APP_ENV')) {
             define('APP_ENV', 'development');
         }
-        $this->db->getHandler()->execute('CREATE TABLE auth_user_token (
-            id TEXT PRIMARY KEY, user_id TEXT, token_type TEXT, token TEXT UNIQUE, expires_at DATETIME
-        )');
         $this->db->getHandler()->execute('CREATE TABLE auth_user_otp (
             user_id TEXT PRIMARY KEY, secret TEXT NOT NULL, enabled_at DATETIME NOT NULL,
             last_step INTEGER NULL, failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until DATETIME NULL

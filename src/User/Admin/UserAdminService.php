@@ -2,6 +2,7 @@
 
 namespace App\User\Admin;
 
+use App\Auth\Email\EmailVerificationService;
 use App\Core\Db\Db;
 use App\Core\Entity\EntityManager;
 use App\Core\Entity\EntityRepositoryInterface;
@@ -154,6 +155,11 @@ class UserAdminService
                 $this->roles->setUserRoles($id, $roleIds);
             }
             if (isset($values['email']) && $values['email'] !== $current->email) {
+                // Verification links sent to the former address must not verify the new one.
+                $this->db->delete('auth_user_token', $this->db->expr()->and([
+                    $this->db->expr()->eq('user_id', $id),
+                    $this->db->expr()->eq('token_type', EmailVerificationService::SUBJECT),
+                ]));
                 $this->db->update(
                     'auth_user_provider',
                     ['value' => $values['email']],

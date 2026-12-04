@@ -22,6 +22,8 @@ session-based login page) is hand-written under [`src/`](src).
 | GET/POST | `/signin`                              | Login form                            |
 | GET/POST | `/signin/otp`                          | Second sign-in step (OTP code)        |
 | GET/POST | `/profile/edit`                         | Edit own first name, last name, email |
+| GET    | `/auth/email/verify`                    | Email verification link target         |
+| POST   | `/profile/email/verification`           | Send the verification email again      |
 | GET/POST | `/profile/password`                     | Change own password (current required) |
 | GET/POST | `/profile/otp`                         | Two-factor authentication settings    |
 | GET/POST | `/auth/password/forgot`               | Request a password reset link         |

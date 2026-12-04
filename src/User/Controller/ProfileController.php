@@ -16,6 +16,10 @@ class ProfileController extends AbstractController
     /** One-time message shown on the profile page after a redirect. */
     private const FLASH = 'profile_flash';
     private const EDITABLE_FIELDS = ['firstname', 'lastname', 'email'];
+    /** When the last verification email was sent from this session. */
+    private const VERIFICATION_SENT_AT = 'email_verification_sent_at';
+    /** Seconds between two verification emails asked from the profile. */
+    private const VERIFICATION_RESEND_DELAY = 60;
 
     public function indexAction(Request $request): Response
     {
@@ -38,6 +42,7 @@ class ProfileController extends AbstractController
 
         return $this->render('user/profile/index', [
             'message' => is_string($message) ? $message : '',
+            'csrf' => $this->csrfToken()->generate(),
             'user' => $user,
             'roles' => array_column($this->getService('user.roles')->rolesForUsers([$userId], true)[$userId] ?? [], 'label'),
             'otpEnabled' => $this->getService('auth.otp')->isEnabled($userId),
@@ -98,7 +103,11 @@ class ProfileController extends AbstractController
                 try {
                     // System call (null actor): the user only changes their own whitelisted fields.
                     $this->getService('user.admin')->update($userId, $values, null);
-                    $this->getService('session')->set(self::FLASH, $this->translate('Your information has been updated.'));
+                    $message = $this->translate('Your information has been updated.');
+                    if ($emailChanged) {
+                        $message .= ' ' . $this->verificationMessage($this->sendVerificationLink($userId), $values['email']);
+                    }
+                    $this->getService('session')->set(self::FLASH, $message);
 
                     return $this->redirectToRoute('user-profile');
                 } catch (UserValidationException $exception) {
@@ -113,6 +122,51 @@ class ProfileController extends AbstractController
         return new Response($this->getService('view')->render('user/profile/edit', $data), $status, [
             'Cache-Control' => 'no-store',
         ]);
+    }
+
+    /** POST: emails a new verification link to the user's unverified address. */
+    public function emailVerificationAction(Request $request): Response
+    {
+        $authenticationService = $this->getService('auth.authentication');
+        if (!$authenticationService->isLoggedIn()) {
+            return new RedirectResponse('/signin');
+        }
+        if ($request->method !== 'POST') {
+            return new Response('', 405, ['Allow' => 'POST']);
+        }
+        $userId = $authenticationService->getIdentity()->getId();
+        $session = $this->getService('session');
+        $user = $this->getService('entity.manager')->getRepository('user')->findById($userId);
+
+        if (!$this->csrfToken()->validate((string) ($request->body->get('csrf') ?? ''))) {
+            $message = $this->translate('Your session has expired. Please try again.');
+        } elseif ($user === null || $user->email_verified) {
+            return $this->redirectToRoute('user-profile');
+        } elseif (time() - (int) $session->get(self::VERIFICATION_SENT_AT, 0) < self::VERIFICATION_RESEND_DELAY) {
+            $message = $this->translate('A verification email was just sent. Please wait a minute before asking again.');
+        } else {
+            $message = $this->verificationMessage($this->sendVerificationLink($userId), $user->email);
+        }
+        $session->set(self::FLASH, $message);
+
+        return $this->redirectToRoute('user-profile');
+    }
+
+    private function sendVerificationLink(string $userId): bool
+    {
+        $sent = $this->getService('auth.email-verification')->sendLink($userId);
+        if ($sent) {
+            $this->getService('session')->set(self::VERIFICATION_SENT_AT, time());
+        }
+
+        return $sent;
+    }
+
+    private function verificationMessage(bool $sent, string $email): string
+    {
+        return $sent
+            ? $this->translate('A verification link has been sent to {email}.', ['email' => $email])
+            : $this->translate('The verification email could not be sent. Please try again later from your profile.');
     }
 
     /**

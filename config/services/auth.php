@@ -13,6 +13,14 @@ return [
         'class' => App\Auth\Password\PasswordChangedNotifier::class,
         'arguments' => ['@mailer', '!base_url'],
     ],
+    'auth.email-verification' => [
+        'class' => App\Auth\Email\EmailVerificationService::class,
+        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url'],
+    ],
+    'auth.controller.email' => [
+        'class' => App\Auth\Controller\EmailController::class,
+        'tags' => [['name' => 'controller', 'value' => 'auth.email']],
+    ],
     'auth.controller.password' => [
         'class' => App\Auth\Controller\PasswordController::class,
         'tags' => [['name' => 'controller', 'value' => 'auth.password']],

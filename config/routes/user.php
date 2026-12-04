@@ -13,6 +13,12 @@ return [
         'controller' => 'user.profile',
         'action' => 'edit',
     ],
+    'user-profile-email-verification' => [
+        'type' => 'literal',
+        'path' => '/profile/email/verification',
+        'controller' => 'user.profile',
+        'action' => 'emailVerification',
+    ],
     'user-profile-password' => [
         'type' => 'literal',
         'path' => '/profile/password',

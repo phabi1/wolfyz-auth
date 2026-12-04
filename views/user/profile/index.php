@@ -25,6 +25,10 @@ $this->layout()->startBlock('content');
                 <span class="ml-1 rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800"><?php echo $this->translate('verified'); ?></span>
             <?php else: ?>
                 <span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800"><?php echo $this->translate('not verified'); ?></span>
+                <form method="post" action="<?php echo $this->route('user-profile-email-verification'); ?>" class="mt-1">
+                    <input type="hidden" name="csrf" value="<?php echo $e($csrf); ?>">
+                    <button type="submit" class="cursor-pointer text-xs text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Send the verification email again'); ?></button>
+                </form>
             <?php endif; ?>
         </dd>
 
