@@ -21,12 +21,7 @@ final class Language
     /** The language when there is no session to keep it. */
     private ?string $current = null;
 
-    /**
-     * @param \Closure(bool $start): ?Session|null $session gives the session: with
-     *        false, only when one is already open (null otherwise), so that
-     *        reading the language never starts one; with true, opening it
-     */
-    public function __construct(?string $default = null, private readonly ?\Closure $session = null)
+    public function __construct(?string $default = null, private readonly ?Session $session = null)
     {
         $default = $default !== null && $default !== '' ? $default : self::DEFAULT;
         self::check($default);
@@ -35,7 +30,7 @@ final class Language
 
     public function get(): string
     {
-        $stored = $this->session(false)?->get(self::SESSION_KEY);
+        $stored = $this->session?->get(self::SESSION_KEY);
         if (is_string($stored) && self::isTag($stored)) {
             return $stored;
         }
@@ -48,18 +43,13 @@ final class Language
     {
         self::check($code);
         $this->current = $code;
-        $this->session(true)?->set(self::SESSION_KEY, $code);
+        $this->session?->set(self::SESSION_KEY, $code);
     }
 
     /** The current language, for the "lang" global view variable. */
     public function __invoke(): string
     {
         return $this->get();
-    }
-
-    private function session(bool $start): ?Session
-    {
-        return $this->session !== null ? ($this->session)($start) : null;
     }
 
     private static function isTag(string $code): bool

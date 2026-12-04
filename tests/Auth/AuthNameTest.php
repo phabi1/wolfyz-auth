@@ -8,6 +8,7 @@ use App\Auth\Otp\OtpService;
 use App\Core\Config\Parameters;
 use App\Core\Db\Db;
 use App\Core\Di\Container;
+use App\Core\Session\Session;
 use App\Core\Entity\EntityManager;
 use App\Core\Entity\EntityRepositoryInterface;
 use App\Core\Entity\Definition\Definition;
@@ -115,7 +116,10 @@ final class AuthNameTest extends TestCase
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/user.php',
             require APP_DIR . '/config/services/auth.php',
-            ['parameters' => ['factory' => fn () => new Parameters($parameters)]],
+            [
+                'parameters' => ['factory' => fn () => new Parameters($parameters)],
+                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+            ],
         ));
     }
 

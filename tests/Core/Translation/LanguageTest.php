@@ -2,10 +2,8 @@
 
 namespace App\Tests\Core\Translation;
 
-use App\Core\Di\Container;
 use App\Core\Session\Session;
 use App\Core\Translation\Language;
-use App\Core\Translation\LanguageFactory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -31,30 +29,20 @@ final class LanguageTest extends TestCase
     public function testKeepsTheLanguageInTheSession(): void
     {
         $session = $this->session();
-        $language = new Language('fr', fn (bool $start) => $session);
+        $language = new Language('fr', $session);
 
         $language->set('en');
         self::assertSame('en', $session->get(Language::SESSION_KEY));
 
         // The next request: a new service, the same session.
-        self::assertSame('en', (new Language('fr', fn (bool $start) => $session))->get());
+        self::assertSame('en', (new Language('fr', $session))->get());
     }
 
-    public function testReadingDoesNotStartASession(): void
+    public function testWithoutASessionKeepsItForTheRequest(): void
     {
-        $session = $this->session();
-        $starts = [];
-        $language = new Language('fr', function (bool $start) use ($session, &$starts): ?Session {
-            $starts[] = $start;
-
-            return $start ? $session : null; // no session open yet
-        });
-
-        self::assertSame('fr', $language->get());
+        $language = new Language('fr');
         $language->set('de');
-        self::assertSame([false, true], $starts);
-        self::assertSame('de', $session->get(Language::SESSION_KEY));
-        // Kept for this request even though the session is not readable yet.
+
         self::assertSame('de', $language->get());
     }
 
@@ -63,17 +51,7 @@ final class LanguageTest extends TestCase
         $session = $this->session();
         $session->set(Language::SESSION_KEY, '"><script>');
 
-        self::assertSame('fr', (new Language('fr', fn (bool $start) => $session))->get());
-    }
-
-    public function testTheFactoryOnlyReadsAnOpenSession(): void
-    {
-        // No PHP session is open in the tests: reading must not fetch (start) it.
-        $container = $this->createMock(Container::class);
-        $container->method('has')->with('session')->willReturn(true);
-        $container->expects(self::never())->method('get');
-
-        self::assertSame('it', LanguageFactory::create('it', $container)->get());
+        self::assertSame('fr', (new Language('fr', $session))->get());
     }
 
     public static function invalidTags(): array

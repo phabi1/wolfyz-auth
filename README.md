@@ -378,11 +378,9 @@ php vendor/bin/phpunit --bootstrap vendor/autoload.php --do-not-cache-result tes
 ### Language
 
 The `language` service (`App\Core\Translation\Language`) holds the current
-language: `get()`, `set('en')`. `set()` keeps it in the session (key
-`language`), so it lasts for the visitor's next requests; `get()` reads it
-there only when a session is already open (a page's), so that an API request
-sending an email does not start one. Without one, it is the `language`
-parameter (`APP_LANGUAGE`, `fr` when unset). It gives the `<html lang>` of the pages and HTML emails
+language: `get()`, `set('en')`. It is kept in the `session` service
+(key `language`), so it lasts for the visitor's next requests; until it is
+set, it is the `language` parameter (`APP_LANGUAGE`, `fr` when unset). It gives the `<html lang>` of the pages and HTML emails
 (the `$lang` view variable; a page's `lang` block still wins) and the
 `Content-Language` header of every email, text part included (the mailer's
 `lang` option wins for one email) and the translations' catalogue.

@@ -92,8 +92,8 @@ return [
     // The current language, kept in the session: $lang in the views,
     // Content-Language of the emails, translations.
     'language' => [
-        'factory' => [\App\Core\Translation\LanguageFactory::class, 'create'],
-        'arguments' => ['!language', 'self'],
+        'class' => \App\Core\Translation\Language::class,
+        'arguments' => ['!language', '@session'],
         'tags' => [['name' => 'view.global', 'value' => 'lang']],
     ],
     'translator' => [

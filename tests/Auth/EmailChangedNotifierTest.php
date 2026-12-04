@@ -6,6 +6,7 @@ use App\Auth\Email\ClubContact;
 use App\Auth\Email\EmailChangedNotifier;
 use App\Core\Config\Parameters;
 use App\Core\Di\Container;
+use App\Core\Session\Session;
 use App\Core\Mail\Mailer;
 use PHPMailer\PHPMailer\Exception as MailException;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -84,7 +85,10 @@ class EmailChangedNotifierTest extends TestCase
         $view = (new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/auth.php',
-            ['parameters' => ['factory' => fn () => new Parameters()]],
+            [
+                'parameters' => ['factory' => fn () => new Parameters()],
+                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+            ],
         )))->get('view');
         $variables = ['formerEmail' => 'old@example.com', 'newEmail' => 'new+<b>@example.com', 'date' => '04/12/2026', 'time' => '10:30', 'contactEmail' => 'contact@club.example'];
 
