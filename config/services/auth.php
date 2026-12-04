@@ -19,7 +19,7 @@ return [
     ],
     'auth.email-verification' => [
         'class' => App\Auth\Email\EmailVerificationService::class,
-        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url'],
+        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.club-contact'],
     ],
     'auth.email-changed-notifier' => [
         'class' => App\Auth\Email\EmailChangedNotifier::class,

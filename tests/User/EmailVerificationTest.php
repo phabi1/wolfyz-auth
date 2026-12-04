@@ -56,15 +56,18 @@ class EmailVerificationTest extends UserTestCase
     {
         $this->mailer = $this->createMock(Mailer::class);
         $this->mailer->method('isConfigured')->willReturnCallback(fn () => $this->mailConfigured);
-        $this->mailer->method('sendMail')->willReturnCallback(function (string $to, string $template, array $variables): bool {
+        $this->mailer->method('sendMail')->willReturnCallback(function (string $to, string $template, array $variables, array $options = []): bool {
             self::assertSame('auth/email/verify', $template);
-            $this->sent[] = ['to' => $to, 'url' => $variables['url']];
+            $this->sent[] = ['to' => $to, 'url' => $variables['url'], 'contactEmail' => $variables['contactEmail'], 'options' => $options];
             return true;
         });
 
         return [
             'mailer' => ['factory' => fn () => $this->mailer],
-            'parameters' => ['factory' => fn () => new Parameters(['base_url' => 'https://auth.example.com/'])],
+            'parameters' => ['factory' => fn () => new Parameters([
+                'base_url' => 'https://auth.example.com/',
+                'contact' => ['email' => 'contact@club.example'],
+            ])],
         ];
     }
 
@@ -99,6 +102,25 @@ class EmailVerificationTest extends UserTestCase
         self::assertSame('user-123', $this->service()->verify($this->token()));
         self::assertTrue($this->user()->email_verified);
         self::assertNull($this->service()->verify($this->token()), 'Single use.');
+    }
+
+    public function testTheEmailGivesTheClubContact(): void
+    {
+        $this->service()->sendLink('user-123');
+        self::assertSame('contact@club.example', $this->sent[0]['contactEmail']);
+        self::assertSame(['reply_to' => ['email' => 'contact@club.example']], $this->sent[0]['options']);
+
+        $view = $this->container->get('view');
+        $variables = ['email' => 'new@example.com', 'url' => 'https://auth.example.com/auth/email/verify?token=abc', 'contactEmail' => 'contact@club.example'];
+        self::assertSame('Confirmez votre adresse e-mail', trim($view->render('mails/auth/email/verify.subject', $variables)));
+        $html = $view->render('mails/auth/email/verify.html', $variables);
+        self::assertStringContainsString('href="https://auth.example.com/auth/email/verify?token=abc"', $html);
+        self::assertStringContainsString('<a href="mailto:contact@club.example">contact@club.example</a>', $html);
+        self::assertStringContainsString("Si vous avez besoin d'aide, contactez le club à contact@club.example.", $view->render('mails/auth/email/verify.text', $variables));
+
+        $withoutContact = ['contactEmail' => null] + $variables;
+        self::assertStringNotContainsString('contactez le club', $view->render('mails/auth/email/verify.text', $withoutContact));
+        self::assertStringNotContainsString('mailto', $view->render('mails/auth/email/verify.html', $withoutContact));
     }
 
     public function testANewLinkRevokesThePreviousOnes(): void

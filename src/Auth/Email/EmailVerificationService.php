@@ -28,6 +28,7 @@ class EmailVerificationService
         private readonly TokenService $tokens,
         private readonly Mailer $mailer,
         private readonly string $baseUrl,
+        private readonly ?ClubContact $contact = null,
     ) {
         $users = $entityManager->getRepository('user');
         if (!$users instanceof UserRepositoryInterface) {
@@ -54,7 +55,11 @@ class EmailVerificationService
         $token = $this->tokens->generateToken($userId, self::SUBJECT, self::TTL);
         $url = rtrim($this->baseUrl, '/') . '/auth/email/verify?token=' . rawurlencode($token);
         try {
-            $sent = $this->mailer->sendMail($user->email, 'auth/email/verify', ['email' => $user->email, 'url' => $url]);
+            $sent = $this->mailer->sendMail($user->email, 'auth/email/verify', [
+                'email' => $user->email,
+                'url' => $url,
+                'contactEmail' => $this->contact?->email(),
+            ], $this->contact?->replyToOptions() ?? []);
         } catch (\Throwable $exception) {
             error_log(sprintf('Email verification link not sent: %s', $exception->getMessage()));
             $sent = false;
