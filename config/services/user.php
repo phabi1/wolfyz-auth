@@ -29,7 +29,7 @@ return [
     ],
     'user.admin' => [
         'class' => App\User\Admin\UserAdminService::class,
-        'arguments' => ['@entity.manager', '@user.roles'],
+        'arguments' => ['@entity.manager', '@user.roles', '@auth.email-changed-notifier'],
     ],
     'user.api.guard' => [
         'class' => App\User\Api\UserApiGuard::class,

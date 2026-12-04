@@ -2,6 +2,7 @@
 
 namespace App\User\Admin;
 
+use App\Auth\Email\EmailChangedNotifier;
 use App\Auth\Email\EmailVerificationService;
 use App\Core\Db\Db;
 use App\Core\Entity\EntityManager;
@@ -38,8 +39,11 @@ class UserAdminService
     private readonly EntityRepositoryInterface $userProviders;
     private readonly Db $db;
 
-    public function __construct(EntityManager $entityManager, private readonly RoleService $roles)
-    {
+    public function __construct(
+        EntityManager $entityManager,
+        private readonly RoleService $roles,
+        private readonly ?EmailChangedNotifier $emailChangedNotifier = null,
+    ) {
         $users = $entityManager->getRepository('user');
         if (!$users instanceof UserRepository) {
             throw new \RuntimeException('The "user" repository must be an instance of ' . UserRepository::class . '.');
@@ -176,6 +180,10 @@ class UserAdminService
         } catch (\Throwable $e) {
             $this->users->rollback();
             throw $e;
+        }
+        // Once committed only: the notice must describe a change that happened.
+        if (isset($values['email']) && $values['email'] !== $current->email) {
+            $this->emailChangedNotifier?->notify($current->email, $values['email']);
         }
 
         return $this->serializeWithRoles($user);

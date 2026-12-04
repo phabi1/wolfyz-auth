@@ -118,8 +118,38 @@ class UserAdminServiceTest extends UserTestCase
     {
         $this->create(['email' => 'other@example.com']);
         $user = $this->create();
+        $this->emailChangedNotifier->expects(self::never())->method('notify');
         $this->expectException(UserValidationException::class);
         $this->service->update($user['id'], ['email' => 'other@example.com']);
+    }
+
+    public function testAnEmailChangeNotifiesTheFormerAddress(): void
+    {
+        $user = $this->create();
+        $this->emailChangedNotifier->expects(self::once())->method('notify')
+            ->with('jane@example.com', 'jane.smith@example.com');
+        $this->service->update($user['id'], ['email' => 'jane.smith@example.com']);
+    }
+
+    public function testNoNoticeWhenTheEmailDoesNotChange(): void
+    {
+        $user = $this->create();
+        $this->emailChangedNotifier->expects(self::never())->method('notify');
+        $this->service->update($user['id'], ['email' => 'jane@example.com', 'lastname' => 'Smith']);
+        $this->service->update($user['id'], ['firstname' => 'Janet']);
+    }
+
+    public function testNoNoticeWhenTheUpdateFails(): void
+    {
+        $user = $this->create();
+        $this->db->getHandler()->execute('CREATE TRIGGER fail_update BEFORE UPDATE ON auth_user BEGIN SELECT RAISE(ABORT, \'Database unavailable\'); END');
+        $this->emailChangedNotifier->expects(self::never())->method('notify');
+        try {
+            $this->service->update($user['id'], ['email' => 'jane.smith@example.com']);
+            self::fail('The database failure should propagate.');
+        } catch (\App\Core\Db\Exception\DbException) {
+        }
+        self::assertSame('jane@example.com', $this->db->value('SELECT email FROM auth_user'));
     }
 
     public function testAdministratorCannotChangeOwnRolesOrDeleteThemselves(): void

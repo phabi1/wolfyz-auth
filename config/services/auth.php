@@ -17,6 +17,10 @@ return [
         'class' => App\Auth\Email\EmailVerificationService::class,
         'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url'],
     ],
+    'auth.email-changed-notifier' => [
+        'class' => App\Auth\Email\EmailChangedNotifier::class,
+        'arguments' => ['@mailer'],
+    ],
     'auth.controller.email' => [
         'class' => App\Auth\Controller\EmailController::class,
         'tags' => [['name' => 'controller', 'value' => 'auth.email']],

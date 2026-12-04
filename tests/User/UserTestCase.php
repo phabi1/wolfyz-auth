@@ -6,7 +6,9 @@ use App\Core\Db\Db;
 use App\Core\Db\Handler\PdoHandler;
 use App\Core\Di\Container;
 use App\Core\Entity\EntityDefinition;
+use App\Auth\Email\EmailChangedNotifier;
 use App\Core\Mail\Mailer;
+use PHPUnit\Framework\MockObject\MockObject;
 use App\Core\Session\Session;
 use PHPUnit\Framework\TestCase;
 
@@ -18,6 +20,7 @@ abstract class UserTestCase extends TestCase
 {
     protected Db $db;
     protected Container $container;
+    protected EmailChangedNotifier&MockObject $emailChangedNotifier;
 
     protected function setUp(): void
     {
@@ -51,6 +54,7 @@ abstract class UserTestCase extends TestCase
             $handler->execute($sql);
         }
         $this->db = new Db($handler);
+        $this->emailChangedNotifier = $this->createMock(EmailChangedNotifier::class);
 
         $definitions = new EntityDefinition();
         foreach (array_merge(
@@ -69,6 +73,7 @@ abstract class UserTestCase extends TestCase
                 'session' => ['factory' => fn () => $this->session()],
                 // Never the real mailer: with the development configuration it would send.
                 'mailer' => ['factory' => fn () => $this->createMock(Mailer::class)],
+                'auth.email-changed-notifier' => ['factory' => fn () => $this->emailChangedNotifier],
             ],
             $this->services(),
         ));

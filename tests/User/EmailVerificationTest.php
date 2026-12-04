@@ -156,6 +156,7 @@ class EmailVerificationTest extends UserTestCase
     {
         $this->container->get('entity.manager')->getRepository('user')->update('user-123', ['email_verified' => true]);
         $this->authData['user_id'] = 'user-123';
+        $this->emailChangedNotifier->expects(self::once())->method('notify')->with('new@example.com', 'changed@example.com');
         $this->profileController()->editAction(Request::fromGlobals());
         $_SERVER['REQUEST_METHOD'] = 'POST';
         $_POST = ['csrf' => $this->sessionData['csrf_token'], 'firstname' => 'Jane', 'lastname' => 'Doe',
