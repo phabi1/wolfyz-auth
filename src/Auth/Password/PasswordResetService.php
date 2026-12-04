@@ -18,7 +18,13 @@ class PasswordResetService
     public const TTL = 3600;
 
 
-    public function __construct(EntityManager $entityManager, private TokenService $tokens, private Mailer $mailer, string $baseUrl)
+    public function __construct(
+        EntityManager $entityManager,
+        private TokenService $tokens,
+        private Mailer $mailer,
+        string $baseUrl,
+        private ?PasswordChangedNotifier $changedNotifier = null,
+    )
     {
         $this->baseUrl = $baseUrl;
         $userRepository = $entityManager->getRepository('user');
@@ -69,7 +75,8 @@ class PasswordResetService
         $this->userRepository->beginTransaction();
         try {
             $userId = $this->tokens->consumeToken($token, self::SUBJECT);
-            if ($userId === null || $this->userRepository->findById($userId) === null) {
+            $user = $userId === null ? null : $this->userRepository->findById($userId);
+            if ($user === null) {
                 $this->userRepository->rollback();
                 return false;
             }
@@ -80,6 +87,8 @@ class PasswordResetService
             $this->userRepository->rollback();
             throw $exception;
         }
+        // Once committed only: the alert must describe a change that happened.
+        $this->changedNotifier?->notify($user->email);
 
         return true;
     }

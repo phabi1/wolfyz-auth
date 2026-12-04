@@ -7,7 +7,7 @@ return [
     ],
     'auth.password-reset' => [
         'class' => App\Auth\Password\PasswordResetService::class,
-        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url'],
+        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.password-changed-notifier'],
     ],
     'auth.password-changed-notifier' => [
         'class' => App\Auth\Password\PasswordChangedNotifier::class,
