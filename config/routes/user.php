@@ -7,6 +7,12 @@ return [
         'controller' => 'user.profile',
         'action' => 'index',
     ],
+    'user-profile-otp' => [
+        'type' => 'literal',
+        'path' => '/profile/otp',
+        'controller' => 'user.profile',
+        'action' => 'otp',
+    ],
     'user-api-collection' => [
         'type' => 'literal',
         'path' => '/api/users',

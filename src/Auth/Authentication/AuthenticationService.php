@@ -65,6 +65,15 @@ class AuthenticationService
         return new AuthenticationResult(true, $user);
     }
 
+    /** Re-authentication of a signed-in user before a sensitive change. */
+    public function verifyPassword(string $userId, string $password): bool
+    {
+        $user = $this->userRepository->findById($userId);
+
+        return $user !== null && $user->password_hash !== null
+            && $this->passwordEncoder->verify($password, $user->password_hash);
+    }
+
     public function login(string $userId, $type = 'local', array $data = []): void
     {
         $authBag = $this->getAuthBag();

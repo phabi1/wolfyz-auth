@@ -11,6 +11,10 @@ use App\Core\Mvc\Controller\AbstractController;
 
 class SignController extends AbstractController
 {
+    private const OTP_PENDING = 'otp_pending';
+    /** Time allowed to type the OTP code once the password is checked. */
+    private const OTP_PENDING_TTL = 300;
+
     public function signinAction(Request $request): Response
     {
         if ($this->checkIsAlreadyLoggedIn()) {
@@ -34,6 +38,15 @@ class SignController extends AbstractController
             $res = $authenticationService->validate($email, $password);
 
             if ($res->valid) {
+                if ($this->getService('auth.otp')->isEnabled($res->user->id)) {
+                    // Password checked: the second factor is still required.
+                    $this->getService('session')->set(self::OTP_PENDING, [
+                        'user_id' => $res->user->id,
+                        'expires_at' => time() + self::OTP_PENDING_TTL,
+                    ]);
+
+                    return $this->redirectToRoute('auth-signin-otp');
+                }
                 $authenticationService->login($res->user->id);
 
                 return new RedirectResponse($this->redirectTarget());
@@ -43,6 +56,49 @@ class SignController extends AbstractController
         }
 
         return $this->render('auth/signin', $data);
+    }
+
+    public function otpAction(Request $request): Response
+    {
+        if ($this->checkIsAlreadyLoggedIn()) {
+            return new RedirectResponse($this->redirectTarget());
+        }
+
+        $session = $this->getService('session');
+        $pending = $session->get(self::OTP_PENDING);
+        if (!is_array($pending) || ($pending['expires_at'] ?? 0) < time()) {
+            $session->remove(self::OTP_PENDING);
+
+            return $this->redirectToRoute('auth-signin');
+        }
+
+        $data = ['error' => '', 'csrf' => $this->csrfToken()->generate()];
+        if ($request->method === 'POST') {
+            $csrf = (string) ($request->body->get('csrf') ?? '');
+            $code = $request->body->get('code');
+            $code = is_string($code) ? $code : '';
+            $otp = $this->getService('auth.otp');
+            $userId = $pending['user_id'];
+
+            if (!$this->csrfToken()->validate($csrf)) {
+                $data['error'] = $this->translate('Invalid CSRF token.');
+            } elseif ($otp->isLocked($userId)) {
+                $data['error'] = $this->translate('Too many invalid codes. Please try again in a few minutes.');
+            } elseif ($otp->verify($userId, $code)) {
+                $session->remove(self::OTP_PENDING);
+                $this->getService('auth.authentication')->login($userId, 'local', ['mfa' => 'otp']);
+
+                return new RedirectResponse($this->redirectTarget());
+            } elseif ($otp->isLocked($userId)) {
+                $data['error'] = $this->translate('Too many invalid codes. Please try again in a few minutes.');
+            } else {
+                $data['error'] = $this->translate('Invalid code.');
+            }
+        }
+
+        return new Response($this->getService('view')->render('auth/signin-otp', $data), 200, [
+            'Cache-Control' => 'no-store',
+        ]);
     }
 
     public function signupAction(Request $request): Response
