@@ -97,6 +97,7 @@ return [
     ],
     'translator' => [
         'class' => App\Core\Translation\Translator::class,
+        'arguments' => ['@language'],
     ],
     'use-case-bus' => [
         'class' => \App\Core\UseCase\UseCaseBus::class

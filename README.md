@@ -360,8 +360,12 @@ breaks foreign keys.
 ### Translations
 
 Translation keys stay in English in controllers and templates. French messages
-are stored in `translations/default.fr_FR.php`, the default catalogue loaded by
-the existing translator (`fr_FR`). This includes form labels, errors, profile
+are stored in `translations/default.fr_FR.php`. The translator follows the
+current language (`language` service): for a language tag it loads the exact
+catalogue (`fr-CA` → `fr_CA`), else the language's (`fr`), else one of its
+regions (`fr` → `fr_FR`); without a catalogue the (English) keys are shown.
+`setLocale()` or the `$locale` argument of `translate()` force a locale. This
+includes form labels, errors, profile
 links and password-reset email subjects and bodies. Placeholders such as
 `{siteName}` must remain unchanged in the catalogue values.
 
@@ -378,8 +382,7 @@ language, from the `language` parameter (`APP_LANGUAGE`, `fr` when unset):
 `get()`, `set('en')`. It gives the `<html lang>` of the pages and HTML emails
 (the `$lang` view variable; a page's `lang` block still wins) and the
 `Content-Language` header of every email, text part included (the mailer's
-`lang` option wins for one email). Translations still use the translator's
-own locale (`fr_FR`).
+`lang` option wins for one email) and the translations' catalogue.
 
 ### View globals
 

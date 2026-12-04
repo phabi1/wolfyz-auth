@@ -2,6 +2,7 @@
 
 namespace App\Tests\Translation;
 
+use App\Core\Translation\Language;
 use App\Core\Translation\Translator;
 use PHPUnit\Framework\TestCase;
 
@@ -23,6 +24,40 @@ class TranslatorTest extends TestCase
             'siteName' => 'Roller Les Loups',
         ]));
         self::assertSame('An unknown message', $translator->translate('An unknown message'));
+    }
+
+    public function testFollowsTheCurrentLanguage(): void
+    {
+        $language = new Language('fr');
+        $translator = new Translator($language);
+        self::assertSame('Se connecter', $translator->translate('Sign in'));
+
+        // No English catalogue: the (English) keys are shown, without an error.
+        $language->set('en');
+        self::assertSame('Sign in', $translator->translate('Sign in'));
+        self::assertSame('Sign in to Club', $translator->translate('Sign in to {name}', ['name' => 'Club']));
+
+        $language->set('fr');
+        self::assertSame('Se connecter', $translator->translate('Sign in'));
+    }
+
+    public function testFindsTheCatalogueOfARegionalOrGenericTag(): void
+    {
+        // "fr-CA" has no catalogue of its own: the French one (fr_FR) is used.
+        self::assertSame('Se connecter', (new Translator(new Language('fr-CA')))->translate('Sign in'));
+        self::assertSame('Se connecter', (new Translator(new Language('FR')))->translate('Sign in'));
+    }
+
+    public function testAForcedLocaleWinsOverTheLanguage(): void
+    {
+        $translator = new Translator(new Language('en'));
+        self::assertSame('Se connecter', $translator->translate('Sign in', [], null, 'fr_FR'));
+
+        $translator->setLocale('fr_FR');
+        self::assertSame('Se connecter', $translator->translate('Sign in'));
+
+        $translator->setLocale('de_DE');
+        self::assertSame('Sign in', $translator->translate('Sign in'));
     }
 
     public function testCatalogueCoversEveryLiteralTranslationKey(): void
