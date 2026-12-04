@@ -4,11 +4,13 @@ namespace App\Tests\User;
 
 require_once __DIR__ . '/UserTestCase.php';
 
+use App\Auth\Password\PasswordResetService;
 use App\Auth\Session\AuthBag;
 use App\Core\Http\Request;
 use App\Core\Http\Response;
 use App\Core\Session\Session;
 use App\User\Controller\ProfileController;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
 
 class ProfileControllerTest extends UserTestCase
@@ -151,10 +153,64 @@ class ProfileControllerTest extends UserTestCase
         self::assertSame('Jane', $this->user()->firstname);
     }
 
+    public function testChangesThePasswordAndRevokesResetLinks(): void
+    {
+        $this->signInAs();
+        $resetToken = $this->container->get('user.token')->generateToken('user-123', PasswordResetService::SUBJECT, 3600);
+
+        $response = $this->postPassword(['current_password' => 'secret-password', 'password' => 'new-password', 'password_confirmation' => 'new-password']);
+        self::assertSame('/profile', $response->headers->get('Location'));
+        $auth = $this->container->get('auth.authentication');
+        self::assertTrue($auth->verifyPassword('user-123', 'new-password'));
+        self::assertFalse($auth->verifyPassword('user-123', 'secret-password'));
+        self::assertFalse($this->container->get('user.token')->validateToken($resetToken, PasswordResetService::SUBJECT));
+        self::assertSame('Votre mot de passe a été modifié.', $this->sessionData['profile_flash']);
+    }
+
+    #[DataProvider('invalidPasswordChanges')]
+    public function testRejectsInvalidPasswordChanges(array $fields, string $message): void
+    {
+        $this->signInAs();
+        $response = $this->postPassword($fields);
+        self::assertSame(400, $this->responseStatus($response));
+        self::assertStringContainsString($message, $this->body($response));
+        self::assertTrue($this->container->get('auth.authentication')->verifyPassword('user-123', 'secret-password'));
+    }
+
+    public static function invalidPasswordChanges(): array
+    {
+        return [
+            'wrong current password' => [['current_password' => 'wrong', 'password' => 'new-password', 'password_confirmation' => 'new-password'], 'Mot de passe incorrect.'],
+            'too short' => [['current_password' => 'secret-password', 'password' => 'short', 'password_confirmation' => 'short'], 'entre 8 et 72 octets'],
+            'too long' => [['current_password' => 'secret-password', 'password' => str_repeat('a', 73), 'password_confirmation' => str_repeat('a', 73)], 'entre 8 et 72 octets'],
+            'mismatch' => [['current_password' => 'secret-password', 'password' => 'new-password', 'password_confirmation' => 'other-password'], 'ne correspondent pas'],
+        ];
+    }
+
+    public function testPasswordChangeRejectsAnInvalidCsrfToken(): void
+    {
+        $this->signInAs();
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $_POST = ['csrf' => 'forged', 'current_password' => 'secret-password', 'password' => 'new-password', 'password_confirmation' => 'new-password'];
+        self::assertSame(403, $this->responseStatus($this->controller()->passwordAction(Request::fromGlobals())));
+        self::assertTrue($this->container->get('auth.authentication')->verifyPassword('user-123', 'secret-password'));
+    }
+
     public function testGuestCannotEdit(): void
     {
         $response = $this->controller()->editAction(Request::fromGlobals());
         self::assertSame('/signin', $response->headers->get('Location'));
+        $response = $this->controller()->passwordAction(Request::fromGlobals());
+        self::assertSame('/signin', $response->headers->get('Location'));
+    }
+
+    private function postPassword(array $fields): Response
+    {
+        $this->controller()->passwordAction(Request::fromGlobals());
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $_POST = $fields + ['csrf' => $this->sessionData['csrf_token']];
+
+        return $this->controller()->passwordAction(Request::fromGlobals());
     }
 
     private function signInAs(): void

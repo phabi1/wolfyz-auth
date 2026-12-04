@@ -46,6 +46,7 @@ $this->layout()->startBlock('content');
     </dl>
 
     <p class="mb-4 text-sm"><a href="<?php echo $this->route('user-profile-edit'); ?>" class="text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Edit my information'); ?></a></p>
+    <p class="mb-4 text-sm"><a href="<?php echo $this->route('user-profile-password'); ?>" class="text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Change my password'); ?></a></p>
     <a href="/signout" class="text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Sign Out'); ?></a>
 </main>
 <?php $this->layout()->endBlock(); ?>

@@ -89,4 +89,6 @@ return [
     'This field is required.' => 'Ce champ est obligatoire.',
     'This value is too long (190 characters max).' => 'Cette valeur est trop longue (190 caractères maximum).',
     'An account with this email already exists.' => 'Un compte existe déjà avec cette adresse e-mail.',
+    'Change my password' => 'Changer mon mot de passe',
+    'Your password has been changed.' => 'Votre mot de passe a été modifié.',
 ];

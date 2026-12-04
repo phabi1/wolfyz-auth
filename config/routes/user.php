@@ -13,6 +13,12 @@ return [
         'controller' => 'user.profile',
         'action' => 'edit',
     ],
+    'user-profile-password' => [
+        'type' => 'literal',
+        'path' => '/profile/password',
+        'controller' => 'user.profile',
+        'action' => 'password',
+    ],
     'user-profile-otp' => [
         'type' => 'literal',
         'path' => '/profile/otp',

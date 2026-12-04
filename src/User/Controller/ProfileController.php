@@ -2,6 +2,7 @@
 
 namespace App\User\Controller;
 
+use App\Auth\Password\PasswordResetService;
 use App\Core\Http\RedirectResponse;
 use App\Core\Http\Request;
 use App\Core\Http\Response;
@@ -110,6 +111,56 @@ class ProfileController extends AbstractController
         }
 
         return new Response($this->getService('view')->render('user/profile/edit', $data), $status, [
+            'Cache-Control' => 'no-store',
+        ]);
+    }
+
+    /**
+     * The user changes their password, after typing the current one. Pending
+     * password reset links stop working.
+     */
+    public function passwordAction(Request $request): Response
+    {
+        $authenticationService = $this->getService('auth.authentication');
+        if (!$authenticationService->isLoggedIn()) {
+            return new RedirectResponse('/signin');
+        }
+        if (!in_array($request->method, ['GET', 'HEAD', 'POST'], true)) {
+            return new Response('', 405, ['Allow' => 'GET, POST']);
+        }
+        $userId = $authenticationService->getIdentity()->getId();
+        $data = ['errors' => [], 'csrf' => $this->csrfToken()->generate()];
+        $status = 200;
+
+        if ($request->method === 'POST') {
+            $fields = [];
+            foreach (['current_password', 'password', 'password_confirmation'] as $field) {
+                $value = $request->body->get($field);
+                $fields[$field] = is_string($value) ? $value : '';
+            }
+            $status = 400;
+            if (!$this->csrfToken()->validate((string) ($request->body->get('csrf') ?? ''))) {
+                $status = 403;
+                $data['errors']['form'] = $this->translate('Your session has expired. Please try again.');
+            } elseif (!$authenticationService->verifyPassword($userId, $fields['current_password'])) {
+                $data['errors']['current_password'] = $this->translate('Invalid password.');
+            } elseif (strlen($fields['password']) < 8 || strlen($fields['password']) > 72) {
+                // bcrypt ignores everything after 72 bytes.
+                $data['errors']['password'] = $this->translate('Password must contain between 8 and 72 bytes.');
+            } elseif ($fields['password'] !== $fields['password_confirmation']) {
+                $data['errors']['password_confirmation'] = $this->translate('The passwords do not match.');
+            } else {
+                // The repository hashes password_hash.
+                $this->getService('entity.manager')->getRepository('user')
+                    ->update($userId, ['password_hash' => $fields['password']]);
+                $this->getService('user.token')->revokeUserTokens($userId, PasswordResetService::SUBJECT);
+                $this->getService('session')->set(self::FLASH, $this->translate('Your password has been changed.'));
+
+                return $this->redirectToRoute('user-profile');
+            }
+        }
+
+        return new Response($this->getService('view')->render('user/profile/password', $data), $status, [
             'Cache-Control' => 'no-store',
         ]);
     }
