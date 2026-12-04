@@ -3,6 +3,7 @@
 namespace App\Auth\Otp;
 
 use App\Core\Db\Db;
+use App\Core\Db\Expr\AndX;
 use App\Core\Entity\EntityManager;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
@@ -131,7 +132,7 @@ class OtpService
     {
         return (int) $this->db->value(
             'SELECT COUNT(*) FROM ' . $this->db->quote($this->tokenTable)
-            . ' WHERE ' . $this->ownRecoveryCodes($userId),
+            . ' WHERE ' . $this->ownRecoveryCodes($userId)->build(),
         );
     }
 
@@ -161,8 +162,13 @@ class OtpService
             return false;
         }
         // Conditional update: of two concurrent requests with the same code, only one wins.
-        $where = $this->db->expr()->eq('user_id', $row->user_id)->build()
-            . ' AND (last_step IS NULL OR last_step < ' . $step . ')';
+        $where = $this->db->expr()->and([
+            $this->db->expr()->eq('user_id', $row->user_id),
+            $this->db->expr()->or([
+                $this->db->expr()->isNull('last_step'),
+                $this->db->expr()->lt('last_step', (int) $step),
+            ]),
+        ]);
 
         return (int) $this->db->update(self::TABLE, ['last_step' => $step], $where) === 1;
     }
@@ -173,8 +179,8 @@ class OtpService
         if (!preg_match('/\A[' . self::RECOVERY_ALPHABET . ']{10}\z/', $code)) {
             return false;
         }
-        $where = $this->ownRecoveryCodes($userId) . ' AND '
-            . $this->db->expr()->eq('token', $this->cipher->hashRecoveryCode($code))->build();
+        $where = $this->ownRecoveryCodes($userId)
+            ->add($this->db->expr()->eq('token', $this->cipher->hashRecoveryCode($code)));
 
         return (int) $this->db->delete($this->tokenTable, $where) === 1;
     }
@@ -221,10 +227,12 @@ class OtpService
         $this->db->delete($this->tokenTable, $this->ownRecoveryCodes($userId));
     }
 
-    private function ownRecoveryCodes(string $userId): string
+    private function ownRecoveryCodes(string $userId): AndX
     {
-        return $this->db->expr()->eq('user_id', $userId)->build()
-            . ' AND ' . $this->db->expr()->eq('token_type', self::RECOVERY_SUBJECT)->build();
+        return $this->db->expr()->and([
+            $this->db->expr()->eq('user_id', $userId),
+            $this->db->expr()->eq('token_type', self::RECOVERY_SUBJECT),
+        ]);
     }
 
     private function row(string $userId): ?\stdClass
