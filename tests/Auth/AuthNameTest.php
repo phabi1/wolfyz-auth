@@ -52,6 +52,10 @@ final class AuthNameTest extends TestCase
         $variables = ['url' => 'https://auth.example.com/auth/password/reset?token=abc'];
         self::assertStringContainsString('pour votre compte Club Auth.', $view->render('mails/auth/password/reset.html', $variables));
         self::assertStringContainsString('pour votre compte Club Auth.', $view->render('mails/auth/password/reset.text', $variables));
+        $verify = ['email' => 'jane@example.com', 'url' => 'https://auth.example.com/auth/email/verify?token=abc'];
+        self::assertSame('Confirmez votre adresse e-mail Club Auth', trim($view->render('mails/auth/email/verify.subject', $verify)));
+        self::assertStringContainsString("jane@example.com est bien l'adresse e-mail de votre compte Club Auth.", $view->render('mails/auth/email/verify.text', $verify));
+        self::assertStringContainsString("jane@example.com est bien l&#039;adresse e-mail de votre compte Club Auth.", $view->render('mails/auth/email/verify.html', $verify));
         foreach (['default', 'auth'] as $layout) {
             self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . "/views/layouts/$layout.php"));
         }
