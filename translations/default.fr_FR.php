@@ -19,7 +19,6 @@ return [
     'Sign in' => 'Se connecter',
     'Sign in to {name}' => 'Se connecter à {name}',
     'No account yet? Sign up' => 'Pas encore de compte ? Inscrivez-vous',
-    'Request password reset' => 'Demander la réinitialisation du mot de passe',
     'Reset password' => 'Réinitialiser le mot de passe',
     'Submit' => 'Soumettre',
     'Send reset link' => 'Envoyer le lien',

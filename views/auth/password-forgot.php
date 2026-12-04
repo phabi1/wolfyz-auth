@@ -1,6 +1,6 @@
 <?php $this->layout()->extend('auth'); ?>
 <?php $this->layout()->startBlock('title'); ?>
-<?php echo $this->translate('Request password reset'); ?>
+<?php echo $this->translate('Reset your {name} password', ['name' => $this->authName()]); ?>
 <?php $this->layout()->endBlock(); ?>
 
 <?php $this->layout()->startBlock('content'); ?>
