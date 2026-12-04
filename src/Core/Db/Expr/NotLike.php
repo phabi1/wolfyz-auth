@@ -2,8 +2,17 @@
 
 namespace App\Core\Db\Expr;
 
-class NotLike implements ExprInterface
+use App\Core\Db\DbAwareInterface;
+use App\Core\Db\DbAwareTrait;
+
+/**
+ * field NOT LIKE pattern. The pattern is escaped as a string literal; its % and _
+ * wildcards keep their meaning (escape them to match them literally).
+ */
+class NotLike implements ExprInterface, DbAwareInterface
 {
+    use DbAwareTrait;
+
     private $field;
     private $value;
 
@@ -15,6 +24,6 @@ class NotLike implements ExprInterface
 
     function build()
     {
-        return $this->field . ' NOT LIKE "' . $this->value . '"';
+        return $this->field . ' NOT LIKE ' . $this->db->escape((string) $this->value);
     }
 }
