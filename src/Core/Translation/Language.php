@@ -7,7 +7,7 @@ use App\Core\Session\Session;
 /**
  * The current language (e.g. "fr"): pages (<html lang>, as the $lang view
  * variable), emails (Content-Language) and translations. It is kept in the
- * session; without one, it is the default ("language" parameter).
+ * session; until it is set, it is the default ("language" parameter).
  */
 final class Language
 {
@@ -17,9 +17,6 @@ final class Language
     public const SESSION_KEY = 'language';
 
     private string $default;
-
-    /** The language when there is no session to keep it. */
-    private ?string $current = null;
 
     public function __construct(private readonly Session $session, ?string $default = null)
     {
@@ -35,14 +32,13 @@ final class Language
             return $stored;
         }
 
-        return $this->current ?? $this->default;
+        return $this->default;
     }
 
     /** @param string $code a language tag, e.g. "fr" or "fr-CA" */
     public function set(string $code): void
     {
         self::check($code);
-        $this->current = $code;
         $this->session->set(self::SESSION_KEY, $code);
     }
 

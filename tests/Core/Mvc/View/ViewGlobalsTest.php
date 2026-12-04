@@ -118,8 +118,23 @@ final class ViewGlobalsTest extends TestCase
             require APP_DIR . '/config/services/auth.php',
             [
                 'parameters' => ['factory' => fn () => new Parameters($parameters)],
-                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+                'session' => ['factory' => fn () => $this->session()],
             ],
         ));
+    }
+
+    /** A session keeping its values in memory. */
+    private function session(): Session
+    {
+        $values = [];
+        $session = $this->createMock(Session::class);
+        $session->method('get')->willReturnCallback(function (string $key, $default = null) use (&$values) {
+            return $values[$key] ?? $default;
+        });
+        $session->method('set')->willReturnCallback(function (string $key, $value) use (&$values): void {
+            $values[$key] = $value;
+        });
+
+        return $session;
     }
 }
