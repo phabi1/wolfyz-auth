@@ -7,7 +7,7 @@ return [
     ],
     'auth.password-reset' => [
         'class' => App\Auth\Password\PasswordResetService::class,
-        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.password-changed-notifier'],
+        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.password-changed-notifier', '@auth.club-contact'],
     ],
     'auth.club-contact' => [
         'class' => App\Auth\Email\ClubContact::class,

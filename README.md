@@ -98,7 +98,7 @@ Configure `mail.from` and `mail.smtp` in the active parameters file, following
 `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_ENCRYPTION`.
 `contact.email` (`CONTACT_EMAIL`) is the club address given in security emails
 (the email change notice sent to the former address, the password change
-alert and the email verification link, also as their Reply-To); when empty, `mail.from.email` is used.
+alert, the email verification link and the password reset link, also as their Reply-To); when empty, `mail.from.email` is used.
 The reset email has subject, HTML and text templates under
 `views/mails/auth/password/`.
 

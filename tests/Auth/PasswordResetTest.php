@@ -85,7 +85,10 @@ class PasswordResetTest extends TestCase
                 'session' => ['factory' => fn () => $session],
                 'mailer' => ['factory' => fn () => $this->mailer],
                 'auth.password-changed-notifier' => ['factory' => fn () => $this->notifier],
-                'parameters' => ['factory' => fn () => new Parameters(['base_url' => 'https://auth.example.com/'])],
+                'parameters' => ['factory' => fn () => new Parameters([
+                    'base_url' => 'https://auth.example.com/',
+                    'contact' => ['email' => 'contact@club.example'],
+                ])],
             ],
         );
         $this->container = new Container($this->definitions);
@@ -137,6 +140,28 @@ class PasswordResetTest extends TestCase
                 return true;
             }))->willReturn(true);
         $this->service->requestReset('jane@example.com');
+    }
+
+    public function testResetEmailGivesTheClubContact(): void
+    {
+        $this->mailer->expects(self::once())->method('sendMail')
+            ->with('jane@example.com', 'auth/password/reset', self::callback(function (array $variables): bool {
+                self::assertSame('contact@club.example', $variables['contactEmail']);
+                return true;
+            }), ['reply_to' => ['email' => 'contact@club.example']])
+            ->willReturn(true);
+        $this->service->requestReset('jane@example.com');
+
+        $view = $this->container->get('view');
+        $variables = ['url' => 'https://auth.example.com/auth/password/reset?token=abc', 'contactEmail' => 'contact@club.example'];
+        $html = $view->render('mails/auth/password/reset.html', $variables);
+        self::assertStringContainsString('href="https://auth.example.com/auth/password/reset?token=abc"', $html);
+        self::assertStringContainsString('à <a href="mailto:contact@club.example">contact@club.example</a>.', $html);
+        self::assertStringContainsString("Si vous avez besoin d'aide, contactez le club à contact@club.example.", $view->render('mails/auth/password/reset.text', $variables));
+
+        $withoutContact = ['contactEmail' => null] + $variables;
+        self::assertStringNotContainsString('contactez le club', $view->render('mails/auth/password/reset.text', $withoutContact));
+        self::assertStringNotContainsString('mailto', $view->render('mails/auth/password/reset.html', $withoutContact));
     }
 
     public function testUnknownEmailDoesNotCreateTokenOrSendEmail(): void

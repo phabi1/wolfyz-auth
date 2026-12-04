@@ -2,6 +2,7 @@
 
 namespace App\Auth\Password;
 
+use App\Auth\Email\ClubContact;
 use App\Core\Entity\EntityManager;
 use App\Core\Mail\Mailer;
 use App\User\Token\TokenService;
@@ -24,6 +25,7 @@ class PasswordResetService
         private Mailer $mailer,
         string $baseUrl,
         private ?PasswordChangedNotifier $changedNotifier = null,
+        private ?ClubContact $contact = null,
     )
     {
         $this->baseUrl = $baseUrl;
@@ -96,7 +98,10 @@ class PasswordResetService
     private function sendResetEmail(string $email, string $url): void
     {
         try {
-            $sent = $this->mailer->sendMail($email, 'auth/password/reset', ['url' => $url]);
+            $sent = $this->mailer->sendMail($email, 'auth/password/reset', [
+                'url' => $url,
+                'contactEmail' => $this->contact?->email(),
+            ], $this->contact?->replyToOptions() ?? []);
         } catch (MailException $exception) {
             throw new PasswordResetMailException('Password reset email could not be sent.', 0, $exception);
         }
