@@ -64,10 +64,6 @@ final class AuthNameTest extends TestCase
         self::assertSame("L'adresse e-mail de votre compte Club Auth a été modifiée", trim($view->render('mails/auth/email/changed.subject', $emailChanged)));
         self::assertStringContainsString("L'adresse e-mail de votre compte Club Auth a été changée de old@example.com en new@example.com", $view->render('mails/auth/email/changed.text', $emailChanged));
         self::assertStringContainsString('L&#039;adresse e-mail de votre compte Club Auth a été changée de old@example.com en new@example.com', $view->render('mails/auth/email/changed.html', $emailChanged));
-        $home = $view->render('auth/home', ['isLoggedIn' => true]);
-        self::assertStringContainsString('<h1 class="mb-4 text-3xl font-semibold">Bienvenue sur Club Auth</h1>', $home);
-        self::assertStringContainsString('Bienvenue sur Club Auth</title>', preg_replace('/\s+<\/title>/', '</title>', $home));
-        self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . '/views/layouts/default.php'));
     }
 
     /** The auth layout names the server once; its pages only give their own title. */
@@ -79,6 +75,7 @@ final class AuthNameTest extends TestCase
             'S&#039;inscrire' => $view->render('auth/signup', ['csrf' => 'token']),
             'Demander la réinitialisation du mot de passe' => $view->render('auth/password-forgot', ['csrf' => 'token', 'email' => '', 'error' => null, 'message' => null]),
             'Changer mon mot de passe' => $view->render('user/profile/password', ['csrf' => 'token', 'error' => null, 'errors' => []]),
+            'Bienvenue' => $view->render('auth/home', ['isLoggedIn' => true]),
         ];
         foreach ($pages as $title => $html) {
             self::assertStringContainsString("<title>$title – Club Auth</title>", $html);
@@ -87,7 +84,7 @@ final class AuthNameTest extends TestCase
             self::assertStringContainsString("font-semibold\">$title</h1>", $html);
             self::assertSame(3, substr_count($html, 'Club Auth'), $title);
         }
-        $pages = ['auth/signin', 'auth/signup', 'auth/password-forgot', 'auth/password-reset', 'auth/signin-otp', 'auth/email-verified',
+        $pages = ['auth/home', 'auth/signin', 'auth/signup', 'auth/password-forgot', 'auth/password-reset', 'auth/signin-otp', 'auth/email-verified',
             'user/profile/index', 'user/profile/edit', 'user/profile/password', 'user/profile/otp'];
         foreach ($pages as $page) {
             $source = file_get_contents(APP_DIR . "/views/$page.php");

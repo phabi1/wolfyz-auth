@@ -1,17 +1,12 @@
-<?php $this->layout()->extend('default'); ?>
-<?php $welcome = $this->translate('Welcome to {name}', ['name' => $this->authName()]); ?>
+<?php $this->layout()->extend('auth'); ?>
 <?php $this->layout()->startBlock('title'); ?>
-<?php echo $this->escape($welcome); ?>
+<?php echo $this->translate('Welcome'); ?>
 <?php $this->layout()->endBlock(); ?>
 <?php $this->layout()->startBlock('lang'); ?>fr<?php $this->layout()->endBlock(); ?>
 
 <?php $this->layout()->startBlock('content'); ?>
-<main class="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-md sm:p-10">
-    <header class="text-center">
-        <img src="<?php echo $this->escape($this->asset('img/logo.png')); ?>" alt="Roller Les Loups" class="mx-auto mb-6 h-20 w-20">
-        <h1 class="mb-4 text-3xl font-semibold"><?php echo $this->escape($welcome); ?></h1>
-        <p class="text-gray-600"><?php echo $this->translate('Your account for services.'); ?></p>
-    </header>
+<main class="w-full rounded-lg bg-white p-8 shadow-md">
+    <p class="text-center text-gray-600"><?php echo $this->translate('Your account for services.'); ?></p>
 
     <nav aria-label="<?php echo $this->escape($this->translate('Account navigation')); ?>" class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <?php if ($isLoggedIn): ?>

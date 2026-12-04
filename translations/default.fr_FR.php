@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'Welcome to {name}' => 'Bienvenue sur {name}',
+    'Welcome' => 'Bienvenue',
     'Your account for services.' => 'Votre compte pour les services.',
     'Account navigation' => 'Navigation du compte',
     'View my profile' => 'Voir mon profil',
