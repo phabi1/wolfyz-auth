@@ -49,6 +49,16 @@ class Mailer
 
     private function send(string $to, string $subject, string $html, string $text, array $options = []): bool
     {
+        return $this->createMessage($to, $subject, $html, $text, $options)->send();
+    }
+
+    /**
+     * The message, ready to send. Its language (Content-Language header, for
+     * the text part too) is the "lang" option, else the "lang" global view
+     * variable, else French.
+     */
+    private function createMessage(string $to, string $subject, string $html, string $text, array $options = []): PHPMailer
+    {
         $mail = new PHPMailer(true);
 
         $mail->isSMTP();
@@ -101,11 +111,12 @@ class Mailer
         if (!empty($text)) {
             $mail->AltBody = $text;
         }
-
-        if ($mail->send()) {
-            return true;
+        $lang = (string) ($options['lang'] ?? $this->view->getGlobals()['lang'] ?? 'fr');
+        if ($lang !== '') {
+            $mail->addCustomHeader('Content-Language', $lang);
         }
-        return false;
+
+        return $mail;
     }
 
     private function getSubjectFromTemplate(string $templateName, array &$variables): string
