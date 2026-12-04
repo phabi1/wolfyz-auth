@@ -1,0 +1,4057 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Auth\\Authentication\\AuthenticationService\:\:login\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Authentication/AuthenticationService.php
+
+		-
+			message: '#^Method App\\Auth\\Authentication\\AuthenticationService\:\:login\(\) has parameter \$type with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Auth/Authentication/AuthenticationService.php
+
+		-
+			message: '#^Property App\\Auth\\Authentication\\AuthenticationService\:\:\$loaded has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Auth/Authentication/AuthenticationService.php
+
+		-
+			message: '#^Method App\\Auth\\Command\\DisableOtpCommand\:\:getArguments\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Command/DisableOtpCommand.php
+
+		-
+			message: '#^Method App\\Auth\\Command\\DisableOtpCommand\:\:getOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Command/DisableOtpCommand.php
+
+		-
+			message: '#^Method App\\Auth\\Controller\\PasswordController\:\:respond\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Controller/PasswordController.php
+
+		-
+			message: '#^Method App\\Auth\\Email\\ClubContact\:\:replyToOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Email/ClubContact.php
+
+		-
+			message: '#^Method App\\Auth\\Session\\AuthBag\:\:get\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Auth/Session/AuthBag.php
+
+		-
+			message: '#^Method App\\Auth\\Session\\AuthBag\:\:get\(\) has parameter \$default with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Auth/Session/AuthBag.php
+
+		-
+			message: '#^Method App\\Auth\\Session\\AuthBag\:\:initialize\(\) has parameter \$storage with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Session/AuthBag.php
+
+		-
+			message: '#^Method App\\Auth\\Session\\AuthBag\:\:set\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Auth/Session/AuthBag.php
+
+		-
+			message: '#^Property App\\Auth\\Session\\AuthBag\:\:\$storage type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/Session/AuthBag.php
+
+		-
+			message: '#^Method App\\Auth\\UseCase\\RegisterUserUseCase\:\:execute\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/UseCase/RegisterUserUseCase.php
+
+		-
+			message: '#^Method App\\Auth\\UseCase\\RegisterUserUseCase\:\:registerUser\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/UseCase/RegisterUserUseCase.php
+
+		-
+			message: '#^Method App\\Auth\\UseCase\\RegisterUserUseCase\:\:validateUser\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/UseCase/RegisterUserUseCase.php
+
+		-
+			message: '#^Method App\\Auth\\UseCase\\RegisterUserUseCase\:\:validateUser\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Auth/UseCase/RegisterUserUseCase.php
+
+		-
+			message: '#^Method App\\Core\\Command\\CommandInterface\:\:getArguments\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/CommandInterface.php
+
+		-
+			message: '#^Method App\\Core\\Command\\CommandInterface\:\:getOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/CommandInterface.php
+
+		-
+			message: '#^Method App\\Core\\Command\\Input\:\:__construct\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/Input.php
+
+		-
+			message: '#^Method App\\Core\\Command\\Input\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/Input.php
+
+		-
+			message: '#^Property App\\Core\\Command\\Output\\ProgressBar\:\:\$barLength has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Command/Output/ProgressBar.php
+
+		-
+			message: '#^Property App\\Core\\Command\\Output\\ProgressBar\:\:\$current has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Command/Output/ProgressBar.php
+
+		-
+			message: '#^Property App\\Core\\Command\\Output\\ProgressBar\:\:\$total has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Command/Output/ProgressBar.php
+
+		-
+			message: '#^Method App\\Core\\Command\\Output\\Table\:\:addRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/Output/Table.php
+
+		-
+			message: '#^Method App\\Core\\Command\\Output\\Table\:\:renderRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/Output/Table.php
+
+		-
+			message: '#^Method App\\Core\\Command\\Output\\Table\:\:setHeaders\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Command/Output/Table.php
+
+		-
+			message: '#^Property App\\Core\\Command\\Output\\Table\:\:\$columnWidths has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Command/Output/Table.php
+
+		-
+			message: '#^Property App\\Core\\Command\\Output\\Table\:\:\$headers has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Command/Output/Table.php
+
+		-
+			message: '#^Property App\\Core\\Command\\Output\\Table\:\:\$rows has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Command/Output/Table.php
+
+		-
+			message: '#^Method App\\Core\\Config\\Parameters\:\:__construct\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Config/Parameters.php
+
+		-
+			message: '#^Method App\\Core\\Config\\Parameters\:\:get\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Config/Parameters.php
+
+		-
+			message: '#^Method App\\Core\\Config\\Parameters\:\:get\(\) has parameter \$default with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Config/Parameters.php
+
+		-
+			message: '#^Method App\\Core\\Config\\Parameters\:\:load\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Config/Parameters.php
+
+		-
+			message: '#^Method App\\Core\\Config\\Parameters\:\:load\(\) has parameter \$path with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Config/Parameters.php
+
+		-
+			message: '#^Property App\\Core\\Config\\Parameters\:\:\$_parameters has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Config/Parameters.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:__construct\(\) has parameter \$handler with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:beginTransaction\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:commit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:createQuery\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:delete\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:expr\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:getHandler\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:handleError\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:handleError\(\) has parameter \$e with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:insert\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:insert\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:insert\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:rollback\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:row\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:row\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:rows\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:rows\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:update\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:update\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:value\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Db\:\:value\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Db\:\:\$_expr has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Db\:\:\$_handler has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Db.php
+
+		-
+			message: '#^Method App\\Core\\Db\\DbAwareInterface\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/DbAwareInterface.php
+
+		-
+			message: '#^Method App\\Core\\Db\\DbFactory\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/DbFactory.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Exception\\DbException\:\:__construct\(\) has parameter \$message with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Exception/DbException.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Exception\\DbException\:\:__construct\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Exception/DbException.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Exception\\DbException\:\:getQuery\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Exception/DbException.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Exception\\DbException\:\:\$query has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Exception/DbException.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\:\:__call\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\:\:__call\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\:\:__call\(\) has parameter \$method with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\:\:\$types has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\AndX\:\:getOperator\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/AndX.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Column\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Column.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Composite\:\:__construct\(\) has parameter \$parts with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Composite.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Composite\:\:add\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Composite.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Composite\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Composite.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Composite\:\:getOperator\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Composite.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Composite\:\:getParts\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Composite.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Composite\:\:\$_parts has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Composite.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Eq\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Eq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Eq\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Eq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Eq\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Eq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Eq\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Eq.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Eq\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Eq.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Eq\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Eq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\ExprInterface\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/ExprInterface.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\In\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/In.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\In\:\:__construct\(\) has parameter \$values with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/In.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\In\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/In.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\In\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/In.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\In\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/In.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\In\:\:\$values has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/In.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\IsNotNull\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/IsNotNull.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\IsNotNull\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/IsNotNull.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\IsNotNull\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/IsNotNull.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\IsNull\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/IsNull.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\IsNull\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/IsNull.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\IsNull\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/IsNull.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Like\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Like.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Like\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Like.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Like\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Like.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Like\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Like.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Like\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Like.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Like\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Like.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Matches\:\:__construct\(\) has parameter \$fields with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Matches.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Matches\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Matches.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Matches\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Matches.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Matches\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Matches.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Matches\:\:\$fields has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Matches.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Matches\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Matches.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Neq\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Neq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Neq\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Neq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Neq\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Neq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Neq\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Neq.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Neq\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Neq.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Neq\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Neq.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\NotLike\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/NotLike.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\NotLike\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/NotLike.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\NotLike\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/NotLike.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\NotLike\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/NotLike.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\NotLike\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/NotLike.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\NotLike\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/NotLike.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\OrX\:\:getOperator\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/OrX.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Than\:\:__construct\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Than\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Than\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Expr\\Than\:\:setDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Than\:\:\$equals has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Than\:\:\$field has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Expr\\Than\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Expr/Than.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:__construct\(\) has parameter \$dsn with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:__construct\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:__construct\(\) has parameter \$password with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:__construct\(\) has parameter \$username with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:escape\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:escape\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:execute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:execute\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:fetchAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:fetchAll\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:fetchRow\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:fetchRow\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:fetchValue\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:fetchValue\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:insertId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:lastError\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Handler\\PdoHandler\:\:lastQuery\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Handler\\PdoHandler\:\:\$_lastQuery has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Handler\\PdoHandler\:\:\$_pdo has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Handler\\PdoHandler\:\:\$prefix has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Handler/PdoHandler.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:__construct\(\) has parameter \$handler with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:_join\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:_join\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:_join\(\) has parameter \$condition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:_join\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:_join\(\) has parameter \$type with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:from\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:from\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:from\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:groupBy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:groupBy\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:having\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:having\(\) has parameter \$having with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:innerJoin\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:innerJoin\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:innerJoin\(\) has parameter \$condition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:innerJoin\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:join\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:join\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:join\(\) has parameter \$condition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:join\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:leftJoin\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:leftJoin\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:leftJoin\(\) has parameter \$condition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:leftJoin\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:orderBy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:orderBy\(\) has parameter \$direction with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:orderBy\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:range\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:range\(\) has parameter \$limit with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:range\(\) has parameter \$offset with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:rightJoin\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:rightJoin\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:rightJoin\(\) has parameter \$condition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:rightJoin\(\) has parameter \$table with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:select\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:select\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:select\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:where\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Db\\Query\:\:where\(\) has parameter \$where with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_from has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_groupBy has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_handler has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_having has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_joins has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_limit has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_offset has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_order has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_select has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Property App\\Core\\Db\\Query\:\:\$_where has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Db/Query.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:__construct\(\) has parameter \$definition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:create\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:findByTag\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:findByTag\(\) has parameter \$tagName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:getDefinition\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:getDefinition\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:getParameter\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:getParameter\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:has\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:resolveArguments\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Container\:\:resolveArguments\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Property App\\Core\\Di\\Container\:\:\$definition has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Property App\\Core\\Di\\Container\:\:\$services type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Di/Container.php
+
+		-
+			message: '#^Method App\\Core\\Di\\ContainerAwareInterface\:\:setContainer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/ContainerAwareInterface.php
+
+		-
+			message: '#^Method App\\Core\\Di\\LazyService\:\:__invoke\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/LazyService.php
+
+		-
+			message: '#^Method App\\Core\\Di\\LazyService\:\:setContainer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/LazyService.php
+
+		-
+			message: '#^Property App\\Core\\Di\\LazyService\:\:\$container has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Di/LazyService.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Locator\:\:__construct\(\) has parameter \$tag with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Di/Locator.php
+
+		-
+			message: '#^Method App\\Core\\Di\\Locator\:\:setContainer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Di/Locator.php
+
+		-
+			message: '#^Property App\\Core\\Di\\Locator\:\:\$_tag has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Di/Locator.php
+
+		-
+			message: '#^Property App\\Core\\Di\\Locator\:\:\$container has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Di/Locator.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\AliasMapper\:\:addAlias\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\AliasMapper\:\:addAlias\(\) has parameter \$entityName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\AliasMapper\:\:getAlias\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\AliasMapper\:\:getAlias\(\) has parameter \$createIfNotExists with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\AliasMapper\:\:getAlias\(\) has parameter \$entityName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\AliasMapper\:\:\$aliasMap has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\AliasMapper\:\:\$counter has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/AliasMapper.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Definition implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:__construct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:getName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:getPrimaryKeys\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:getRelation\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:getRepository\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:getSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Definition\:\:getTable\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$auto_increment has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$primary_keys has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$relations has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$repository has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$search has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$table has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Definition\:\:\$timestampable has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Definition.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Field implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:__construct\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:__construct\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:__construct\(\) has parameter \$type with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:factory\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:factory\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:factory\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:getName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:getOptions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:getType\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:isHidden\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:isNullable\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:isReadonly\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Field\:\:isRequired\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Field\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Field\:\:\$options has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Field\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Field\:\:\$validTypes has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Field.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Fields implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Fields implements generic interface IteratorAggregate but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:get\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:getFields\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:has\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:remove\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:remove\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:set\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Fields\:\:set\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Fields\:\:\$fields has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Fields.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Relation implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:__construct\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:__construct\(\) has parameter \$options with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:__construct\(\) has parameter \$target_entity with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:__construct\(\) has parameter \$type with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:factory\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:factory\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:factory\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:getName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:getOption\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:getOption\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:getOptions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:getTargetEntity\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:getType\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:setOption\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:setOption\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:setOption\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:setOptions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relation\:\:setOptions\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Relation\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Relation\:\:\$options has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Relation\:\:\$target_entity has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Relation\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Relation\:\:\$validTypes has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Relation.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Relations implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Class App\\Core\\Entity\\Definition\\Relations implements generic interface IteratorAggregate but does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:get\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:getRelations\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:has\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:remove\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:remove\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:set\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Definition\\Relations\:\:set\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Definition\\Relations\:\:\$relations has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Definition/Relations.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityDefinition\:\:get\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityDefinition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityDefinition\:\:get\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityDefinition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityDefinition\:\:register\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityDefinition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityDefinition\:\:register\(\) has parameter \$definition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityDefinition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityDefinition\:\:register\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityDefinition.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityDefinition\:\:\$_definitions has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityDefinition.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityDefinitionFactory\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityDefinitionFactory.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityManager\:\:getDb\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityManager.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityManager\:\:getEntityDefinition\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityManager.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityManager\:\:getRepository\(\) has parameter \$entityName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityManager.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityManager\:\:\$db has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityManager.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityManager\:\:\$entityDefinition has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityManager.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityManager\:\:\$repositories has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityManager.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:applyFiltersToSql\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:applyFiltersToSql\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:applyFiltersToSql\(\) has parameter \$sql with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:count\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:delete\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:deleteBy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:deleteBy\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:exists\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:find\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:find\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:find\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findById\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findById\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findByIds\(\) has parameter \$ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findByIds\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findByIds\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findOne\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:findOne\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:insert\(\) has parameter \$obj with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:serialize\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:serialize\(\) has parameter \$obj with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:unserialize\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepository\:\:update\(\) has parameter \$obj with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepository.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:count\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:delete\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:deleteBy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:deleteBy\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:exists\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:find\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:find\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:findById\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:findByIds\(\) has parameter \$ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:findByIds\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:findOne\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:insert\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:unserialize\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:update\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityRepositoryInterface\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:applyFilterToSql\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:applyFilterToSql\(\) has parameter \$alias with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:applyFilterToSql\(\) has parameter \$condition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:applyFilterToSql\(\) has parameter \$field with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:applyFilterToSql\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:buildConditions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:buildConditions\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:buildConditions\(\) has parameter \$joins with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:buildSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:buildSearch\(\) has parameter \$joins with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:count\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:count\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:create\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:delete\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:getAliasMap\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:getDefinition\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:getSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:hasRelations\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:hasRelations\(\) has parameter \$definition with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:item\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:item\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:item\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:items\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:items\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:items\(\) has parameter \$filters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:items\(\) has parameter \$page with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:items\(\) has parameter \$size with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:items\(\) has parameter \$sort with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadById\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadById\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadByIds\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadByIds\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadRelations\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:loadRelations\(\) has parameter \$items with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:setEntityManager\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:setEntityName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:setEntityName\(\) has parameter \$entityName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:setSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:update\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityService\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityService\:\:\$aliasMap has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityService\:\:\$entityManager has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityService\:\:\$entityName has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\EntityService\:\:\$repository has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/EntityService.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:create\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:delete\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:getAliasMap\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:getDefinition\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:item\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:item\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:item\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:items\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:items\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:items\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:items\(\) has parameter \$page with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:items\(\) has parameter \$size with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:items\(\) has parameter \$sort with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:update\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\EntityServiceInterface\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/EntityServiceInterface.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Exception\\EntityException\:\:\$entitName has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Exception/EntityException.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\DefaultSearch\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Search/DefaultSearch.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\DefaultSearch\:\:build\(\) has parameter \$joins with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/Search/DefaultSearch.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\DefaultSearch\:\:build\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Search/DefaultSearch.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\DefaultSearch\:\:build\(\) has parameter \$search with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Search/DefaultSearch.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\DefaultSearch\:\:setEntityService\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Search/DefaultSearch.php
+
+		-
+			message: '#^Property App\\Core\\Entity\\Search\\DefaultSearch\:\:\$entityService has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Entity/Search/DefaultSearch.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\SearchInterface\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Search/SearchInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\SearchInterface\:\:build\(\) has parameter \$joins with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Entity/Search/SearchInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\SearchInterface\:\:build\(\) has parameter \$query with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Entity/Search/SearchInterface.php
+
+		-
+			message: '#^Method App\\Core\\Entity\\Search\\SearchInterface\:\:setEntityService\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Entity/Search/SearchInterface.php
+
+		-
+			message: '#^Method App\\Core\\Helper\\DateHelper\:\:formatDay\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Helper/DateHelper.php
+
+		-
+			message: '#^Method App\\Core\\Helper\\DateHelper\:\:formatDay\(\) has parameter \$day with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Helper/DateHelper.php
+
+		-
+			message: '#^Method App\\Core\\Helper\\NameHelper\:\:lastname\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Helper/NameHelper.php
+
+		-
+			message: '#^Method App\\Core\\Http\\HtmlResponse\:\:__construct\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/HtmlResponse.php
+
+		-
+			message: '#^Method App\\Core\\Http\\JsonResponse\:\:__construct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/JsonResponse.php
+
+		-
+			message: '#^Method App\\Core\\Http\\JsonResponse\:\:__construct\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/JsonResponse.php
+
+		-
+			message: '#^Method App\\Core\\Http\\Request\:\:__construct\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/Request.php
+
+		-
+			message: '#^Method App\\Core\\Http\\Request\:\:__construct\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/Request.php
+
+		-
+			message: '#^Method App\\Core\\Http\\Request\:\:__construct\(\) has parameter \$query with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/Request.php
+
+		-
+			message: '#^Method App\\Core\\Http\\Response\:\:__construct\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Http/Response.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\Base\:\:bootstrap\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/Base.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\Base\:\:getContainer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/Base.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\Base\:\:run\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/Base.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\Base\:\:setupConfig\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/Base.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\Base\:\:setupDependencyInjection\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/Base.php
+
+		-
+			message: '#^Property App\\Core\\Kernel\\Base\:\:\$container has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Kernel/Base.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\Console\\ArgsParser\:\:parse\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Kernel/Console/ArgsParser.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\ConsoleKernel\:\:run\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/ConsoleKernel.php
+
+		-
+			message: '#^Method App\\Core\\Kernel\\HttpKernel\:\:run\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Kernel/HttpKernel.php
+
+		-
+			message: '#^Method App\\Core\\Lib\\Bag\:\:__construct\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Lib/Bag.php
+
+		-
+			message: '#^Method App\\Core\\Lib\\Bag\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Lib/Bag.php
+
+		-
+			message: '#^Method App\\Core\\Lib\\Bag\:\:get\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Lib/Bag.php
+
+		-
+			message: '#^Method App\\Core\\Lib\\Bag\:\:set\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Lib/Bag.php
+
+		-
+			message: '#^Property App\\Core\\Lib\\Bag\:\:\$items type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Lib/Bag.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:createMessage\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:getMessageFromTemplate\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:getSubjectFromTemplate\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:getTextFromTemplate\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:renderTemplate\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:send\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:sendMail\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Method App\\Core\\Mail\\Mailer\:\:sendMail\(\) has parameter \$variables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Property App\\Core\\Mail\\Mailer\:\:\$from has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Property App\\Core\\Mail\\Mailer\:\:\$smtp has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Property App\\Core\\Mail\\Mailer\:\:\$view has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mail/Mailer.php
+
+		-
+			message: '#^Class App\\Core\\Mvc\\Controller\\AbstractController has PHPDoc tag @method for method translate\(\) parameter \#2 \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Class App\\Core\\Mvc\\Controller\\AbstractController has PHPDoc tag @method for method useCaseBus\(\) parameter \#2 \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:__call\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:__call\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:__call\(\) has parameter \$method with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:dispatch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:dispatch\(\) has parameter \$action with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:dispatch\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:getHelpers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:getService\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:getService\(\) has parameter \$key with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:redirectToRoute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:redirectToRoute\(\) has parameter \$parameters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:redirectToRoute\(\) has parameter \$route with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:render\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:render\(\) has parameter \$template with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\AbstractController\:\:setContainer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\Controller\\AbstractController\:\:\$container has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\Controller\\AbstractController\:\:\$helpers has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/Controller/AbstractController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\ApiController\:\:dispatch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/ApiController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\ApiController\:\:dispatch\(\) has parameter \$action with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/ApiController.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\ApiController\:\:dispatch\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/ApiController.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\Controller\\Helper\\CsrfToken\:\:\$tokenName has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/CsrfToken.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\Translator\:\:__invoke\(\) has parameter \$vars with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/Translator.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\Controller\\Helper\\Translator\:\:\$translator has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\UseCaseBus\:\:__invoke\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\UseCaseBus\:\:__invoke\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\UseCaseBus\:\:__invoke\(\) has parameter \$useCase with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\UseCaseBus\:\:execute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\UseCaseBus\:\:execute\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\Controller\\Helper\\UseCaseBus\:\:execute\(\) has parameter \$useCase with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/Controller/Helper/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Asset\:\:__construct\(\) has parameter \$mediaServer with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Asset.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Asset\:\:__invoke\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Helper/Asset.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Asset\:\:__invoke\(\) has parameter \$path with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Asset.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Asset\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Helper/Asset.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Asset\:\:build\(\) has parameter \$path with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Asset.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\View\\Helper\\Asset\:\:\$mediaServer has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/View/Helper/Asset.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Escape\:\:__invoke\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Escape.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Layout\:\:__invoke\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Helper/Layout.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\View\\Helper\\Layout\:\:\$blocks type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/View/Helper/Layout.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Route\:\:__invoke\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Helper/Route.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Route\:\:__invoke\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Route.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Route\:\:__invoke\(\) has parameter \$parameters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Route.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\View\\Helper\\Route\:\:\$generator has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/View/Helper/Route.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Translator\:\:__invoke\(\) has parameter \$vars with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Translator.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\View\\Helper\\Translator\:\:\$translator has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/View/Helper/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Vite\:\:__invoke\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Helper/Vite.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Helper\\Vite\:\:__invoke\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Helper/Vite.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:__call\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:__call\(\) has parameter \$args with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:__call\(\) has parameter \$method with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:getHelper\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:getHelper\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:getHelpers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:getTemplatePath\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:getTemplatePath\(\) has parameter \$template with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:render\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:render\(\) has parameter \$template with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:setView\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\View\\Renderer\\PhpRenderer\:\:\$view has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Mvc/View/Renderer/PhpRenderer.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\RendererInterface\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/RendererInterface.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\RendererInterface\:\:render\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/RendererInterface.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\RendererInterface\:\:render\(\) has parameter \$template with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/Renderer/RendererInterface.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\Renderer\\RendererInterface\:\:setView\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/Renderer/RendererInterface.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:getGlobals\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:render\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:render\(\) has parameter \$template with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:setGlobals\(\) has parameter \$globals with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:setHelpers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\View\:\:setRenderer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Property App\\Core\\Mvc\\View\\View\:\:\$globals type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/View/View.php
+
+		-
+			message: '#^Method App\\Core\\Mvc\\View\\ViewFactory\:\:create\(\) has parameter \$globals with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Mvc/View/ViewFactory.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\LiteralRoute\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/LiteralRoute.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\LiteralRoute\:\:assemble\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/LiteralRoute.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\LiteralRoute\:\:\$path has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/LiteralRoute.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\Route\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/Route.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\Route\:\:assemble\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/Route.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\Route\:\:\$action has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/Route.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\Route\:\:\$controller has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/Route.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\Route\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/Route.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\RouteFactory\:\:create\(\) has parameter \$info with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/RouteFactory.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\RouteInterface\:\:assemble\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/RouteInterface.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\SegmentRoute\:\:__construct\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/SegmentRoute.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Route\\SegmentRoute\:\:assemble\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Route/SegmentRoute.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\SegmentRoute\:\:\$constraints has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/SegmentRoute.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\SegmentRoute\:\:\$parameters has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/SegmentRoute.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Route\\SegmentRoute\:\:\$path has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Route/SegmentRoute.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RouteGenerator\:\:generate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Routing/RouteGenerator.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RouteGenerator\:\:generate\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Routing/RouteGenerator.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RouteGenerator\:\:generate\(\) has parameter \$parameters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Routing/RouteGenerator.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\RouteGenerator\:\:\$routes has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/RouteGenerator.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RouteLoader\:\:createRoute\(\) has parameter \$info with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/RouteLoader.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RouteLoader\:\:load\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/RouteLoader.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RouteMatched\:\:__construct\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/RouteMatched.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\RouteMatcher\:\:\$routes has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/RouteMatcher.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Routes\:\:get\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Routing/Routes.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Routes\:\:getAll\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Routes.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\Routes\:\:setRoutes\(\) has parameter \$routes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Routing/Routes.php
+
+		-
+			message: '#^Property App\\Core\\Routing\\Routes\:\:\$routes has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Routing/Routes.php
+
+		-
+			message: '#^Method App\\Core\\Routing\\RoutesFactory\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Routing/RoutesFactory.php
+
+		-
+			message: '#^Method App\\Core\\Session\\Attribute\\AttributeBag\:\:initialize\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/Attribute/AttributeBag.php
+
+		-
+			message: '#^Method App\\Core\\Session\\Attribute\\AttributeBag\:\:replace\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/Attribute/AttributeBag.php
+
+		-
+			message: '#^Property App\\Core\\Session\\Attribute\\AttributeBag\:\:\$data has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Session/Attribute/AttributeBag.php
+
+		-
+			message: '#^Property App\\Core\\Session\\Attribute\\AttributeBag\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Session/Attribute/AttributeBag.php
+
+		-
+			message: '#^Method App\\Core\\Session\\Attribute\\AttributeBagInterface\:\:replace\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/Attribute/AttributeBagInterface.php
+
+		-
+			message: '#^Property App\\Core\\Session\\Session\:\:\$attributeName has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Session/Session.php
+
+		-
+			message: '#^Method App\\Core\\Session\\SessionBagInterface\:\:initialize\(\) has parameter \$array with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/SessionBagInterface.php
+
+		-
+			message: '#^Method App\\Core\\Session\\SessionBagProxy\:\:__construct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/SessionBagProxy.php
+
+		-
+			message: '#^Method App\\Core\\Session\\SessionBagProxy\:\:initialize\(\) has parameter \$array with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/SessionBagProxy.php
+
+		-
+			message: '#^Property App\\Core\\Session\\SessionBagProxy\:\:\$data type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/SessionBagProxy.php
+
+		-
+			message: '#^Method App\\Core\\Session\\Storage\\NativeSessionStorage\:\:getBag\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Session/Storage/NativeSessionStorage.php
+
+		-
+			message: '#^Property App\\Core\\Session\\Storage\\NativeSessionStorage\:\:\$bags type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Session/Storage/NativeSessionStorage.php
+
+		-
+			message: '#^Method App\\Core\\Session\\Storage\\SessionStorageInterface\:\:getBag\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Session/Storage/SessionStorageInterface.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:format\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:format\(\) has parameter \$message with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:format\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:loadDomain\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:setLocale\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:translate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\Translation\\Translator\:\:translate\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Property App\\Core\\Translation\\Translator\:\:\$messages type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Translation/Translator.php
+
+		-
+			message: '#^Method App\\Core\\UseCase\\UseCaseBus\:\:execute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/UseCase/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\UseCase\\UseCaseBus\:\:execute\(\) has parameter \$request with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/UseCase/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\UseCase\\UseCaseBus\:\:execute\(\) has parameter \$useCaseClass with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Core/UseCase/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\UseCase\\UseCaseBus\:\:setContainer\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/UseCase/UseCaseBus.php
+
+		-
+			message: '#^Property App\\Core\\UseCase\\UseCaseBus\:\:\$container has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/UseCase/UseCaseBus.php
+
+		-
+			message: '#^Property App\\Core\\UseCase\\UseCaseBus\:\:\$locator has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/UseCase/UseCaseBus.php
+
+		-
+			message: '#^Method App\\Core\\UseCase\\UseCaseInterface\:\:execute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/UseCase/UseCaseInterface.php
+
+		-
+			message: '#^Method App\\Core\\UseCase\\UseCaseInterface\:\:execute\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/UseCase/UseCaseInterface.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\Storage\\DbStorage\:\:log\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/Storage/DbStorage.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\Storage\\DbStorage\:\:log\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/Storage/DbStorage.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\Storage\\StorageInterface\:\:log\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/Storage/StorageInterface.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\Storage\\StorageInterface\:\:log\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/Storage/StorageInterface.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:__construct\(\) has parameter \$levels with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:debug\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:debug\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:error\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:error\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:info\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:info\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:log\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:log\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:warning\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Core\\Watchdog\\WatchdogService\:\:warning\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Property App\\Core\\Watchdog\\WatchdogService\:\:\$_levels has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Property App\\Core\\Watchdog\\WatchdogService\:\:\$levels type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Core/Watchdog/WatchdogService.php
+
+		-
+			message: '#^Method App\\Oidc\\Command\\CreateCertificateCommand\:\:getArguments\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Command/CreateCertificateCommand.php
+
+		-
+			message: '#^Method App\\Oidc\\Command\\CreateCertificateCommand\:\:getOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Command/CreateCertificateCommand.php
+
+		-
+			message: '#^Method App\\Oidc\\Command\\CreateClientCommand\:\:getArguments\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Command/CreateClientCommand.php
+
+		-
+			message: '#^Method App\\Oidc\\Command\\CreateClientCommand\:\:getOptions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Command/CreateClientCommand.php
+
+		-
+			message: '#^Property App\\Oidc\\Cors\:\:\$origins type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Cors.php
+
+		-
+			message: '#^Method App\\Oidc\\Introspection\:\:__construct\(\) has parameter \$issuer with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Oidc/Introspection.php
+
+		-
+			message: '#^Method App\\Oidc\\Introspection\:\:build\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Oidc/Introspection.php
+
+		-
+			message: '#^Method App\\Oidc\\Introspection\:\:getGrantTypesSupported\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Oidc/Introspection.php
+
+		-
+			message: '#^Property App\\Oidc\\Introspection\:\:\$issuer has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Oidc/Introspection.php
+
+		-
+			message: '#^Method App\\Oidc\\Jwks\:\:toJwk\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Jwks.php
+
+		-
+			message: '#^Method App\\Oidc\\Repository\\ClientEntityRepository\:\:findByClientId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Oidc/Repository/ClientEntityRepository.php
+
+		-
+			message: '#^Method App\\Oidc\\Repository\\ClientEntityRepositoryInterface\:\:findByClientId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Oidc/Repository/ClientEntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Oidc\\Repository\\ScopeEntityRepository\:\:findByName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Oidc/Repository/ScopeEntityRepository.php
+
+		-
+			message: '#^Method App\\Oidc\\Repository\\ScopeEntityRepositoryInterface\:\:findByName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Oidc/Repository/ScopeEntityRepositoryInterface.php
+
+		-
+			message: '#^Method App\\Oidc\\Server\\Entity\\ClientEntity\:\:__construct\(\) has parameter \$redirectUri with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Server/Entity/ClientEntity.php
+
+		-
+			message: '#^Method App\\Oidc\\Server\\Repository\\AccessTokenRepository\:\:getNewToken\(\) has parameter \$userIdentifier with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Oidc/Server/Repository/AccessTokenRepository.php
+
+		-
+			message: '#^Method App\\Oidc\\UseCase\\CreateClientUseCase\:\:execute\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/UseCase/CreateClientUseCase.php
+
+		-
+			message: '#^Method App\\Oidc\\Userinfo\:\:build\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/Oidc/Userinfo.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:assertCanManage\(\) has parameter \$actorPermissions with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:create\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:get\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:list\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:parseSort\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:serialize\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:serializeWithRoles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:update\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:validate\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Admin\\UserAdminService\:\:validate\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Admin/UserAdminService.php
+
+		-
+			message: '#^Method App\\User\\Repository\\UserRepository\:\:applySearch\(\) has parameter \$qb with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/User/Repository/UserRepository.php
+
+		-
+			message: '#^Method App\\User\\Repository\\UserRepository\:\:insert\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/User/Repository/UserRepository.php
+
+		-
+			message: '#^Method App\\User\\Repository\\UserRepository\:\:search\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Repository/UserRepository.php
+
+		-
+			message: '#^Method App\\User\\Repository\\UserRepository\:\:update\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/User/Repository/UserRepository.php
+
+		-
+			message: '#^Method App\\User\\Repository\\UserRepository\:\:update\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/User/Repository/UserRepository.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:assertEditable\(\) has parameter \$actorPermissions with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:assertEditable\(\) has parameter \$role with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:create\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:existing\(\) has parameter \$ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:get\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:permissionsByRole\(\) has parameter \$roleIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:permissionsOfRoles\(\) has parameter \$roleIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:rolesForUsers\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:savePermissions\(\) has parameter \$permissions with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:serialize\(\) has parameter \$permissionsByRole with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:serialize\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:setUserRoles\(\) has parameter \$roleIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:update\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:validate\(\) has parameter \$current with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
+
+		-
+			message: '#^Method App\\User\\Role\\RoleService\:\:validate\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/User/Role/RoleService.php
