@@ -78,6 +78,7 @@ final class AuthNameTest extends TestCase
             'Bienvenue' => $view->render('auth/home', ['isLoggedIn' => true]),
         ];
         foreach ($pages as $title => $html) {
+            self::assertStringContainsString('<html lang="fr">', $html);
             self::assertStringContainsString("<title>$title – Club Auth</title>", $html);
             self::assertStringContainsString('alt="Club Auth"', $html);
             self::assertStringContainsString('font-medium text-gray-600">Club Auth</p>', $html);

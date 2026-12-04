@@ -2,7 +2,6 @@
 <?php $this->layout()->startBlock('title'); ?>
 <?php echo $this->translate('Welcome'); ?>
 <?php $this->layout()->endBlock(); ?>
-<?php $this->layout()->startBlock('lang'); ?>fr<?php $this->layout()->endBlock(); ?>
 
 <?php $this->layout()->startBlock('content'); ?>
 <main class="w-full rounded-lg bg-white p-8 shadow-md">

@@ -5,7 +5,7 @@ $name = $this->authName();
 $title = trim((string) $this->layout()->block('title', ''));
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo $this->escape($this->layout()->block('lang', 'en')); ?>">
+<html lang="<?php echo $this->escape($this->layout()->block('lang', 'fr')); ?>">
 
 <head>
     <meta charset="utf-8">
