@@ -158,7 +158,7 @@ class RoleService
         $values = $this->validate($data, null);
         $this->assertWithin($values['permissions'], $actorPermissions);
 
-        if (isset($data['id']) && $data['id'] !== '' && $data['id'] !== null) {
+        if (isset($data['id']) && $data['id'] !== '') {
             $id = is_string($data['id']) ? $data['id'] : '';
             if (!preg_match(self::ID_PATTERN, $id)) {
                 throw new UserValidationException(['id' => 'Use lowercase letters, digits, "-" or "_" (80 characters max).']);

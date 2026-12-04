@@ -139,7 +139,7 @@ class Db
         if ($where) {
             if ($where instanceof ExprInterface) {
                 $sql .= ' WHERE ' . $where->build();
-            } elseif (is_string($where) && $where !== '') {
+            } else {
                 $sql .= ' WHERE ' . $where;
             }
         }
@@ -158,7 +158,7 @@ class Db
         if ($where) {
             if ($where instanceof ExprInterface) {
                 $sql .= ' WHERE ' . $where->build();
-            } elseif (is_string($where) && $where !== '') {
+            } else {
                 $sql .= ' WHERE ' . $where;
             }
         }

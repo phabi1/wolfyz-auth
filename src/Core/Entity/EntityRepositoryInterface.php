@@ -36,4 +36,6 @@ interface EntityRepositoryInterface
     public function commit(): void;
 
     public function rollback(): void;
+
+    public function unserialize($data): \stdClass;
 }

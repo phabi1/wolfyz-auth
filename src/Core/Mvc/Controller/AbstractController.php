@@ -7,6 +7,13 @@ use App\Core\Di\ContainerAwareTrait;
 use App\Core\Http\Response;
 use App\Core\Http\RedirectResponse;
 
+/**
+ * Controller helpers, resolved by __call() from the "controller.helpers" locator.
+ *
+ * @method \App\Core\Mvc\Controller\Helper\CsrfToken csrfToken()
+ * @method string translate(string $key, array $vars = [], ?string $domain = null, ?string $locale = null)
+ * @method mixed useCaseBus(string $useCase, array $data = [])
+ */
 abstract class AbstractController implements ContainerAwareInterface
 {
     use ContainerAwareTrait;

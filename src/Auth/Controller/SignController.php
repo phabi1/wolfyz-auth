@@ -77,6 +77,7 @@ class SignController extends AbstractController
             $csrf = (string) ($request->body->get('csrf') ?? '');
             $code = $request->body->get('code');
             $code = is_string($code) ? $code : '';
+            /** @var \App\Auth\Otp\OtpService $otp */
             $otp = $this->getService('auth.otp');
             $userId = $pending['user_id'];
 
@@ -89,10 +90,11 @@ class SignController extends AbstractController
                 $this->getService('auth.authentication')->login($userId, 'local', ['mfa' => 'otp']);
 
                 return new RedirectResponse($this->redirectTarget());
-            } elseif ($otp->isLocked($userId)) {
-                $data['error'] = $this->translate('Too many invalid codes. Please try again in a few minutes.');
             } else {
-                $data['error'] = $this->translate('Invalid code.');
+                // The failed attempt may just have locked the code.
+                $data['error'] = $otp->isLocked($userId)
+                    ? $this->translate('Too many invalid codes. Please try again in a few minutes.')
+                    : $this->translate('Invalid code.');
             }
         }
 

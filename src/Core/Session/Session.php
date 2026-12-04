@@ -87,6 +87,10 @@ class Session
 
     private function getAttributeBag(): AttributeBagInterface
     {
-        return $this->storage->getBag($this->attributeName);
+        $bag = $this->storage->getBag($this->attributeName);
+        if (!$bag instanceof AttributeBagInterface) {
+            throw new \LogicException("Session bag \"{$this->attributeName}\" is not registered.");
+        }
+        return $bag;
     }
 }

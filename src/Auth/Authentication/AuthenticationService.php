@@ -96,6 +96,10 @@ class AuthenticationService
 
     private function getAuthBag(): AuthBag
     {
-        return $this->session->getBag('auth');
+        $bag = $this->session->getBag('auth');
+        if (!$bag instanceof AuthBag) {
+            throw new \LogicException('Session bag "auth" is not registered.');
+        }
+        return $bag;
     }
 }

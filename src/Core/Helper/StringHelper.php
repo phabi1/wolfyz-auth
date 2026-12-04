@@ -395,7 +395,7 @@ class StringHelper
 
             // Used for locale-specific rules.
             if (empty($locale)) {
-                $locale = get_locale();
+                $locale = 'fr_FR';
             }
 
             /*
