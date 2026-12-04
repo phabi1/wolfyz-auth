@@ -57,7 +57,6 @@ abstract class UserTestCase extends TestCase
         ) as $name => $definition) {
             $definitions->register($name, $definition);
         }
-        $session = $this->createMock(Session::class);
         $this->container = new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/user.php',
@@ -65,8 +64,14 @@ abstract class UserTestCase extends TestCase
             [
                 'db' => ['factory' => fn () => $this->db],
                 'entity.definition' => ['factory' => fn () => $definitions],
-                'session' => ['factory' => fn () => $session],
+                'session' => ['factory' => fn () => $this->session()],
             ],
         ));
+    }
+
+    /** Session of the container, created when first used. */
+    protected function session(): Session
+    {
+        return $this->createMock(Session::class);
     }
 }

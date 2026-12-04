@@ -19,8 +19,17 @@ class ProfileController extends AbstractController
             return new RedirectResponse('/signin');
         }
         $userId = $authenticationService->getIdentity()->getId();
+        $user = $this->getService('entity.manager')->getRepository('user')->findById($userId);
+        if ($user === null) {
+            // Account deleted while signed in.
+            $authenticationService->logout();
+
+            return new RedirectResponse('/signin');
+        }
 
         return $this->render('user/profile/index', [
+            'user' => $user,
+            'roles' => array_column($this->getService('user.roles')->rolesForUsers([$userId], true)[$userId] ?? [], 'label'),
             'otpEnabled' => $this->getService('auth.otp')->isEnabled($userId),
         ]);
     }
