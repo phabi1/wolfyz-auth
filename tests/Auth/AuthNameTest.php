@@ -67,17 +67,27 @@ final class AuthNameTest extends TestCase
         $home = $view->render('auth/home', ['isLoggedIn' => true]);
         self::assertStringContainsString('<h1 class="mb-4 text-3xl font-semibold">Bienvenue sur Club Auth</h1>', $home);
         self::assertStringContainsString('Bienvenue sur Club Auth</title>', preg_replace('/\s+<\/title>/', '</title>', $home));
-        $signin = preg_replace('/\s+/', ' ', $view->render('auth/signin', ['csrf' => 'token']));
-        self::assertStringContainsString('<title>Se connecter à Club Auth</title>', $signin);
-        self::assertStringContainsString('<h1 class="mb-4 text-center text-2xl font-semibold">Se connecter à Club Auth</h1>', $signin);
-        $signup = $view->render('auth/signup', ['csrf' => 'token']);
-        self::assertStringContainsString('<title>S&#039;inscrire sur Club Auth</title>', $signup);
-        self::assertStringContainsString('font-semibold">S&#039;inscrire sur Club Auth</h1>', $signup);
-        $forgot = $view->render('auth/password-forgot', ['csrf' => 'token', 'email' => '', 'error' => null, 'message' => null]);
-        self::assertStringContainsString('<title>Réinitialisez votre mot de passe Club Auth</title>', $forgot);
-        self::assertStringContainsString('font-semibold">Réinitialisez votre mot de passe Club Auth</h1>', $forgot);
-        foreach (['default', 'auth'] as $layout) {
-            self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . "/views/layouts/$layout.php"));
+        self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . '/views/layouts/default.php'));
+    }
+
+    /** The auth layout names the server once; its pages only give their own title. */
+    public function testAuthLayoutNamesTheServerOnce(): void
+    {
+        $view = $this->container->get('view');
+        $pages = [
+            'Se connecter' => $view->render('auth/signin', ['csrf' => 'token']),
+            'S&#039;inscrire' => $view->render('auth/signup', ['csrf' => 'token']),
+            'Demander la réinitialisation du mot de passe' => $view->render('auth/password-forgot', ['csrf' => 'token', 'email' => '', 'error' => null, 'message' => null]),
+        ];
+        foreach ($pages as $title => $html) {
+            self::assertStringContainsString("<title>$title – Club Auth</title>", $html);
+            self::assertStringContainsString('alt="Club Auth"', $html);
+            self::assertStringContainsString('font-medium text-gray-600">Club Auth</p>', $html);
+            self::assertStringContainsString("font-semibold\">$title</h1>", $html);
+            self::assertSame(3, substr_count($html, 'Club Auth'), $title);
+        }
+        foreach (['signin', 'signup', 'password-forgot', 'password-reset', 'signin-otp', 'email-verified'] as $page) {
+            self::assertStringNotContainsString('authName', file_get_contents(APP_DIR . "/views/auth/$page.php"), $page);
         }
     }
 
