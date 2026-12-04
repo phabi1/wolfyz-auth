@@ -31,6 +31,13 @@ return [
             'auth_code_ttl' => 'PT10M',
         ],
     ],
+    // Variables given to every view (templates, layouts and emails).
+    'view' => [
+        'globals' => [
+            // Language of the pages and emails (<html lang>).
+            'lang' => getenv('VIEW_LANG') ?: 'fr',
+        ],
+    ],
     // Club contact address given in security emails (e.g. "contact the
     // club"); falls back to mail.from.email when empty.
     'contact' => [

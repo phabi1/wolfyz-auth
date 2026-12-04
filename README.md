@@ -371,6 +371,16 @@ Run the focused catalogue and placeholder tests with:
 php vendor/bin/phpunit --bootstrap vendor/autoload.php --do-not-cache-result tests/Translation
 ```
 
+### View globals
+
+`view.globals` holds variables given to every template, layout and email,
+e.g. `'view' => ['globals' => ['lang' => 'fr']]` (`VIEW_LANG`): the
+`<html lang>` of the pages and HTML emails (`fr` when unset; a page's `lang`
+block still wins). A template's own data take precedence over the globals.
+In code: `$view->addGlobal('name', $value)`, `setGlobals([...])`. Names must be
+valid PHP variable names, other than the renderer's own (`this`, `template`,
+`data`, `templatePath`, `content`).
+
 ### Frontend assets (Vite)
 
 Vite requires Node.js 20.19+ or 22.12+; Compose uses Node.js 22.

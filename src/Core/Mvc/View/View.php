@@ -10,6 +10,12 @@ class View
 
     private Locator $helpers;
 
+    /** Names the PHP renderer uses itself. */
+    private const RESERVED = ['this', 'template', 'data', 'templatePath', 'content'];
+
+    /** Variables given to every template and layout ("view.globals" parameter). */
+    private array $globals = [];
+
     public function setRenderer(Renderer\RendererInterface $renderer)
     {
         $this->renderer = $renderer;
@@ -26,15 +32,41 @@ class View
         $this->helpers = $helpers;
     }
 
+    public function addGlobal(string $name, mixed $value): void
+    {
+        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name) || in_array($name, self::RESERVED, true)) {
+            throw new \InvalidArgumentException(sprintf('"%s" cannot be a view variable name.', $name));
+        }
+        $this->globals[$name] = $value;
+    }
+
+    /** Replaces the global variables. */
+    public function setGlobals(array $globals): void
+    {
+        $this->globals = [];
+        foreach ($globals as $name => $value) {
+            $this->addGlobal((string) $name, $value);
+        }
+    }
+
+    public function getGlobals(): array
+    {
+        return $this->globals;
+    }
+
+    /**
+     * Renders a template, then its layout if it extends one. Both get the
+     * global variables; the template's own data take precedence over them.
+     */
     public function render($template, $data = [])
     {
         try {
             if ($this->renderer) {
-                $content = $this->renderer->render($template, $data);
+                $content = $this->renderer->render($template, array_merge($this->globals, $data));
                 $layoutHelper = $this->getHelpers()->get('layout');
                 if ($layoutHelper->hasLayout()) {
                     $layoutName = $layoutHelper->getLayout();
-                    $content = $this->renderer->render('layouts/' . $layoutName);
+                    $content = $this->renderer->render('layouts/' . $layoutName, $this->globals);
                 }
                 $layoutHelper->reset();
                 return $content;

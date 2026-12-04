@@ -2,7 +2,7 @@
 $logoUrl = $this->asset('img/logo.png');
 $siteName = $this->authName();
 ?>
-<html lang="<?php echo $this->escape($this->layout()->block('lang', 'fr')); ?>">
+<html lang="<?php echo $this->escape($this->layout()->block('lang', $lang ?? 'fr')); ?>">
 
 <body
     style="margin: 0; padding: 0; background-color: #f4f7fb; font-family: Arial, Helvetica, sans-serif; color: #1f2937;">

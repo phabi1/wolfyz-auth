@@ -52,7 +52,7 @@ return [
     ],
     'view' => [
         'factory' => [App\Core\Mvc\View\ViewFactory::class, 'create'],
-        'arguments' => ['@view.helper'],
+        'arguments' => ['@view.helper', '!view.globals'],
     ],
     'view.helper' => [
         'class' => App\Core\Di\Locator::class,
