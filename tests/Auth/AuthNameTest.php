@@ -61,7 +61,12 @@ final class AuthNameTest extends TestCase
         self::assertStringContainsString('Le mot de passe de votre compte Club Auth jane@example.com a été modifié le 04/12/2026 à 10:30.', $view->render('mails/auth/password/changed.text', $changed));
         self::assertStringContainsString('Le mot de passe de votre compte Club Auth jane@example.com a été modifié le 04/12/2026 à 10:30.', $view->render('mails/auth/password/changed.html', $changed));
         foreach (['mails/auth/password/reset.html' => $variables, 'mails/auth/email/verify.html' => $verify, 'mails/auth/password/changed.html' => $changed] as $mail => $mailVariables) {
-            self::assertStringStartsWith('<html lang="fr">', trim($view->render($mail, $mailVariables)), $mail);
+            $html = $view->render($mail, $mailVariables);
+            self::assertStringStartsWith('<html lang="fr">', trim($html), $mail);
+            self::assertStringContainsString('alt="Club Auth"', $html, $mail);
+            self::assertStringContainsString("L&#039;équipe Club Auth", $html, $mail);
+            self::assertStringNotContainsString('Roller Les Loups', $html, $mail);
+            self::assertStringEndsWith("L'équipe Club Auth", trim($view->render(str_replace('.html', '.text', $mail), $mailVariables)), $mail);
         }
         $emailChanged = ['formerEmail' => 'old@example.com', 'newEmail' => 'new@example.com', 'date' => '04/12/2026', 'time' => '10:30', 'contactEmail' => null];
         self::assertSame("L'adresse e-mail de votre compte Club Auth a été modifiée", trim($view->render('mails/auth/email/changed.subject', $emailChanged)));

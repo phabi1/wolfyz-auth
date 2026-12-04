@@ -1,6 +1,6 @@
 <?php
 $logoUrl = $this->asset('img/logo.png');
-$siteName = 'Roller Les Loups';
+$siteName = $this->authName();
 ?>
 <html lang="<?php echo $this->escape($this->layout()->block('lang', 'fr')); ?>">
 
@@ -18,11 +18,11 @@ $siteName = 'Roller Les Loups';
                                 style="background-color: transparent; border-radius: 0; box-shadow: none;">
                                 <tr>
                                     <td align="center" style="padding: 0 24px 10px; text-align: center;">
-                                        <img src="<?php echo $logoUrl; ?>" alt="<?php echo $siteName; ?>"
+                                        <img src="<?php echo $logoUrl; ?>" alt="<?php echo $this->escape($siteName); ?>"
                                             style="display: block; max-height: 60px; width: auto; margin: 0 auto 10px; border: 0; outline: none; text-decoration: none;" />
                                         <div
                                             style="font-size: 22px; line-height: 1.3; font-weight: bold; color: #2c2c2c; letter-spacing: 0.3px; text-align: center;">
-                                            <?php echo $siteName; ?>
+                                            <?php echo $this->escape($siteName); ?>
                                         </div>
                                     </td>
                                 </tr>
@@ -49,7 +49,7 @@ $siteName = 'Roller Les Loups';
                         <td style="padding: 0 32px 32px;">
                             <div
                                 style="border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 12px; line-height: 1.6; color: #64748b; text-align: center;">
-                                <?php echo $this->translate("Team {siteName}", ['siteName' => $siteName]); ?>
+                                <?php echo $this->escape($this->translate("Team {siteName}", ['siteName' => $siteName])); ?>
                             </div>
                         </td>
                     </tr>
