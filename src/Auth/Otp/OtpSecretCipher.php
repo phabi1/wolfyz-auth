@@ -8,8 +8,8 @@ use App\Core\Config\Parameters;
  * Encrypts the TOTP secrets at rest (libsodium secretbox), so that a database
  * dump alone does not allow generating codes.
  *
- * The key is derived from the "otp.encryption_key" parameter, or from
- * "oidc.encryption_key" when it is not set. Changing that key makes the
+ * The key is derived from the "auth.otp.encryption_key" parameter, or from
+ * "auth.oidc.encryption_key" when it is not set. Changing that key makes the
  * stored secrets unreadable: users would have to enroll again.
  */
 class OtpSecretCipher
@@ -57,9 +57,9 @@ class OtpSecretCipher
     private function key(): string
     {
         if ($this->key === null) {
-            $material = (string) ($this->parameters->get('otp.encryption_key') ?: $this->parameters->get('oidc.encryption_key'));
+            $material = (string) ($this->parameters->get('auth.otp.encryption_key') ?: $this->parameters->get('auth.oidc.encryption_key'));
             if ($material === '') {
-                throw new \RuntimeException('No OTP encryption key configured (otp.encryption_key or oidc.encryption_key).');
+                throw new \RuntimeException('No OTP encryption key configured (auth.otp.encryption_key or auth.oidc.encryption_key).');
             }
             $this->key = hash_hmac('sha256', 'wolf-auth-otp', $material, true);
         }

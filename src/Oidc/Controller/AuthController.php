@@ -117,7 +117,7 @@ class AuthController extends ApiController
         $jwks = $this->getService('oidc.jwks');
 
         $paths = [
-            $parameters->get('oidc.public_key'),
+            $parameters->get('auth.oidc.public_key'),
         ];
         $keys = [];
         foreach ($paths as $publicKeyPath) {

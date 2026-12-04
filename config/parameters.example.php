@@ -7,22 +7,26 @@ return [
         'username' => getenv('DB_USERNAME'),
         'password' => getenv('DB_PASSWORD'),
     ],
-    'oidc' => [
-        'cors' => [
-            'allowed_origins' => array_values(array_filter(array_map(
-                'trim', explode(',', getenv('OIDC_CORS_ALLOWED_ORIGINS') ?: ''),
-            ))),
+    'auth' => [
+        // Two-factor authentication (TOTP): name shown in authenticator apps.
+        'otp' => [
+            'issuer' => getenv('OTP_ISSUER') ?: 'Wolf Auth',
         ],
-    ],
-    'oauth2' => [
-        'issuer' => getenv('OAUTH2_ISSUER'),
-        'private_key' => getenv('OAUTH2_PRIVATE_KEY'),
-        'public_key' => dirname(getenv('OAUTH2_PRIVATE_KEY')) . '/oauth2-public.key',
-        'passphrase' => getenv('OAUTH2_PASSPHRASE') ?: null,
-        'encryption_key' => getenv('OAUTH2_ENCRYPTION_KEY'),
-        'access_token_ttl' => 'PT1H',
-        'refresh_token_ttl' => 'P1M',
-        'auth_code_ttl' => 'PT10M',
+        'oidc' => [
+            'cors' => [
+                'allowed_origins' => array_values(array_filter(array_map(
+                    'trim', explode(',', getenv('OIDC_CORS_ALLOWED_ORIGINS') ?: ''),
+                ))),
+            ],
+            'issuer' => getenv('OIDC_ISSUER'),
+            'private_key' => getenv('OIDC_PRIVATE_KEY'),
+            'public_key' => dirname(getenv('OIDC_PRIVATE_KEY')) . '/oauth2-public.key',
+            'passphrase' => getenv('OIDC_PASSPHRASE') ?: null,
+            'encryption_key' => getenv('OIDC_ENCRYPTION_KEY'),
+            'access_token_ttl' => 'PT1H',
+            'refresh_token_ttl' => 'P1M',
+            'auth_code_ttl' => 'PT10M',
+        ],
     ],
     // Club contact address given in security emails (e.g. "contact the
     // club"); falls back to mail.from.email when empty.

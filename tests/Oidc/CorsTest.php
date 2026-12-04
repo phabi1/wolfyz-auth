@@ -29,7 +29,7 @@ class CorsTest extends TestCase
     {
         $this->globals = [$_SERVER, $_GET, $_POST];
         $this->cors = new Cors(new Parameters([
-            'oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200', 'https://club.example.com']]],
+            'auth' => ['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200', 'https://club.example.com']]]],
         ]));
     }
 
@@ -147,7 +147,7 @@ class CorsTest extends TestCase
             public function __construct(private object $controller) {}
             public function get(string $id): object { return $this->controller; }
         };
-        $parameters = new Parameters(['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200']]]]);
+        $parameters = new Parameters(['auth' => ['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200']]]]]);
         $container = new Container([
             'route.matcher' => ['factory' => fn () => $matcher],
             'controller' => ['factory' => fn () => $locator],
@@ -243,7 +243,7 @@ class CorsTest extends TestCase
     public function testInvalidOriginConfigurationFailsExplicitly(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        new Cors(new Parameters(['oidc' => ['cors' => ['allowed_origins' => ['*']]]]));
+        new Cors(new Parameters(['auth' => ['oidc' => ['cors' => ['allowed_origins' => ['*']]]]]));
     }
 
     public function testPsrResponsePreservesExistingVaryAndResponseBody(): void

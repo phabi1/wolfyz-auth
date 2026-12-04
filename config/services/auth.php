@@ -47,7 +47,7 @@ return [
     ],
     'auth.otp' => [
         'class' => App\Auth\Otp\OtpService::class,
-        'arguments' => ['@entity.manager', '@auth.otp.cipher', 'Wolf Auth'],
+        'arguments' => ['@entity.manager', '@auth.otp.cipher', '!auth.otp.issuer'],
     ],
     'auth.command.otp-disable' => [
         'class' => App\Auth\Command\DisableOtpCommand::class,
