@@ -26,14 +26,19 @@ final class MailerLanguageTest extends TestCase
         self::assertSame('fr', $this->language($this->message([])));
     }
 
-    public function testFollowsTheLangViewGlobal(): void
+    public function testFollowsTheLanguageParameter(): void
     {
-        self::assertSame('en', $this->language($this->message(['view' => ['globals' => ['lang' => 'en']]])));
+        self::assertSame('en', $this->language($this->message(['language' => 'en'])));
+    }
+
+    public function testFollowsTheCurrentLanguage(): void
+    {
+        self::assertSame('es', $this->language($this->message([], [], 'es')));
     }
 
     public function testTheLangOptionWins(): void
     {
-        self::assertSame('de', $this->language($this->message(['view' => ['globals' => ['lang' => 'en']]], ['lang' => 'de'])));
+        self::assertSame('de', $this->language($this->message(['language' => 'en'], ['lang' => 'de'])));
     }
 
     public function testTheHeaderIsInTheSentMessage(): void
@@ -44,7 +49,7 @@ final class MailerLanguageTest extends TestCase
         self::assertStringContainsString("Content-Language: fr\r\n", $message->getSentMIMEMessage());
     }
 
-    private function message(array $parameters, array $options = []): PHPMailer
+    private function message(array $parameters, array $options = [], ?string $current = null): PHPMailer
     {
         $parameters += ['mail' => [
             'from' => ['email' => 'no-reply@example.com', 'name' => 'Wolf Auth'],
@@ -55,7 +60,10 @@ final class MailerLanguageTest extends TestCase
             require APP_DIR . '/config/services/auth.php',
             ['parameters' => ['factory' => fn () => new Parameters($parameters)]],
         ));
-        $mailer = new Mailer($container->get('view'), $container->get('parameters'));
+        if ($current !== null) {
+            $container->get('language')->set($current);
+        }
+        $mailer = $container->get('mailer');
         $create = new \ReflectionMethod(Mailer::class, 'createMessage');
 
         return $create->invoke($mailer, 'jane@example.com', 'Sujet', '<p>Bonjour</p>', 'Bonjour', $options);

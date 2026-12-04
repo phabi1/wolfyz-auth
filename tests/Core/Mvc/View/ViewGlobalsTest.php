@@ -25,9 +25,10 @@ final class ViewGlobalsTest extends TestCase
 
     public function testGlobalsComeFromTheParameters(): void
     {
-        $view = $this->view(['view' => ['globals' => ['lang' => 'en']]]);
+        $view = $this->view(['view' => ['globals' => ['siteColor' => 'red', 'lang' => 'en']]]);
 
-        self::assertSame(['authName' => 'Wolf Auth', 'lang' => 'en'], $view->getGlobals());
+        // The parameter wins over the services (here the language's "lang").
+        self::assertSame(['lang' => 'en', 'authName' => 'Wolf Auth', 'siteColor' => 'red'], $view->getGlobals());
         // The layout gets them too: the mail layout's <html lang>.
         self::assertStringStartsWith('<html lang="en">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
     }
@@ -36,8 +37,31 @@ final class ViewGlobalsTest extends TestCase
     {
         $view = $this->view([]);
 
-        self::assertSame(['authName' => 'Wolf Auth'], $view->getGlobals());
+        self::assertSame(['lang' => 'fr', 'authName' => 'Wolf Auth'], $view->getGlobals());
         self::assertStringStartsWith('<html lang="fr">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
+    }
+
+    public function testTheLangFollowsTheCurrentLanguage(): void
+    {
+        $container = $this->container(['language' => 'en']);
+        $view = $container->get('view');
+        $render = fn (): string => trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL]));
+
+        self::assertStringStartsWith('<html lang="en">', $render());
+        // Read at each rendering: changing the language after the view is built counts.
+        $container->get('language')->set('de');
+        self::assertStringStartsWith('<html lang="de">', $render());
+        self::assertSame('de', $view->getGlobals()['lang']);
+    }
+
+    public function testProvidersAreCheckedLikeGlobals(): void
+    {
+        $view = $this->view([]);
+        $view->addGlobalProvider('counter', fn (): int => 42);
+        self::assertSame(42, $view->getGlobals()['counter']);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $view->addGlobalProvider('templatePath', fn (): string => '/etc/passwd');
     }
 
     public function testTaggedServicesGiveGlobals(): void
@@ -62,10 +86,11 @@ final class ViewGlobalsTest extends TestCase
 
     public function testSetGlobalsReplacesThem(): void
     {
-        $view = $this->view(['view' => ['globals' => ['lang' => 'en']]]);
-        $view->setGlobals(['siteColor' => 'red']);
+        $view = $this->view(['view' => ['globals' => ['siteColor' => 'red']]]);
+        $view->setGlobals(['siteColor' => 'blue']);
 
-        self::assertSame(['siteColor' => 'red'], $view->getGlobals());
+        // The services' globals stay.
+        self::assertSame(['lang' => 'fr', 'authName' => 'Wolf Auth', 'siteColor' => 'blue'], $view->getGlobals());
     }
 
     public static function invalidNames(): array
@@ -82,12 +107,15 @@ final class ViewGlobalsTest extends TestCase
 
     private function view(array $parameters): View
     {
-        $container = new Container(array_merge(
+        return $this->container($parameters)->get('view');
+    }
+
+    private function container(array $parameters): Container
+    {
+        return new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/auth.php',
             ['parameters' => ['factory' => fn () => new Parameters($parameters)]],
         ));
-
-        return $container->get('view');
     }
 }

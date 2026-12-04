@@ -4,6 +4,7 @@ namespace App\Core\Mail;
 
 use App\Core\Config\Parameters;
 use App\Core\Mvc\View\View;
+use App\Core\Translation\Language;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 
@@ -15,7 +16,7 @@ class Mailer
 
     private $smtp;
 
-    public function __construct(View $view, Parameters $parameters)
+    public function __construct(View $view, Parameters $parameters, private ?Language $language = null)
     {
         $this->view = $view;
         $this->from = $parameters->get('mail.from');
@@ -54,8 +55,7 @@ class Mailer
 
     /**
      * The message, ready to send. Its language (Content-Language header, for
-     * the text part too) is the "lang" option, else the "lang" global view
-     * variable, else French.
+     * the text part too) is the "lang" option, else the current language.
      */
     private function createMessage(string $to, string $subject, string $html, string $text, array $options = []): PHPMailer
     {
@@ -111,7 +111,7 @@ class Mailer
         if (!empty($text)) {
             $mail->AltBody = $text;
         }
-        $lang = (string) ($options['lang'] ?? $this->view->getGlobals()['lang'] ?? 'fr');
+        $lang = (string) ($options['lang'] ?? ($this->language ?? new Language())->get());
         if ($lang !== '') {
             $mail->addCustomHeader('Content-Language', $lang);
         }

@@ -16,6 +16,9 @@ class View
     /** Variables given to every template and layout ("view.globals" parameter). */
     private array $globals = [];
 
+    /** @var array<string, callable> global variables computed at each rendering */
+    private array $providers = [];
+
     public function setRenderer(Renderer\RendererInterface $renderer)
     {
         $this->renderer = $renderer;
@@ -34,13 +37,29 @@ class View
 
     public function addGlobal(string $name, mixed $value): void
     {
-        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name) || in_array($name, self::RESERVED, true)) {
-            throw new \InvalidArgumentException(sprintf('"%s" cannot be a view variable name.', $name));
-        }
+        $this->checkName($name);
         $this->globals[$name] = $value;
     }
 
-    /** Replaces the global variables. */
+    /**
+     * A global variable whose value is computed at each rendering, so that it
+     * follows changes (e.g. the current language). A value set with
+     * addGlobal()/setGlobals() under the same name wins over it.
+     */
+    public function addGlobalProvider(string $name, callable $provider): void
+    {
+        $this->checkName($name);
+        $this->providers[$name] = $provider;
+    }
+
+    private function checkName(string $name): void
+    {
+        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name) || in_array($name, self::RESERVED, true)) {
+            throw new \InvalidArgumentException(sprintf('"%s" cannot be a view variable name.', $name));
+        }
+    }
+
+    /** Replaces the global variables (not the providers). */
     public function setGlobals(array $globals): void
     {
         $this->globals = [];
@@ -49,9 +68,15 @@ class View
         }
     }
 
+    /** The global variables now: the providers' values, then the set ones. */
     public function getGlobals(): array
     {
-        return $this->globals;
+        $globals = [];
+        foreach ($this->providers as $name => $provider) {
+            $globals[$name] = $provider();
+        }
+
+        return array_merge($globals, $this->globals);
     }
 
     /**
@@ -62,11 +87,12 @@ class View
     {
         try {
             if ($this->renderer) {
-                $content = $this->renderer->render($template, array_merge($this->globals, $data));
+                $globals = $this->getGlobals();
+                $content = $this->renderer->render($template, array_merge($globals, $data));
                 $layoutHelper = $this->getHelpers()->get('layout');
                 if ($layoutHelper->hasLayout()) {
                     $layoutName = $layoutHelper->getLayout();
-                    $content = $this->renderer->render('layouts/' . $layoutName, $this->globals);
+                    $content = $this->renderer->render('layouts/' . $layoutName, $globals);
                 }
                 $layoutHelper->reset();
                 return $content;

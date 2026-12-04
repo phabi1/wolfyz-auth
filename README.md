@@ -371,19 +371,28 @@ Run the focused catalogue and placeholder tests with:
 php vendor/bin/phpunit --bootstrap vendor/autoload.php --do-not-cache-result tests/Translation
 ```
 
+### Language
+
+The `language` service (`App\Core\Translation\Language`) holds the current
+language, from the `language` parameter (`APP_LANGUAGE`, `fr` when unset):
+`get()`, `set('en')`. It gives the `<html lang>` of the pages and HTML emails
+(the `$lang` view variable; a page's `lang` block still wins) and the
+`Content-Language` header of every email, text part included (the mailer's
+`lang` option wins for one email). Translations still use the translator's
+own locale (`fr_FR`).
+
 ### View globals
 
 `view.globals` holds variables given to every template, layout and email,
-e.g. `'view' => ['globals' => ['lang' => 'fr']]` (`VIEW_LANG`): the
-`<html lang>` of the pages and HTML emails and the `Content-Language` header
-of every email, text part included (`fr` when unset; a page's `lang` block
-still wins, and the mailer's `lang` option for one email). A template's own data take precedence over the globals.
-Services tagged `view.global` (tag value: the variable name) give one too: the
-service, or what it returns when it is invokable. `auth.name` is one, so every
-view has `$authName`. The `view.globals` parameter wins over these services.
-In code: `$view->addGlobal('name', $value)`, `setGlobals([...])`. Names must be
-valid PHP variable names, other than the renderer's own (`this`, `template`,
-`data`, `templatePath`, `content`).
+e.g. `'view' => ['globals' => ['siteColor' => '#9e1c1c']]`. A template's own
+data take precedence over the globals. Services tagged `view.global` (tag
+value: the variable name) give one too: the service, or what it returns at
+each rendering when it is invokable. `language` gives `$lang` and `auth.name`
+gives `$authName`. The `view.globals` parameter wins over these services.
+In code: `$view->addGlobal('name', $value)`, `setGlobals([...])`,
+`addGlobalProvider('name', $callable)`. Names must be valid PHP variable
+names, other than the renderer's own (`this`, `template`, `data`,
+`templatePath`, `content`).
 
 ### Frontend assets (Vite)
 

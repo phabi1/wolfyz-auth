@@ -89,6 +89,12 @@ return [
         'class' => App\Core\Mvc\View\Helper\Escape::class,
         'tags' => [['name' => 'view.helper', 'value' => 'escape']],
     ],
+    // The current language: $lang in the views, Content-Language of the emails.
+    'language' => [
+        'class' => \App\Core\Translation\Language::class,
+        'arguments' => ['!language'],
+        'tags' => [['name' => 'view.global', 'value' => 'lang']],
+    ],
     'translator' => [
         'class' => App\Core\Translation\Translator::class,
     ],
@@ -107,7 +113,7 @@ return [
     ],
     'mailer' => [
         'class' => \App\Core\Mail\Mailer::class,
-        'arguments' => ['@view', '@parameters']
+        'arguments' => ['@view', '@parameters', '@language']
     ],
     'helper.string' => [
         'class' => \App\Core\Helper\StringHelper::class,
