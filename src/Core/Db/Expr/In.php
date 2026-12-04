@@ -22,17 +22,28 @@ class In implements ExprInterface, DbAwareInterface
     function build()
     {
         if (empty($this->values)) {
-            return '1=0'; // Return a condition that is always false if there are no values
+            return $this->emptyListCondition();
         }
 
         if ($this->values instanceof Query) {
-            return $this->field . ' IN (' . $this->values->build() . ') ';
+            return $this->field . ' ' . $this->operator() . ' (' . $this->values->build() . ') ';
         } else {
             // Escape each value: Db::escape() leaves arrays untouched.
-            return $this->field . ' IN (' . implode(', ', array_map(
+            return $this->field . ' ' . $this->operator() . ' (' . implode(', ', array_map(
                 fn ($value) => $this->db->escape($value),
                 array_values($this->values),
             )) . ') ';
         }
+    }
+
+    protected function operator(): string
+    {
+        return 'IN';
+    }
+
+    /** No value to be in: always false. */
+    protected function emptyListCondition(): string
+    {
+        return '1=0';
     }
 }

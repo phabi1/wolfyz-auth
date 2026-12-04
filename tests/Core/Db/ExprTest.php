@@ -12,7 +12,12 @@ class ExprTest extends ExprTestCase
     {
         return [
             'eq' => ['eq', ['name', 'Alice'], Expr\Eq::class],
+            'neq' => ['neq', ['name', 'Alice'], Expr\Neq::class],
             'in' => ['in', ['id', [1]], Expr\In::class],
+            'nin' => ['nin', ['id', [1]], Expr\NotIn::class],
+            'gte' => ['gte', ['age', 1], Expr\MoreThanOrEqual::class],
+            'lte' => ['lte', ['age', 1], Expr\LessThanOrEqual::class],
+            'nlike' => ['nlike', ['name', 'A%'], Expr\NotLike::class],
             'and' => ['and', [[]], Expr\AndX::class],
             'or' => ['or', [[]], Expr\OrX::class],
             'gt' => ['gt', ['age', 1], Expr\MoreThan::class],
