@@ -6,9 +6,6 @@ use App\Core\Di\Locator;
 
 class EntityRepositoryLocator extends Locator
 {
-    private $db;
-    private $entityDefinition;
-
     public function __construct()
     {
         parent::__construct('entity.repository');

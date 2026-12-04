@@ -113,11 +113,7 @@ class EntityService implements EntityServiceInterface
 
         $query->select($alias . '.id');
 
-        if ($options['limit'] !== null && $options['offset'] !== null) {
-            $query->range($options['limit'], $options['offset']);
-        } else if ($options['limit'] !== null) {
-            $query->range($options['limit']);
-        }
+        $query->range($options['limit'], $options['offset']);
         $db = $this->entityManager->getDb();
         $result = $db->rows($query);
 

@@ -3,11 +3,8 @@
 namespace App\Core\Entity;
 
 use App\Core\Db\Db;
-use App\Core\Di\ContainerAwareInterface;
 
-class EntityManager implements ContainerAwareInterface {
-
-    private $container;
+class EntityManager {
 
     private $entityDefinition;
 
@@ -27,9 +24,6 @@ class EntityManager implements ContainerAwareInterface {
         $this->locator = $locator;
     }
 
-    public function setContainer($container) {
-        $this->container = $container;
-    }
 
     public function getEntityDefinition() {
         return $this->entityDefinition;

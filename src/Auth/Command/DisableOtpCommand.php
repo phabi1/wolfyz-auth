@@ -6,6 +6,7 @@ use App\Auth\Otp\OtpService;
 use App\Core\Command\CommandInterface;
 use App\Core\Command\Input;
 use App\Core\Entity\EntityManager;
+use App\User\Repository\UserRepositoryInterface;
 
 /**
  * Turns two-factor authentication off for a user who lost their phone and
@@ -24,7 +25,11 @@ class DisableOtpCommand implements CommandInterface
             fwrite(STDERR, "Usage: bin/console user:otp-disable <email>\n");
             return 1;
         }
-        $user = $this->entityManager->getRepository('user')->findByEmail($email);
+        $repository = $this->entityManager->getRepository('user');
+        if (!$repository instanceof UserRepositoryInterface) {
+            throw new \LogicException('The "user" repository must implement ' . UserRepositoryInterface::class . '.');
+        }
+        $user = $repository->findByEmail($email);
         if (!$user) {
             fwrite(STDERR, "No user with the email {$email}.\n");
             return 1;

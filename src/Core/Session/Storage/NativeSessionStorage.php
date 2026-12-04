@@ -64,11 +64,9 @@ class NativeSessionStorage implements SessionStorageInterface
         return $this->bags[$name] ?? null;
     }
 
-    private function loadSession(?array &$session = null): void
+    private function loadSession(): void
     {
-        if (null === $session) {
-            $session = &$_SESSION;
-        }
+        $session = &$_SESSION;
 
         foreach ($this->bags as $bag) {
             $key = $bag->getStorageKey();

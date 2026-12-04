@@ -2,7 +2,7 @@
 
 namespace App\Core\Mvc\Controller;
 
-use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Core\Http\JsonResponse;
 
 class ApiController extends AbstractController
 {

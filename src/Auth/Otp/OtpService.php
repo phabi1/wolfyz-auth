@@ -111,6 +111,11 @@ class OtpService
         $this->deleteRecoveryCodes($userId);
     }
 
+    /**
+     * Its answer changes over time and after each failed verify().
+     *
+     * @phpstan-impure
+     */
     public function isLocked(string $userId): bool
     {
         $row = $this->row($userId);

@@ -4,6 +4,7 @@ namespace App\Oidc\Server;
 
 use App\Oidc\Jwks;
 use App\Oidc\Server\Entity\AccessTokenEntity;
+use App\Oidc\Server\Entity\UserEntity;
 use App\Oidc\Server\Repository\UserRepository;
 use Firebase\JWT\JWT;
 use League\OAuth2\Server\Entities\AccessTokenEntityInterface;
@@ -46,7 +47,7 @@ class IdTokenResponse extends BearerTokenResponse
             $claims['nonce'] = $accessToken->getNonce();
         }
 
-        if ($user) {
+        if ($user instanceof UserEntity) {
             if (in_array('profile', $scopes, true)) {
                 $claims['name'] = $user->name;
                 $claims['given_name'] = $user->givenName;
@@ -56,7 +57,7 @@ class IdTokenResponse extends BearerTokenResponse
                 $claims['email'] = $user->email;
                 $claims['email_verified'] = $user->emailVerified;
             }
-            if (in_array('roles', $scopes, true) && $user instanceof \App\Oidc\Server\Entity\UserEntity) {
+            if (in_array('roles', $scopes, true)) {
                 $claims['roles'] = $user->roles;
                 $claims['permissions'] = $user->permissions;
             }

@@ -6,7 +6,7 @@ use App\Core\Di\Locator;
 
 class View
 {
-    private Renderer\RendererInterface $renderer;
+    private ?Renderer\RendererInterface $renderer = null;
 
     private Locator $helpers;
 

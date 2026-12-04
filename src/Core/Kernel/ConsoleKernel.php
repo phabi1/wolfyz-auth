@@ -9,14 +9,12 @@ class ConsoleKernel extends Base
 
     public function run()
     {
-        global $argv;
-
         $this->bootstrap();
 
         $container = $this->getContainer();
 
         $argsParser = new ArgsParser();
-        $input = $argsParser->parse($argv ?? []);
+        $input = $argsParser->parse($_SERVER['argv'] ?? []);
 
         $commandName = $input->arguments->get('command');
         $serviceIds = $this->getContainer()->findByTag('command');
