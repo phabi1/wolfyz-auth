@@ -56,6 +56,10 @@ final class AuthNameTest extends TestCase
         self::assertSame('Confirmez votre adresse e-mail Club Auth', trim($view->render('mails/auth/email/verify.subject', $verify)));
         self::assertStringContainsString("jane@example.com est bien l'adresse e-mail de votre compte Club Auth.", $view->render('mails/auth/email/verify.text', $verify));
         self::assertStringContainsString("jane@example.com est bien l&#039;adresse e-mail de votre compte Club Auth.", $view->render('mails/auth/email/verify.html', $verify));
+        $changed = ['email' => 'jane@example.com', 'date' => '04/12/2026', 'time' => '10:30', 'resetUrl' => 'https://auth.example.com/auth/password/forgot'];
+        self::assertSame('Votre mot de passe Club Auth a été modifié', trim($view->render('mails/auth/password/changed.subject', $changed)));
+        self::assertStringContainsString('Le mot de passe de votre compte Club Auth jane@example.com a été modifié le 04/12/2026 à 10:30.', $view->render('mails/auth/password/changed.text', $changed));
+        self::assertStringContainsString('Le mot de passe de votre compte Club Auth jane@example.com a été modifié le 04/12/2026 à 10:30.', $view->render('mails/auth/password/changed.html', $changed));
         foreach (['default', 'auth'] as $layout) {
             self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . "/views/layouts/$layout.php"));
         }
