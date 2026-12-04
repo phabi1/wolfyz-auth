@@ -80,7 +80,7 @@ class PasswordChangedNotifierTest extends TestCase
         self::assertStringContainsString('réinitialisez votre mot de passe sans attendre', $text);
         self::assertStringContainsString('https://auth.example.com/auth/password/forgot', $text);
         self::assertStringContainsString("Si vous avez besoin d'aide, contactez le club à contact@club.example.", $text);
-        self::assertStringContainsString('<a href="mailto:contact@club.example">contact@club.example</a>', $html);
+        self::assertStringContainsString('à <a href="mailto:contact@club.example">contact@club.example</a>.', $html);
 
         $withoutContact = ['contactEmail' => null] + $variables;
         self::assertStringNotContainsString('contactez le club', $view->render('mails/auth/password/changed.text', $withoutContact));

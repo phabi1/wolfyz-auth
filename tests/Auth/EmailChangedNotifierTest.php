@@ -88,7 +88,7 @@ class EmailChangedNotifierTest extends TestCase
         $html = $view->render('mails/auth/email/changed.html', $variables);
         self::assertStringContainsString('changée de old@example.com en new+&lt;b&gt;@example.com le 04/12/2026 à 10:30', $html);
         self::assertStringContainsString('contactez le club sans attendre à', $html);
-        self::assertStringContainsString('<a href="mailto:contact@club.example">contact@club.example</a>', $html);
+        self::assertStringContainsString('à <a href="mailto:contact@club.example">contact@club.example</a>.', $html);
         // A reset link would be sent to the new address, possibly the attacker's.
         self::assertStringNotContainsString('password', $html);
         $text = $view->render('mails/auth/email/changed.text', $variables);

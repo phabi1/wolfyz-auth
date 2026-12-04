@@ -6,8 +6,7 @@
 <p><?php echo $this->translate('This address will no longer receive the emails of your account.'); ?></p>
 <p><?php echo $this->translate('If you made this change, you can ignore this email.'); ?></p>
 <?php if ($contactEmail ?? null): ?>
-<p><strong><?php echo $this->translate('If you did not, someone may have taken over your account: contact the club right away at'); ?>
-<a href="mailto:<?php echo $e($contactEmail); ?>"><?php echo $e($contactEmail); ?></a>.</strong></p>
+<p><strong><?php echo $this->translate('If you did not, someone may have taken over your account: contact the club right away at'); ?> <a href="mailto:<?php echo $e($contactEmail); ?>"><?php echo $e($contactEmail); ?></a>.</strong></p>
 <?php else: ?>
 <p><strong><?php echo $this->translate('If you did not, someone may have taken over your account: contact the club right away.'); ?></strong></p>
 <?php endif; ?>

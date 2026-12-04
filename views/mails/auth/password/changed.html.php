@@ -6,7 +6,6 @@
 <p><strong><?php echo $this->translate('If you did not, someone may have access to your account: reset your password right away.'); ?></strong></p>
 <p><a href="<?php echo $e($resetUrl); ?>"><?php echo $this->translate('Reset your password'); ?></a></p>
 <?php if ($contactEmail ?? null): ?>
-<p><?php echo $this->translate('If you need help, contact the club at'); ?>
-<a href="mailto:<?php echo $e($contactEmail); ?>"><?php echo $e($contactEmail); ?></a>.</p>
+<p><?php echo $this->translate('If you need help, contact the club at'); ?> <a href="mailto:<?php echo $e($contactEmail); ?>"><?php echo $e($contactEmail); ?></a>.</p>
 <?php endif; ?>
 <?php $this->layout()->endBlock(); ?>
