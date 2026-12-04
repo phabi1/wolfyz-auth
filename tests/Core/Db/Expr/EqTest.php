@@ -36,7 +36,7 @@ class EqTest extends ExprTestCase
 
     public function testNullBuildsAnEqualityThatNeverMatches(): void
     {
-        // SQL "= NULL" is never true: Eq cannot select NULL values (no IS NULL expression).
+        // SQL "= NULL" is never true: use isNull() to select NULL values.
         $expr = $this->db->expr()->eq('age', null);
         self::assertSame('age = NULL', $expr->build());
         self::assertSame([], $this->ids($expr));

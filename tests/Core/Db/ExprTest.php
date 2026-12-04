@@ -18,6 +18,9 @@ class ExprTest extends ExprTestCase
             'gt' => ['gt', [['age', 1]], Expr\MoreThan::class],
             'lt' => ['lt', [['age', 1]], Expr\LessThan::class],
             'like' => ['like', ['name', 'A%'], Expr\Like::class],
+            'notLike' => ['notLike', ['name', 'A%'], Expr\NotLike::class],
+            'isNull' => ['isNull', ['age'], Expr\IsNull::class],
+            'isNotNull' => ['isNotNull', ['age'], Expr\IsNotNull::class],
             'match' => ['match', [['name'], 'alice'], Expr\Matches::class],
         ];
     }
@@ -36,8 +39,7 @@ class ExprTest extends ExprTestCase
 
     public function testUnknownTypeThrows(): void
     {
-        $this->expectExceptionMessage('Unknown expression type: notLike');
-        // NotLike exists as a class but has no factory method.
-        $this->db->expr()->notLike('name', 'A%');
+        $this->expectExceptionMessage('Unknown expression type: between');
+        $this->db->expr()->between('age', 20, 30);
     }
 }

@@ -14,6 +14,9 @@ class Expr implements DbAwareInterface
         'gt' => Expr\MoreThan::class,
         'lt' => Expr\LessThan::class,
         'like' => Expr\Like::class,
+        'notLike' => Expr\NotLike::class,
+        'isNull' => Expr\IsNull::class,
+        'isNotNull' => Expr\IsNotNull::class,
         'match' => Expr\Matches::class,
     ];
 

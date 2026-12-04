@@ -20,9 +20,17 @@ class LikeTest extends ExprTestCase
         self::assertSame([2], $this->ids($this->db->expr()->like('name', 'B_b')));
     }
 
-    public function testThePatternIsNotEscaped(): void
+    public function testEscapesThePattern(): void
     {
-        // Unlike Eq and In, the value is inserted as is: only pass trusted patterns.
-        self::assertSame('name LIKE "a"b"', $this->db->expr()->like('name', 'a"b')->build());
+        self::assertSame([3], $this->ids($this->db->expr()->like('name', "O'%")));
+        // MySQL escaping (backslashes), which SQLite cannot run: only the SQL is checked.
+        self::assertSame('name LIKE "%\\" OR \\"1\\"=\\"1"', $this->db->expr()->like('name', '%" OR "1"="1')->build());
+    }
+
+    public function testNumbersAreMatchedAsText(): void
+    {
+        self::assertSame('age LIKE "2%"', $this->db->expr()->like('age', 2 . '%')->build());
+        self::assertSame('age LIKE "25"', $this->db->expr()->like('age', 25)->build());
+        self::assertSame([2], $this->ids($this->db->expr()->like('age', 25)));
     }
 }
