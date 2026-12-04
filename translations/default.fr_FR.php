@@ -15,6 +15,7 @@ return [
     'Already have an account? Sign in' => 'Vous avez déjà un compte ? Connectez-vous',
     'Forgot password?' => 'Mot de passe oublié ?',
     'Sign up' => 'S\'inscrire',
+    'Sign up to {name}' => 'S\'inscrire sur {name}',
     'Sign in' => 'Se connecter',
     'Sign in to {name}' => 'Se connecter à {name}',
     'No account yet? Sign up' => 'Pas encore de compte ? Inscrivez-vous',

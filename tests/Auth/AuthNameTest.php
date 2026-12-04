@@ -70,6 +70,9 @@ final class AuthNameTest extends TestCase
         $signin = preg_replace('/\s+/', ' ', $view->render('auth/signin', ['csrf' => 'token']));
         self::assertStringContainsString('<title>Se connecter à Club Auth</title>', $signin);
         self::assertStringContainsString('<h1 class="mb-4 text-center text-2xl font-semibold">Se connecter à Club Auth</h1>', $signin);
+        $signup = $view->render('auth/signup', ['csrf' => 'token']);
+        self::assertStringContainsString('<title>S&#039;inscrire sur Club Auth</title>', $signup);
+        self::assertStringContainsString('font-semibold">S&#039;inscrire sur Club Auth</h1>', $signup);
         foreach (['default', 'auth'] as $layout) {
             self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . "/views/layouts/$layout.php"));
         }

@@ -1,6 +1,6 @@
 <?php $this->layout()->extend('auth'); ?>
 <?php $this->layout()->startBlock('title'); ?>
-<?php echo $this->translate('Sign up'); ?>
+<?php echo $this->translate('Sign up to {name}', ['name' => $this->authName()]); ?>
 <?php $this->layout()->endBlock(); ?>
 
 <?php $this->layout()->startBlock('content'); ?>
