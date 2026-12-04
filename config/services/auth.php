@@ -9,6 +9,10 @@ return [
         'class' => App\Auth\Password\PasswordResetService::class,
         'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url'],
     ],
+    'auth.password-changed-notifier' => [
+        'class' => App\Auth\Password\PasswordChangedNotifier::class,
+        'arguments' => ['@mailer', '!base_url'],
+    ],
     'auth.controller.password' => [
         'class' => App\Auth\Controller\PasswordController::class,
         'tags' => [['name' => 'controller', 'value' => 'auth.password']],

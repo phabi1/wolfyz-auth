@@ -4,6 +4,7 @@ namespace App\Tests\User;
 
 require_once __DIR__ . '/UserTestCase.php';
 
+use App\Auth\Password\PasswordChangedNotifier;
 use App\Auth\Password\PasswordResetService;
 use App\Auth\Session\AuthBag;
 use App\Core\Http\Request;
@@ -11,6 +12,7 @@ use App\Core\Http\Response;
 use App\Core\Session\Session;
 use App\User\Controller\ProfileController;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use ReflectionProperty;
 
 class ProfileControllerTest extends UserTestCase
@@ -18,6 +20,7 @@ class ProfileControllerTest extends UserTestCase
     private array $authData = [];
     private array $sessionData = [];
     private array $globals;
+    private PasswordChangedNotifier&MockObject $notifier;
 
     protected function setUp(): void
     {
@@ -35,6 +38,13 @@ class ProfileControllerTest extends UserTestCase
             user_id TEXT PRIMARY KEY, secret TEXT NOT NULL, enabled_at DATETIME NOT NULL,
             last_step INTEGER NULL, failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until DATETIME NULL
         )');
+    }
+
+    protected function services(): array
+    {
+        $this->notifier = $this->createMock(PasswordChangedNotifier::class);
+
+        return ['auth.password-changed-notifier' => ['factory' => fn () => $this->notifier]];
     }
 
     protected function session(): Session
@@ -157,6 +167,7 @@ class ProfileControllerTest extends UserTestCase
     {
         $this->signInAs();
         $resetToken = $this->container->get('user.token')->generateToken('user-123', PasswordResetService::SUBJECT, 3600);
+        $this->notifier->expects(self::once())->method('notify')->with('jane@example.com');
 
         $response = $this->postPassword(['current_password' => 'secret-password', 'password' => 'new-password', 'password_confirmation' => 'new-password']);
         self::assertSame('/profile', $response->headers->get('Location'));
@@ -171,6 +182,7 @@ class ProfileControllerTest extends UserTestCase
     public function testRejectsInvalidPasswordChanges(array $fields, string $message): void
     {
         $this->signInAs();
+        $this->notifier->expects(self::never())->method('notify');
         $response = $this->postPassword($fields);
         self::assertSame(400, $this->responseStatus($response));
         self::assertStringContainsString($message, $this->body($response));

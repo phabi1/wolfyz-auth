@@ -117,7 +117,7 @@ class ProfileController extends AbstractController
 
     /**
      * The user changes their password, after typing the current one. Pending
-     * password reset links stop working.
+     * password reset links stop working and an alert is emailed.
      */
     public function passwordAction(Request $request): Response
     {
@@ -151,9 +151,10 @@ class ProfileController extends AbstractController
                 $data['errors']['password_confirmation'] = $this->translate('The passwords do not match.');
             } else {
                 // The repository hashes password_hash.
-                $this->getService('entity.manager')->getRepository('user')
+                $user = $this->getService('entity.manager')->getRepository('user')
                     ->update($userId, ['password_hash' => $fields['password']]);
                 $this->getService('user.token')->revokeUserTokens($userId, PasswordResetService::SUBJECT);
+                $this->getService('auth.password-changed-notifier')->notify($user->email);
                 $this->getService('session')->set(self::FLASH, $this->translate('Your password has been changed.'));
 
                 return $this->redirectToRoute('user-profile');

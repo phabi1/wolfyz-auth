@@ -66,6 +66,7 @@ abstract class UserTestCase extends TestCase
                 'entity.definition' => ['factory' => fn () => $definitions],
                 'session' => ['factory' => fn () => $this->session()],
             ],
+            $this->services(),
         ));
     }
 
@@ -73,5 +74,11 @@ abstract class UserTestCase extends TestCase
     protected function session(): Session
     {
         return $this->createMock(Session::class);
+    }
+
+    /** Service definitions replacing the application's ones in a test case. */
+    protected function services(): array
+    {
+        return [];
     }
 }
