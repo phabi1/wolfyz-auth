@@ -4,6 +4,7 @@ namespace App\Tests\Core\Mail;
 
 use App\Core\Config\Parameters;
 use App\Core\Di\Container;
+use App\Core\Session\Session;
 use App\Core\Mail\Mailer;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPUnit\Framework\TestCase;
@@ -58,7 +59,10 @@ final class MailerLanguageTest extends TestCase
         $container = new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/auth.php',
-            ['parameters' => ['factory' => fn () => new Parameters($parameters)]],
+            [
+                'parameters' => ['factory' => fn () => new Parameters($parameters)],
+                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+            ],
         ));
         if ($current !== null) {
             $container->get('language')->set($current);

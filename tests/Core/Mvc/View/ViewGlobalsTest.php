@@ -4,6 +4,7 @@ namespace App\Tests\Core\Mvc\View;
 
 use App\Core\Config\Parameters;
 use App\Core\Di\Container;
+use App\Core\Session\Session;
 use App\Core\Mvc\View\View;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -115,7 +116,10 @@ final class ViewGlobalsTest extends TestCase
         return new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/auth.php',
-            ['parameters' => ['factory' => fn () => new Parameters($parameters)]],
+            [
+                'parameters' => ['factory' => fn () => new Parameters($parameters)],
+                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+            ],
         ));
     }
 }

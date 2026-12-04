@@ -89,10 +89,11 @@ return [
         'class' => App\Core\Mvc\View\Helper\Escape::class,
         'tags' => [['name' => 'view.helper', 'value' => 'escape']],
     ],
-    // The current language: $lang in the views, Content-Language of the emails.
+    // The current language, kept in the session: $lang in the views,
+    // Content-Language of the emails, translations.
     'language' => [
-        'class' => \App\Core\Translation\Language::class,
-        'arguments' => ['!language'],
+        'factory' => [\App\Core\Translation\LanguageFactory::class, 'create'],
+        'arguments' => ['!language', 'self'],
         'tags' => [['name' => 'view.global', 'value' => 'lang']],
     ],
     'translator' => [
