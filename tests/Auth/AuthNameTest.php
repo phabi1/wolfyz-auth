@@ -60,6 +60,10 @@ final class AuthNameTest extends TestCase
         self::assertSame('Votre mot de passe Club Auth a été modifié', trim($view->render('mails/auth/password/changed.subject', $changed)));
         self::assertStringContainsString('Le mot de passe de votre compte Club Auth jane@example.com a été modifié le 04/12/2026 à 10:30.', $view->render('mails/auth/password/changed.text', $changed));
         self::assertStringContainsString('Le mot de passe de votre compte Club Auth jane@example.com a été modifié le 04/12/2026 à 10:30.', $view->render('mails/auth/password/changed.html', $changed));
+        $emailChanged = ['formerEmail' => 'old@example.com', 'newEmail' => 'new@example.com', 'date' => '04/12/2026', 'time' => '10:30', 'contactEmail' => null];
+        self::assertSame("L'adresse e-mail de votre compte Club Auth a été modifiée", trim($view->render('mails/auth/email/changed.subject', $emailChanged)));
+        self::assertStringContainsString("L'adresse e-mail de votre compte Club Auth a été changée de old@example.com en new@example.com", $view->render('mails/auth/email/changed.text', $emailChanged));
+        self::assertStringContainsString('L&#039;adresse e-mail de votre compte Club Auth a été changée de old@example.com en new@example.com', $view->render('mails/auth/email/changed.html', $emailChanged));
         foreach (['default', 'auth'] as $layout) {
             self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . "/views/layouts/$layout.php"));
         }

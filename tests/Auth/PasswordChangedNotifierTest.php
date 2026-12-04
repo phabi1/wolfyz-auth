@@ -67,6 +67,7 @@ class PasswordChangedNotifierTest extends TestCase
         $container = new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
             require APP_DIR . '/config/services/auth.php',
+            ['parameters' => ['factory' => fn () => new Parameters()]],
         ));
         $view = $container->get('view');
         $variables = [
