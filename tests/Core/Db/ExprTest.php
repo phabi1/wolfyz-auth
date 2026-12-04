@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Tests\Core\Db;
+
+require_once __DIR__ . '/ExprTestCase.php';
+
+use App\Core\Db\Expr;
+
+class ExprTest extends ExprTestCase
+{
+    public static function factoryMethods(): array
+    {
+        return [
+            'eq' => ['eq', ['name', 'Alice'], Expr\Eq::class],
+            'in' => ['in', ['id', [1]], Expr\In::class],
+            'and' => ['and', [[]], Expr\AndX::class],
+            'or' => ['or', [[]], Expr\OrX::class],
+            'gt' => ['gt', [['age', 1]], Expr\MoreThan::class],
+            'lt' => ['lt', [['age', 1]], Expr\LessThan::class],
+            'like' => ['like', ['name', 'A%'], Expr\Like::class],
+            'match' => ['match', [['name'], 'alice'], Expr\Matches::class],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('factoryMethods')]
+    public function testCreatesEachExpressionType(string $method, array $args, string $class): void
+    {
+        self::assertInstanceOf($class, $this->db->expr()->$method(...$args));
+    }
+
+    public function testInjectsTheDatabaseIntoExpressionsThatEscapeValues(): void
+    {
+        // Built without a Db, Eq could not escape its value.
+        self::assertSame("name = \"O\\'Hara\"", $this->db->expr()->eq('name', "O'Hara")->build());
+    }
+
+    public function testUnknownTypeThrows(): void
+    {
+        $this->expectExceptionMessage('Unknown expression type: notLike');
+        // NotLike exists as a class but has no factory method.
+        $this->db->expr()->notLike('name', 'A%');
+    }
+}
