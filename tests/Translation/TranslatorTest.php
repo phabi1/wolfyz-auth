@@ -2,6 +2,7 @@
 
 namespace App\Tests\Translation;
 
+use App\Core\Session\Session;
 use App\Core\Translation\Language;
 use App\Core\Translation\Translator;
 use PHPUnit\Framework\TestCase;
@@ -28,7 +29,7 @@ class TranslatorTest extends TestCase
 
     public function testFollowsTheCurrentLanguage(): void
     {
-        $language = new Language('fr');
+        $language = new Language('fr', $this->session());
         $translator = new Translator($language);
         self::assertSame('Se connecter', $translator->translate('Sign in'));
 
@@ -44,13 +45,13 @@ class TranslatorTest extends TestCase
     public function testFindsTheCatalogueOfARegionalOrGenericTag(): void
     {
         // "fr-CA" has no catalogue of its own: the French one (fr_FR) is used.
-        self::assertSame('Se connecter', (new Translator(new Language('fr-CA')))->translate('Sign in'));
-        self::assertSame('Se connecter', (new Translator(new Language('FR')))->translate('Sign in'));
+        self::assertSame('Se connecter', (new Translator(new Language('fr-CA', $this->session())))->translate('Sign in'));
+        self::assertSame('Se connecter', (new Translator(new Language('FR', $this->session())))->translate('Sign in'));
     }
 
     public function testAForcedLocaleWinsOverTheLanguage(): void
     {
-        $translator = new Translator(new Language('en'));
+        $translator = new Translator(new Language('en', $this->session()));
         self::assertSame('Se connecter', $translator->translate('Sign in', [], null, 'fr_FR'));
 
         $translator->setLocale('fr_FR');
@@ -79,5 +80,20 @@ class TranslatorTest extends TestCase
                 }
             }
         }
+    }
+
+    /** A session keeping its values in memory. */
+    private function session(): Session
+    {
+        $values = [];
+        $session = $this->createMock(Session::class);
+        $session->method('get')->willReturnCallback(function (string $key, $default = null) use (&$values) {
+            return $values[$key] ?? $default;
+        });
+        $session->method('set')->willReturnCallback(function (string $key, $value) use (&$values): void {
+            $values[$key] = $value;
+        });
+
+        return $session;
     }
 }

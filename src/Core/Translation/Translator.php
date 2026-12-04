@@ -25,7 +25,7 @@ class Translator
     public function translate(string $key, array $vars = [], ?string $domain = null, ?string $locale = null)
     {
         $domain = $domain ?? 'default';
-        $locale = $locale ?? $this->locale ?? $this->resolveLocale($domain, ($this->language ?? new Language())->get());
+        $locale = $locale ?? $this->locale ?? $this->resolveLocale($domain, $this->language?->get() ?? Language::DEFAULT);
         $message = $key;
         if ($locale !== null) {
             $this->loadDomain($domain, $locale);

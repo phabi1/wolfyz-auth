@@ -11,14 +11,14 @@ final class LanguageTest extends TestCase
 {
     public function testDefaultsToFrench(): void
     {
-        self::assertSame('fr', (new Language())->get());
-        self::assertSame('fr', (new Language(''))->get());
-        self::assertSame('fr', (new Language(null))());
+        self::assertSame('fr', (new Language(null, $this->session()))->get());
+        self::assertSame('fr', (new Language('', $this->session()))->get());
+        self::assertSame('fr', (new Language(null, $this->session()))());
     }
 
     public function testHoldsTheCurrentLanguage(): void
     {
-        $language = new Language('en');
+        $language = new Language('en', $this->session());
         self::assertSame('en', $language->get());
 
         $language->set('fr-CA');
@@ -38,14 +38,6 @@ final class LanguageTest extends TestCase
         self::assertSame('en', (new Language('fr', $session))->get());
     }
 
-    public function testWithoutASessionKeepsItForTheRequest(): void
-    {
-        $language = new Language('fr');
-        $language->set('de');
-
-        self::assertSame('de', $language->get());
-    }
-
     public function testIgnoresAnInvalidStoredLanguage(): void
     {
         $session = $this->session();
@@ -63,7 +55,7 @@ final class LanguageTest extends TestCase
     public function testRejectsWhatIsNotALanguageTag(string $code): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        (new Language())->set($code);
+        (new Language(null, $this->session()))->set($code);
     }
 
     private function session(): Session

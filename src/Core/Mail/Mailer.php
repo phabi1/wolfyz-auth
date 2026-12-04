@@ -111,7 +111,7 @@ class Mailer
         if (!empty($text)) {
             $mail->AltBody = $text;
         }
-        $lang = (string) ($options['lang'] ?? ($this->language ?? new Language())->get());
+        $lang = (string) ($options['lang'] ?? $this->language?->get() ?? Language::DEFAULT);
         if ($lang !== '') {
             $mail->addCustomHeader('Content-Language', $lang);
         }

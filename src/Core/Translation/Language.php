@@ -21,7 +21,7 @@ final class Language
     /** The language when there is no session to keep it. */
     private ?string $current = null;
 
-    public function __construct(?string $default = null, private readonly ?Session $session = null)
+    public function __construct(?string $default, private readonly Session $session)
     {
         $default = $default !== null && $default !== '' ? $default : self::DEFAULT;
         self::check($default);
@@ -30,7 +30,7 @@ final class Language
 
     public function get(): string
     {
-        $stored = $this->session?->get(self::SESSION_KEY);
+        $stored = $this->session->get(self::SESSION_KEY);
         if (is_string($stored) && self::isTag($stored)) {
             return $stored;
         }
@@ -43,7 +43,7 @@ final class Language
     {
         self::check($code);
         $this->current = $code;
-        $this->session?->set(self::SESSION_KEY, $code);
+        $this->session->set(self::SESSION_KEY, $code);
     }
 
     /** The current language, for the "lang" global view variable. */
