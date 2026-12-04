@@ -5,6 +5,7 @@ namespace App\Tests\User;
 require_once __DIR__ . '/UserTestCase.php';
 
 use App\Auth\Controller\EmailController;
+use App\Auth\Controller\SignController;
 use App\Auth\Email\EmailVerificationService;
 use App\Auth\Session\AuthBag;
 use App\Core\Config\Parameters;
@@ -187,6 +188,40 @@ class EmailVerificationTest extends UserTestCase
         $this->sessionData['email_verification_sent_at'] = 0;
         $this->profileController()->emailVerificationAction(Request::fromGlobals());
         self::assertCount(1, $this->sent, 'CSRF checked.');
+    }
+
+    public function testSignupSendsALinkToTheNewAccount(): void
+    {
+        $controller = new SignController();
+        $controller->setContainer($this->container);
+        $_SERVER['REQUEST_URI'] = '/signup';
+        $controller->signupAction(Request::fromGlobals());
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $_POST = ['csrf' => $this->sessionData['csrf_token'], 'email' => 'signup@example.com',
+            'password' => 'secret-password', 'firstname' => 'Sam', 'lastname' => 'Doe'];
+        $response = $controller->signupAction(Request::fromGlobals());
+
+        self::assertSame('/', $response->headers->get('Location'), 'Signed up and signed in.');
+        self::assertSame('signup@example.com', $this->sent[0]['to'] ?? null);
+        self::assertArrayHasKey('email_verification_sent_at', $this->sessionData, 'Counts for the resend limit.');
+        $userId = $this->authData['user_id'];
+        self::assertSame($userId, $this->service()->verify($this->token()));
+    }
+
+    public function testSignupSucceedsEvenIfTheLinkCannotBeSent(): void
+    {
+        $this->mailConfigured = false;
+        $controller = new SignController();
+        $controller->setContainer($this->container);
+        $controller->signupAction(Request::fromGlobals());
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $_POST = ['csrf' => $this->sessionData['csrf_token'], 'email' => 'signup@example.com',
+            'password' => 'secret-password', 'firstname' => 'Sam', 'lastname' => 'Doe'];
+        $response = $controller->signupAction(Request::fromGlobals());
+
+        self::assertSame('/', $response->headers->get('Location'));
+        self::assertSame([], $this->sent);
+        self::assertArrayNotHasKey('email_verification_sent_at', $this->sessionData);
     }
 
     public function testNoResendButtonOnceVerified(): void

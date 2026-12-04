@@ -2,6 +2,7 @@
 
 namespace App\User\Controller;
 
+use App\Auth\Email\EmailVerificationService;
 use App\Auth\Password\PasswordResetService;
 use App\Core\Http\RedirectResponse;
 use App\Core\Http\Request;
@@ -16,8 +17,6 @@ class ProfileController extends AbstractController
     /** One-time message shown on the profile page after a redirect. */
     private const FLASH = 'profile_flash';
     private const EDITABLE_FIELDS = ['firstname', 'lastname', 'email'];
-    /** When the last verification email was sent from this session. */
-    private const VERIFICATION_SENT_AT = 'email_verification_sent_at';
     /** Seconds between two verification emails asked from the profile. */
     private const VERIFICATION_RESEND_DELAY = 60;
 
@@ -142,7 +141,7 @@ class ProfileController extends AbstractController
             $message = $this->translate('Your session has expired. Please try again.');
         } elseif ($user === null || $user->email_verified) {
             return $this->redirectToRoute('user-profile');
-        } elseif (time() - (int) $session->get(self::VERIFICATION_SENT_AT, 0) < self::VERIFICATION_RESEND_DELAY) {
+        } elseif (time() - (int) $session->get(EmailVerificationService::SESSION_SENT_AT, 0) < self::VERIFICATION_RESEND_DELAY) {
             $message = $this->translate('A verification email was just sent. Please wait a minute before asking again.');
         } else {
             $message = $this->verificationMessage($this->sendVerificationLink($userId), $user->email);
@@ -156,7 +155,7 @@ class ProfileController extends AbstractController
     {
         $sent = $this->getService('auth.email-verification')->sendLink($userId);
         if ($sent) {
-            $this->getService('session')->set(self::VERIFICATION_SENT_AT, time());
+            $this->getService('session')->set(EmailVerificationService::SESSION_SENT_AT, time());
         }
 
         return $sent;

@@ -18,6 +18,8 @@ class EmailVerificationService
 {
     public const SUBJECT = 'email-verification';
     public const TTL = 86400;
+    /** Session key: when this session last sent a link (to limit resending). */
+    public const SESSION_SENT_AT = 'email_verification_sent_at';
 
     private UserRepositoryInterface $users;
 
