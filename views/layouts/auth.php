@@ -1,7 +1,7 @@
 <?php
 // The auth server's name is shown here once for every page: the pages only
 // give their own title.
-$name = $authName;
+$name = $appName;
 $title = trim((string) $this->layout()->block('title', ''));
 ?>
 <!DOCTYPE html>

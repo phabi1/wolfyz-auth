@@ -1,6 +1,6 @@
 <?php
 $logoUrl = $this->asset('img/logo.png');
-$siteName = $authName;
+$siteName = $appName;
 ?>
 <html lang="<?php echo $this->escape($this->layout()->block('lang', $lang ?? 'fr')); ?>">
 

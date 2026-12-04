@@ -1,1 +1,1 @@
-<?php echo $this->translate('Reset your {name} password', ['name' => $authName]); ?>
+<?php echo $this->translate('Reset your {name} password', ['name' => $appName]); ?>

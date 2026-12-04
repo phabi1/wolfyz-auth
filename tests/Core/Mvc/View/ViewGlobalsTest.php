@@ -29,7 +29,7 @@ final class ViewGlobalsTest extends TestCase
         $view = $this->view(['view' => ['globals' => ['siteColor' => 'red', 'lang' => 'en']]]);
 
         // The parameter wins over the services (here the language's "lang").
-        self::assertSame(['lang' => 'en', 'authName' => 'Wolf Auth', 'siteColor' => 'red'], $view->getGlobals());
+        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'en', 'siteColor' => 'red'], $view->getGlobals());
         // The layout gets them too: the mail layout's <html lang>.
         self::assertStringStartsWith('<html lang="en">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
     }
@@ -38,7 +38,7 @@ final class ViewGlobalsTest extends TestCase
     {
         $view = $this->view([]);
 
-        self::assertSame(['lang' => 'fr', 'authName' => 'Wolf Auth'], $view->getGlobals());
+        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'fr'], $view->getGlobals());
         self::assertStringStartsWith('<html lang="fr">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
     }
 
@@ -67,13 +67,13 @@ final class ViewGlobalsTest extends TestCase
 
     public function testTaggedServicesGiveGlobals(): void
     {
-        // auth.name is tagged "view.global": an invokable service gives its result.
-        self::assertSame('Club Auth', $this->view(['auth' => ['name' => 'Club Auth']])->getGlobals()['authName']);
+        // app.name is tagged "view.global": an invokable service gives its result.
+        self::assertSame('Club Auth', $this->view(['app' => ['name' => 'Club Auth']])->getGlobals()['appName']);
         // The view.globals parameter wins over the services.
         self::assertSame('Autre nom', $this->view([
-            'auth' => ['name' => 'Club Auth'],
-            'view' => ['globals' => ['authName' => 'Autre nom']],
-        ])->getGlobals()['authName']);
+            'app' => ['name' => 'Club Auth'],
+            'view' => ['globals' => ['appName' => 'Autre nom']],
+        ])->getGlobals()['appName']);
     }
 
     public function testTheTemplateDataTakePrecedence(): void
@@ -91,7 +91,7 @@ final class ViewGlobalsTest extends TestCase
         $view->setGlobals(['siteColor' => 'blue']);
 
         // The services' globals stay.
-        self::assertSame(['lang' => 'fr', 'authName' => 'Wolf Auth', 'siteColor' => 'blue'], $view->getGlobals());
+        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'fr', 'siteColor' => 'blue'], $view->getGlobals());
     }
 
     public static function invalidNames(): array

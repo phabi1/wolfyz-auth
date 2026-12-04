@@ -1,1 +1,1 @@
-<?php echo $this->translate('Your {name} password has been changed', ['name' => $authName]); ?>
+<?php echo $this->translate('Your {name} password has been changed', ['name' => $appName]); ?>

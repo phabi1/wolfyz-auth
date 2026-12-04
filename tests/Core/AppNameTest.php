@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Tests\Auth;
+namespace App\Tests\Core;
 
-use App\Auth\AuthName;
+use App\Core\AppName;
 use App\Auth\Otp\OtpSecretCipher;
 use App\Auth\Otp\OtpService;
 use App\Core\Config\Parameters;
@@ -15,8 +15,8 @@ use App\Core\Entity\Definition\Definition;
 use App\Core\Mail\Mailer;
 use PHPUnit\Framework\TestCase;
 
-/** The "auth.name" parameter names the server in pages, emails and authenticator apps. */
-final class AuthNameTest extends TestCase
+/** The "app.name" parameter names the server in pages, emails and authenticator apps. */
+final class AppNameTest extends TestCase
 {
     private Container $container;
 
@@ -28,21 +28,21 @@ final class AuthNameTest extends TestCase
         if (!defined('APP_ENV')) {
             define('APP_ENV', 'development');
         }
-        $this->container = $this->container(['auth' => ['name' => 'Club Auth']]);
+        $this->container = $this->container(['app' => ['name' => 'Club Auth']]);
     }
 
     public function testDefaultsToWolfAuth(): void
     {
-        self::assertSame('Club Auth', (new AuthName('Club Auth'))());
-        self::assertSame('Wolf Auth', (new AuthName(''))());
-        self::assertSame('Wolf Auth', (new AuthName(null))());
-        self::assertSame('Wolf Auth', $this->container([])->get('auth.name')());
+        self::assertSame('Club Auth', (new AppName('Club Auth'))());
+        self::assertSame('Wolf Auth', (new AppName(''))());
+        self::assertSame('Wolf Auth', (new AppName(null))());
+        self::assertSame('Wolf Auth', $this->container([])->get('app.name')());
     }
 
     public function testOtpIssuerFallsBackToTheName(): void
     {
-        self::assertStringContainsString('&issuer=Club%20Auth&', $this->otp('', new AuthName('Club Auth'))->provisioningUri('ABCDEFGH', 'jane@example.com'));
-        self::assertStringContainsString('&issuer=Club%20OTP&', $this->otp('Club OTP', new AuthName('Club Auth'))->provisioningUri('ABCDEFGH', 'jane@example.com'));
+        self::assertStringContainsString('&issuer=Club%20Auth&', $this->otp('', new AppName('Club Auth'))->provisioningUri('ABCDEFGH', 'jane@example.com'));
+        self::assertStringContainsString('&issuer=Club%20OTP&', $this->otp('Club OTP', new AppName('Club Auth'))->provisioningUri('ABCDEFGH', 'jane@example.com'));
         self::assertStringContainsString('&issuer=Wolf%20Auth&', $this->otp(null, null)->provisioningUri('ABCDEFGH', 'jane@example.com'));
     }
 
@@ -99,15 +99,15 @@ final class AuthNameTest extends TestCase
         foreach ($pages as $page) {
             $source = file_get_contents(APP_DIR . "/views/$page.php");
             self::assertStringContainsString("extend('auth')", $source, $page);
-            self::assertStringNotContainsString('authName', $source, $page);
+            self::assertStringNotContainsString('appName', $source, $page);
             self::assertStringNotContainsString('<h1', $source, $page);
         }
     }
 
     public function testMailSenderNameDefaultsToTheName(): void
     {
-        self::assertSame('Club Auth', $this->senderName(['auth' => ['name' => 'Club Auth'], 'mail' => ['from' => ['email' => 'no-reply@example.com', 'name' => '']]]));
-        self::assertSame('Le club', $this->senderName(['auth' => ['name' => 'Club Auth'], 'mail' => ['from' => ['email' => 'no-reply@example.com', 'name' => 'Le club']]]));
+        self::assertSame('Club Auth', $this->senderName(['app' => ['name' => 'Club Auth'], 'mail' => ['from' => ['email' => 'no-reply@example.com', 'name' => '']]]));
+        self::assertSame('Le club', $this->senderName(['app' => ['name' => 'Club Auth'], 'mail' => ['from' => ['email' => 'no-reply@example.com', 'name' => 'Le club']]]));
     }
 
     private function container(array $parameters): Container
@@ -123,7 +123,7 @@ final class AuthNameTest extends TestCase
         ));
     }
 
-    private function otp(?string $issuer, ?AuthName $name): OtpService
+    private function otp(?string $issuer, ?AppName $name): OtpService
     {
         $definition = $this->createMock(Definition::class);
         $definition->method('getTable')->willReturn('auth_user_token');

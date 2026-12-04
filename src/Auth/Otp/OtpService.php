@@ -2,7 +2,7 @@
 
 namespace App\Auth\Otp;
 
-use App\Auth\AuthName;
+use App\Core\AppName;
 use App\Core\Db\Db;
 use App\Core\Db\Expr\AndX;
 use App\Core\Entity\EntityManager;
@@ -40,9 +40,9 @@ class OtpService
         private readonly OtpSecretCipher $cipher,
         ?string $issuer = null,
         ?\Closure $clock = null,
-        ?AuthName $name = null,
+        ?AppName $name = null,
     ) {
-        $this->issuer = $issuer !== null && $issuer !== '' ? $issuer : ($name ?? new AuthName())();
+        $this->issuer = $issuer !== null && $issuer !== '' ? $issuer : ($name ?? new AppName())();
         $this->db = $entityManager->getDb();
         $this->tokenTable = $entityManager->getRepository('user-token')->getDefinition()->getTable();
         $this->clock = $clock ?? fn (): int => time();

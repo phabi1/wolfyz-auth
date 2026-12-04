@@ -22,7 +22,7 @@ class Mailer
         $this->from = $parameters->get('mail.from');
         if (is_array($this->from) && empty($this->from['name'])) {
             // The sender is the auth server unless mail.from.name says otherwise.
-            $this->from['name'] = (string) $parameters->get('auth.name', '');
+            $this->from['name'] = (string) $parameters->get('app.name', '');
         }
         $this->smtp = $parameters->get('mail.smtp');
     }

@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Auth;
+namespace App\Core;
 
 /**
- * Name of the authentication server shown to users ("auth.name" parameter):
+ * Name of the application shown to users ("app.name" parameter):
  * page titles, emails, default issuer in authenticator apps. Every view gets
- * it as $authName (global view variable).
+ * it as $appName (global view variable).
  */
-final class AuthName
+final class AppName
 {
     public const DEFAULT = 'Wolf Auth';
 

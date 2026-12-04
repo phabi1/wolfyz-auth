@@ -89,6 +89,12 @@ return [
         'class' => App\Core\Mvc\View\Helper\Escape::class,
         'tags' => [['name' => 'view.helper', 'value' => 'escape']],
     ],
+    // Name shown to users: $appName in the views, OTP issuer, mail sender.
+    'app.name' => [
+        'class' => App\Core\AppName::class,
+        'arguments' => ['!app.name'],
+        'tags' => [['name' => 'view.global', 'value' => 'appName']],
+    ],
     // The current language, kept in the session: $lang in the views,
     // Content-Language of the emails, translations.
     'language' => [
