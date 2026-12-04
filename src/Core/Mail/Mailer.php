@@ -4,6 +4,7 @@ namespace App\Core\Mail;
 
 use App\Core\Config\Parameters;
 use App\Core\Mvc\View\View;
+use App\Core\Localization\Language;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 
@@ -15,10 +16,14 @@ class Mailer
 
     private $smtp;
 
-    public function __construct(View $view, Parameters $parameters)
+    public function __construct(View $view, Parameters $parameters, private ?Language $language = null)
     {
         $this->view = $view;
         $this->from = $parameters->get('mail.from');
+        if (is_array($this->from) && empty($this->from['name'])) {
+            // The sender is the auth server unless mail.from.name says otherwise.
+            $this->from['name'] = (string) $parameters->get('app.name', '');
+        }
         $this->smtp = $parameters->get('mail.smtp');
     }
 
@@ -44,6 +49,15 @@ class Mailer
     }
 
     private function send(string $to, string $subject, string $html, string $text, array $options = []): bool
+    {
+        return $this->createMessage($to, $subject, $html, $text, $options)->send();
+    }
+
+    /**
+     * The message, ready to send. Its language (Content-Language header, for
+     * the text part too) is the "lang" option, else the current language.
+     */
+    private function createMessage(string $to, string $subject, string $html, string $text, array $options = []): PHPMailer
     {
         $mail = new PHPMailer(true);
 
@@ -97,11 +111,12 @@ class Mailer
         if (!empty($text)) {
             $mail->AltBody = $text;
         }
-
-        if ($mail->send()) {
-            return true;
+        $lang = (string) ($options['lang'] ?? $this->language?->get() ?? Language::DEFAULT);
+        if ($lang !== '') {
+            $mail->addCustomHeader('Content-Language', $lang);
         }
-        return false;
+
+        return $mail;
     }
 
     private function getSubjectFromTemplate(string $templateName, array &$variables): string

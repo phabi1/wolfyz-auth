@@ -2,6 +2,7 @@
 
 namespace App\Auth\Otp;
 
+use App\Core\AppName;
 use App\Core\Db\Db;
 use App\Core\Db\Expr\AndX;
 use App\Core\Entity\EntityManager;
@@ -28,13 +29,20 @@ class OtpService
     private Db $db;
     private string $tokenTable;
     private \Closure $clock;
+    private string $issuer;
 
+    /**
+     * @param string|null $issuer name shown in authenticator apps ("auth.otp.issuer"
+     *                            parameter); the auth name when empty
+     */
     public function __construct(
         EntityManager $entityManager,
         private readonly OtpSecretCipher $cipher,
-        private readonly string $issuer = 'Wolf Auth',
+        ?string $issuer = null,
         ?\Closure $clock = null,
+        ?AppName $name = null,
     ) {
+        $this->issuer = $issuer !== null && $issuer !== '' ? $issuer : ($name ?? new AppName())();
         $this->db = $entityManager->getDb();
         $this->tokenTable = $entityManager->getRepository('user-token')->getDefinition()->getTable();
         $this->clock = $clock ?? fn (): int => time();

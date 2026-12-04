@@ -154,7 +154,7 @@ class UserApiControllerTest extends TestCase
 
     public function testCorsCoversUserApiRoutes(): void
     {
-        $cors = new Cors(new Parameters(['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200']]]]));
+        $cors = new Cors(new Parameters(['auth' => ['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200']]]]]));
         self::assertTrue($cors->supports(new RouteMatched('user-api-item', 'user.api', 'item')));
         self::assertTrue($cors->supports(new RouteMatched('user-api-role', 'user.role-api', 'item')));
         self::assertTrue($cors->supports(new RouteMatched('user-api-permissions', 'user.role-api', 'permissions')));

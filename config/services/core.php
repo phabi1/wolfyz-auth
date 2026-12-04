@@ -52,7 +52,12 @@ return [
     ],
     'view' => [
         'factory' => [App\Core\Mvc\View\ViewFactory::class, 'create'],
-        'arguments' => ['@view.helper'],
+        'arguments' => ['@view.helper', '!view.globals', '@view.global'],
+    ],
+    // Services tagged "view.global" give a variable to every view.
+    'view.global' => [
+        'class' => App\Core\Di\Locator::class,
+        'arguments' => ['view.global'],
     ],
     'view.helper' => [
         'class' => App\Core\Di\Locator::class,
@@ -84,8 +89,22 @@ return [
         'class' => App\Core\Mvc\View\Helper\Escape::class,
         'tags' => [['name' => 'view.helper', 'value' => 'escape']],
     ],
+    // Name shown to users: $appName in the views, OTP issuer, mail sender.
+    'app.name' => [
+        'class' => App\Core\AppName::class,
+        'arguments' => ['!app.name'],
+        'tags' => [['name' => 'view.global', 'value' => 'appName']],
+    ],
+    // The current language, kept in the session: $lang in the views,
+    // Content-Language of the emails, translations.
+    'language' => [
+        'class' => \App\Core\Localization\Language::class,
+        'arguments' => ['@session', '!language'],
+        'tags' => [['name' => 'view.global', 'value' => 'lang']],
+    ],
     'translator' => [
         'class' => App\Core\Translation\Translator::class,
+        'arguments' => ['@language'],
     ],
     'use-case-bus' => [
         'class' => \App\Core\UseCase\UseCaseBus::class
@@ -102,7 +121,7 @@ return [
     ],
     'mailer' => [
         'class' => \App\Core\Mail\Mailer::class,
-        'arguments' => ['@view', '@parameters']
+        'arguments' => ['@view', '@parameters', '@language']
     ],
     'helper.string' => [
         'class' => \App\Core\Helper\StringHelper::class,

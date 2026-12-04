@@ -40,15 +40,15 @@ class Server implements WatchdogAwareInterface
     public function authorizationServer(): AuthorizationServer
     {
         $privateKey = new CryptKey(
-            $this->parameters->get('oidc.private_key'),
-            $this->parameters->get('oidc.passphrase'),
+            $this->parameters->get('auth.oidc.private_key'),
+            $this->parameters->get('auth.oidc.passphrase'),
             false
         );
 
         $responseType = new IdTokenResponse(
             $this->userRepository,
-            $this->parameters->get('oidc.issuer'),
-            $this->parameters->get('oidc.public_key'),
+            $this->parameters->get('auth.oidc.issuer'),
+            $this->parameters->get('auth.oidc.public_key'),
             $this->jwks,
         );
 
@@ -57,7 +57,7 @@ class Server implements WatchdogAwareInterface
             $this->accessTokenRepository,
             $this->scopeRepository,
             $privateKey,
-            $this->parameters->get('oidc.encryption_key'),
+            $this->parameters->get('auth.oidc.encryption_key'),
             $responseType
         );
 
@@ -68,27 +68,27 @@ class Server implements WatchdogAwareInterface
         $authCodeGrant = new AuthCodeGrant(
             $this->authCodeRepository,
             $this->refreshTokenRepository,
-            new \DateInterval($this->parameters->get('oidc.auth_code_ttl'))
+            new \DateInterval($this->parameters->get('auth.oidc.auth_code_ttl'))
         );
-        $authCodeGrant->setRefreshTokenTTL(new \DateInterval($this->parameters->get('oidc.refresh_token_ttl')));
+        $authCodeGrant->setRefreshTokenTTL(new \DateInterval($this->parameters->get('auth.oidc.refresh_token_ttl')));
 
-        $server->enableGrantType($authCodeGrant, new \DateInterval($this->parameters->get('oidc.access_token_ttl')));
+        $server->enableGrantType($authCodeGrant, new \DateInterval($this->parameters->get('auth.oidc.access_token_ttl')));
 
         $refreshTokenGrant = new RefreshTokenGrant($this->refreshTokenRepository);
-        $refreshTokenGrant->setRefreshTokenTTL(new \DateInterval($this->parameters->get('oidc.refresh_token_ttl')));
-        $server->enableGrantType($refreshTokenGrant, new \DateInterval($this->parameters->get('oidc.access_token_ttl')));
+        $refreshTokenGrant->setRefreshTokenTTL(new \DateInterval($this->parameters->get('auth.oidc.refresh_token_ttl')));
+        $server->enableGrantType($refreshTokenGrant, new \DateInterval($this->parameters->get('auth.oidc.access_token_ttl')));
 
         // Server-to-server calls (the WordPress site calling the club API):
         // the token has no user, its permissions come from the client's roles.
         // Only the clients whose grant_types include it can use it.
-        $server->enableGrantType(new ClientCredentialsGrant(), new \DateInterval($this->parameters->get('oidc.access_token_ttl')));
+        $server->enableGrantType(new ClientCredentialsGrant(), new \DateInterval($this->parameters->get('auth.oidc.access_token_ttl')));
 
         return $server;
     }
 
     public function resourceServer(): ResourceServer
     {
-        $publicKey = new CryptKey($this->parameters->get('oidc.public_key'), null, false);
+        $publicKey = new CryptKey($this->parameters->get('auth.oidc.public_key'), null, false);
 
         return new ResourceServer($this->accessTokenRepository, $publicKey);
     }

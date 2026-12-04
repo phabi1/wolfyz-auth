@@ -1,5 +1,5 @@
 <?php
-$this->layout()->extend('default');
+$this->layout()->extend('auth');
 $input = 'mb-1 w-full rounded border p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600';
 $field = function (string $name) use ($errors): string {
     return isset($errors[$name])
@@ -11,9 +11,11 @@ $state = fn (string $name) => isset($errors[$name])
     ? 'class="' . $input . ' border-red-700" aria-invalid="true" aria-describedby="' . $name . '-error"'
     : 'class="' . $input . ' border-gray-300"';
 ?>
+<?php $this->layout()->startBlock('title'); ?>
+<?php echo $this->translate('Edit my information'); ?>
+<?php $this->layout()->endBlock(); ?>
 <?php $this->layout()->startBlock('content'); ?>
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-    <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('Edit my information'); ?></h1>
     <?php if (isset($errors['form'])): ?>
         <p class="mb-4 text-sm text-red-700" role="alert"><?php echo $this->escape($errors['form']); ?></p>
     <?php endif; ?>

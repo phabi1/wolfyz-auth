@@ -27,7 +27,9 @@ class PhpRenderer implements RendererInterface
     public function render($template, $data = [])
     {
         $templatePath = $this->getTemplatePath($template);
-        extract($data);
+        // EXTR_SKIP: data cannot replace this method's own variables (e.g. the
+        // path of the included template).
+        extract($data, EXTR_SKIP);
         ob_start();
         include $templatePath;
         $content = ob_get_clean();

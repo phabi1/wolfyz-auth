@@ -6,6 +6,7 @@ use App\Auth\Email\ClubContact;
 use App\Auth\Password\PasswordChangedNotifier;
 use App\Core\Config\Parameters;
 use App\Core\Di\Container;
+use App\Core\Session\Session;
 use App\Core\Mail\Mailer;
 use PHPMailer\PHPMailer\Exception as MailException;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -64,7 +65,14 @@ class PasswordChangedNotifierTest extends TestCase
 
     public function testTemplatesRenderInFrench(): void
     {
-        $container = new Container(require APP_DIR . '/config/services/core.php');
+        $container = new Container(array_merge(
+            require APP_DIR . '/config/services/core.php',
+            require APP_DIR . '/config/services/auth.php',
+            [
+                'parameters' => ['factory' => fn () => new Parameters()],
+                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+            ],
+        ));
         $view = $container->get('view');
         $variables = [
             'email' => 'jane+<b>@example.com', 'date' => '04/12/2026', 'time' => '10:30',
@@ -72,7 +80,7 @@ class PasswordChangedNotifierTest extends TestCase
             'contactEmail' => 'contact@club.example',
         ];
 
-        self::assertSame('Votre mot de passe a été modifié', trim($view->render('mails/auth/password/changed.subject', $variables)));
+        self::assertSame('Votre mot de passe Wolf Auth a été modifié', trim($view->render('mails/auth/password/changed.subject', $variables)));
         $html = $view->render('mails/auth/password/changed.html', $variables);
         self::assertStringContainsString('jane+&lt;b&gt;@example.com a été modifié le 04/12/2026 à 10:30', $html);
         self::assertStringContainsString('href="https://auth.example.com/auth/password/forgot"', $html);

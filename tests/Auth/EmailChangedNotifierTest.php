@@ -6,6 +6,7 @@ use App\Auth\Email\ClubContact;
 use App\Auth\Email\EmailChangedNotifier;
 use App\Core\Config\Parameters;
 use App\Core\Di\Container;
+use App\Core\Session\Session;
 use App\Core\Mail\Mailer;
 use PHPMailer\PHPMailer\Exception as MailException;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -81,10 +82,17 @@ class EmailChangedNotifierTest extends TestCase
 
     public function testTemplatesRenderInFrenchWithoutAResetLink(): void
     {
-        $view = (new Container(require APP_DIR . '/config/services/core.php'))->get('view');
+        $view = (new Container(array_merge(
+            require APP_DIR . '/config/services/core.php',
+            require APP_DIR . '/config/services/auth.php',
+            [
+                'parameters' => ['factory' => fn () => new Parameters()],
+                'session' => ['factory' => fn () => $this->createMock(Session::class)],
+            ],
+        )))->get('view');
         $variables = ['formerEmail' => 'old@example.com', 'newEmail' => 'new+<b>@example.com', 'date' => '04/12/2026', 'time' => '10:30', 'contactEmail' => 'contact@club.example'];
 
-        self::assertSame("L'adresse e-mail de votre compte a été modifiée", trim($view->render('mails/auth/email/changed.subject', $variables)));
+        self::assertSame("L'adresse e-mail de votre compte Wolf Auth a été modifiée", trim($view->render('mails/auth/email/changed.subject', $variables)));
         $html = $view->render('mails/auth/email/changed.html', $variables);
         self::assertStringContainsString('changée de old@example.com en new+&lt;b&gt;@example.com le 04/12/2026 à 10:30', $html);
         self::assertStringContainsString('contactez le club sans attendre à', $html);

@@ -27,6 +27,21 @@ class Locator implements ContainerAwareInterface
         return false;
     }
 
+    /** @return string[] the keys (tag values) of the tagged services */
+    public function keys(): array
+    {
+        $keys = [];
+        foreach ($this->container->findByTag($this->_tag) as $serviceName) {
+            foreach ($this->container->getDefinition($serviceName)['tags'] as $tag) {
+                if ($tag['name'] === $this->_tag) {
+                    $keys[] = $tag['value'];
+                }
+            }
+        }
+
+        return array_values(array_unique($keys));
+    }
+
     public function get(string $key): mixed
     {
         $definitionIds = $this->container->findByTag($this->_tag);

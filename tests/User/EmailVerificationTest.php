@@ -112,7 +112,7 @@ class EmailVerificationTest extends UserTestCase
 
         $view = $this->container->get('view');
         $variables = ['email' => 'new@example.com', 'url' => 'https://auth.example.com/auth/email/verify?token=abc', 'contactEmail' => 'contact@club.example'];
-        self::assertSame('Confirmez votre adresse e-mail', trim($view->render('mails/auth/email/verify.subject', $variables)));
+        self::assertSame('Confirmez votre adresse e-mail Wolf Auth', trim($view->render('mails/auth/email/verify.subject', $variables)));
         $html = $view->render('mails/auth/email/verify.html', $variables);
         self::assertStringContainsString('href="https://auth.example.com/auth/email/verify?token=abc"', $html);
         self::assertStringContainsString('à <a href="mailto:contact@club.example">contact@club.example</a>.', $html);

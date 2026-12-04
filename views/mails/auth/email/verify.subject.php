@@ -1,1 +1,1 @@
-<?php echo $this->translate('Confirm your email address'); ?>
+<?php echo $this->translate('Confirm your {name} email address', ['name' => $appName]); ?>

@@ -1,7 +1,7 @@
 <?php $this->layout()->extend('mail/text'); ?>
 
 <?php $this->layout()->startBlock('content'); ?>
-<?php echo $this->translate('The password of your account {email} was changed on {date} at {time}.', ['email' => $email, 'date' => $date, 'time' => $time]) . "\n\n"; ?>
+<?php echo $this->translate('The password of your {name} account {email} was changed on {date} at {time}.', ['name' => $appName, 'email' => $email, 'date' => $date, 'time' => $time]) . "\n\n"; ?>
 <?php echo $this->translate('If you made this change, you can ignore this email.') . "\n\n"; ?>
 <?php echo $this->translate('If you did not, someone may have access to your account: reset your password right away.') . "\n"; ?>
 <?php echo $resetUrl . "\n"; ?>

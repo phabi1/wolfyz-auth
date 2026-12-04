@@ -34,7 +34,7 @@ class Cors
 
     public function __construct(Parameters $parameters)
     {
-        $origins = $parameters->get('oidc.cors.allowed_origins', []);
+        $origins = $parameters->get('auth.oidc.cors.allowed_origins', []);
         if (!is_array($origins)) {
             throw new \InvalidArgumentException('OIDC CORS allowed_origins must be an array.');
         }

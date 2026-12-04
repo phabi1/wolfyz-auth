@@ -1,7 +1,7 @@
 <?php $this->layout()->extend('mail/html'); ?>
 <?php $this->layout()->startBlock('content'); ?>
-<?php $vars = ['formerEmail' => $formerEmail, 'newEmail' => $newEmail, 'date' => $date, 'time' => $time]; ?>
-<p><?php echo $this->escape($this->translate('The email address of your account was changed from {formerEmail} to {newEmail} on {date} at {time}.', $vars)); ?></p>
+<?php $vars = ['name' => $appName, 'formerEmail' => $formerEmail, 'newEmail' => $newEmail, 'date' => $date, 'time' => $time]; ?>
+<p><?php echo $this->escape($this->translate('The email address of your {name} account was changed from {formerEmail} to {newEmail} on {date} at {time}.', $vars)); ?></p>
 <p><?php echo $this->translate('This address will no longer receive the emails of your account.'); ?></p>
 <p><?php echo $this->translate('If you made this change, you can ignore this email.'); ?></p>
 <?php if ($contactEmail ?? null): ?>

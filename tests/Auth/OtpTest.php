@@ -91,7 +91,7 @@ class OtpTest extends TestCase
                 'entity.definition' => ['factory' => fn () => $definitions],
                 'session' => ['factory' => fn () => $session],
                 'parameters' => ['factory' => fn () => new Parameters([
-                    'oidc' => ['encryption_key' => 'test-encryption-key'],
+                    'auth' => ['oidc' => ['encryption_key' => 'test-encryption-key']],
                 ])],
                 'auth.otp' => [
                     'factory' => fn ($entities, $cipher) => new OtpService($entities, $cipher, 'Wolf Auth', fn (): int => $this->now),
@@ -159,7 +159,7 @@ class OtpTest extends TestCase
         self::assertNotSame($encrypted, $cipher->encrypt(self::RFC_SECRET));
         self::assertSame(self::RFC_SECRET, $cipher->decrypt($encrypted));
 
-        $other = new OtpSecretCipher(new Parameters(['otp' => ['encryption_key' => 'another-key']]));
+        $other = new OtpSecretCipher(new Parameters(['auth' => ['otp' => ['encryption_key' => 'another-key']]]));
         $this->expectException(\RuntimeException::class);
         $other->decrypt($encrypted);
     }

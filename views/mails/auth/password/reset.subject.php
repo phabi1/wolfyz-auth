@@ -1,1 +1,1 @@
-<?php echo $this->translate('Reset your Wolf Auth password'); ?>
+<?php echo $this->translate('Reset your {name} password', ['name' => $appName]); ?>

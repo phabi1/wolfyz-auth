@@ -16,7 +16,7 @@ return [
     ],
     'oidc.server.repository.access_token' => [
         'class' => App\Oidc\Server\Repository\AccessTokenRepository::class,
-        'arguments' => ['@entity.manager', '@user.roles', '!oidc.issuer', '@oidc.jwks', '!oidc.public_key', '@oidc.server.repository.user'],
+        'arguments' => ['@entity.manager', '@user.roles', '!auth.oidc.issuer', '@oidc.jwks', '!auth.oidc.public_key', '@oidc.server.repository.user'],
     ],
     'oidc.server.repository.refresh_token' => [
         'class' => App\Oidc\Server\Repository\RefreshTokenRepository::class,
@@ -41,7 +41,7 @@ return [
     ],
     'oidc.introspection' => [
         'class' => App\Oidc\Introspection::class,
-        'arguments' => ['!oidc.issuer'],
+        'arguments' => ['!auth.oidc.issuer'],
     ],
     'oidc.access-token-validator' => [
         'class' => App\Oidc\AccessTokenValidator::class,

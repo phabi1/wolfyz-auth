@@ -1,7 +1,7 @@
 <?php $this->layout()->extend('mail/text'); ?>
 
 <?php $this->layout()->startBlock('content'); ?>
-<?php echo $this->translate('A password reset was requested for your Wolf Auth account.') . "\n\n"; ?>
+<?php echo $this->translate('A password reset was requested for your {name} account.', ['name' => $appName]) . "\n\n"; ?>
 <?php echo $this->translate('Reset your password using this link:') . "\n"; ?>
 <?php echo $url . "\n"; ?>
 

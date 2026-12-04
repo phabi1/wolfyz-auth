@@ -73,7 +73,7 @@ class HomeControllerTest extends TestCase
         self::assertSame(200, (new ReflectionProperty(Response::class, 'status'))->getValue($response));
         self::assertSame('no-store', $response->headers->get('Cache-Control'));
         $body = $this->body($response);
-        self::assertStringContainsString('Bienvenue', $body);
+        self::assertStringContainsString('<title>Bienvenue – Wolf Auth</title>', $body);
         self::assertStringContainsString('<html lang="fr">', $body);
         self::assertStringContainsString('href="/signin"', $body);
         self::assertStringContainsString('href="/signup"', $body);
