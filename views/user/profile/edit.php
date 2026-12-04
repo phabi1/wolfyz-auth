@@ -1,10 +1,9 @@
 <?php
 $this->layout()->extend('default');
-$e = fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $input = 'mb-1 w-full rounded border p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600';
-$field = function (string $name) use ($errors, $e): string {
+$field = function (string $name) use ($errors): string {
     return isset($errors[$name])
-        ? '<p id="' . $name . '-error" class="mb-3 text-sm text-red-700">' . $e($errors[$name]) . '</p>'
+        ? '<p id="' . $name . '-error" class="mb-3 text-sm text-red-700">' . $this->escape($errors[$name]) . '</p>'
         : '<div class="mb-3"></div>';
 };
 // Border colour and ARIA attributes of an input, depending on its error.
@@ -16,23 +15,23 @@ $state = fn (string $name) => isset($errors[$name])
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
     <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('Edit my information'); ?></h1>
     <?php if (isset($errors['form'])): ?>
-        <p class="mb-4 text-sm text-red-700" role="alert"><?php echo $e($errors['form']); ?></p>
+        <p class="mb-4 text-sm text-red-700" role="alert"><?php echo $this->escape($errors['form']); ?></p>
     <?php endif; ?>
     <form method="post" action="<?php echo $this->route('user-profile-edit'); ?>">
-        <input type="hidden" name="csrf" value="<?php echo $e($csrf); ?>">
+        <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
 
         <label for="firstname" class="mb-1 block text-sm"><?php echo $this->translate('Firstname'); ?></label>
-        <input type="text" id="firstname" name="firstname" value="<?php echo $e($firstname); ?>" required maxlength="190" autocomplete="given-name"
+        <input type="text" id="firstname" name="firstname" value="<?php echo $this->escape($firstname); ?>" required maxlength="190" autocomplete="given-name"
             <?php echo $state('firstname'); ?>>
         <?php echo $field('firstname'); ?>
 
         <label for="lastname" class="mb-1 block text-sm"><?php echo $this->translate('Lastname'); ?></label>
-        <input type="text" id="lastname" name="lastname" value="<?php echo $e($lastname); ?>" required maxlength="190" autocomplete="family-name"
+        <input type="text" id="lastname" name="lastname" value="<?php echo $this->escape($lastname); ?>" required maxlength="190" autocomplete="family-name"
             <?php echo $state('lastname'); ?>>
         <?php echo $field('lastname'); ?>
 
         <label for="email" class="mb-1 block text-sm"><?php echo $this->translate('Email'); ?></label>
-        <input type="email" id="email" name="email" value="<?php echo $e($email); ?>" required maxlength="190" autocomplete="email"
+        <input type="email" id="email" name="email" value="<?php echo $this->escape($email); ?>" required maxlength="190" autocomplete="email"
             <?php echo $state('email'); ?>>
         <?php echo $field('email'); ?>
 

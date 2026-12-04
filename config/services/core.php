@@ -80,6 +80,10 @@ return [
         'arguments' => ['@translator'],
         'tags' => [['name' => 'view.helper', 'value' => 'translate']],
     ],
+    'view.helper.escape' => [
+        'class' => App\Core\Mvc\View\Helper\Escape::class,
+        'tags' => [['name' => 'view.helper', 'value' => 'escape']],
+    ],
     'translator' => [
         'class' => App\Core\Translation\Translator::class,
     ],

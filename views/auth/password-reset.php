@@ -6,14 +6,14 @@
 <?php $this->layout()->startBlock('content'); ?>
 <form method="post" action="/auth/password/reset" class="w-full max-w-sm rounded-lg bg-white p-8 shadow-md">
     <?php if ($error): ?>
-        <p class="mb-4 text-sm text-red-700"><?php echo htmlspecialchars($error); ?></p>
+        <p class="mb-4 text-sm text-red-700"><?php echo $this->escape($error); ?></p>
     <?php endif; ?>
     <?php if ($message): ?>
-        <p role="status" class="mb-4 text-sm text-green-700"><?php echo htmlspecialchars($message); ?></p>
+        <p role="status" class="mb-4 text-sm text-green-700"><?php echo $this->escape($message); ?></p>
     <?php endif; ?>
     <?php if ($valid): ?>
-        <input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf); ?>">
-        <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
+        <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
+        <input type="hidden" name="token" value="<?php echo $this->escape($token); ?>">
         <label for="password" class="mb-1 block text-sm"><?php echo $this->translate('New password'); ?></label>
         <input type="password" id="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password" class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">
         <label for="password_confirmation" class="mb-1 block text-sm"><?php echo $this->translate('Confirm password'); ?></label>

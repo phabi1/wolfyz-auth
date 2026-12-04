@@ -1,6 +1,5 @@
 <?php
 $this->layout()->extend('default');
-$e = fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 ?>
 <?php
 $this->layout()->startBlock('content');
@@ -8,25 +7,25 @@ $this->layout()->startBlock('content');
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
     <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('User Profile'); ?></h1>
     <?php if ($message ?? ''): ?>
-        <p class="mb-4 text-sm text-green-700" role="status"><?php echo $e($message); ?></p>
+        <p class="mb-4 text-sm text-green-700" role="status"><?php echo $this->escape($message); ?></p>
     <?php endif; ?>
 
     <dl class="mb-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         <dt class="text-gray-600"><?php echo $this->translate('Firstname'); ?></dt>
-        <dd><?php echo $e($user->firstname ?: '—'); ?></dd>
+        <dd><?php echo $this->escape($user->firstname ?: '—'); ?></dd>
 
         <dt class="text-gray-600"><?php echo $this->translate('Lastname'); ?></dt>
-        <dd><?php echo $e($user->lastname ?: '—'); ?></dd>
+        <dd><?php echo $this->escape($user->lastname ?: '—'); ?></dd>
 
         <dt class="text-gray-600"><?php echo $this->translate('Email'); ?></dt>
         <dd class="break-all">
-            <?php echo $e($user->email); ?>
+            <?php echo $this->escape($user->email); ?>
             <?php if ($user->email_verified): ?>
                 <span class="ml-1 rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800"><?php echo $this->translate('verified'); ?></span>
             <?php else: ?>
                 <span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800"><?php echo $this->translate('not verified'); ?></span>
                 <form method="post" action="<?php echo $this->route('user-profile-email-verification'); ?>" class="mt-1">
-                    <input type="hidden" name="csrf" value="<?php echo $e($csrf); ?>">
+                    <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
                     <button type="submit" class="cursor-pointer text-xs text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Send the verification email again'); ?></button>
                 </form>
             <?php endif; ?>
@@ -34,12 +33,12 @@ $this->layout()->startBlock('content');
 
         <?php if ($roles): ?>
             <dt class="text-gray-600"><?php echo $this->translate('Roles'); ?></dt>
-            <dd><?php echo $e(implode(', ', $roles)); ?></dd>
+            <dd><?php echo $this->escape(implode(', ', $roles)); ?></dd>
         <?php endif; ?>
 
         <?php if ($user->created_at): ?>
             <dt class="text-gray-600"><?php echo $this->translate('Member since'); ?></dt>
-            <dd><?php echo $e(date('d/m/Y', $user->created_at)); ?></dd>
+            <dd><?php echo $this->escape(date('d/m/Y', $user->created_at)); ?></dd>
         <?php endif; ?>
 
         <dt class="text-gray-600"><?php echo $this->translate('Two-factor authentication'); ?></dt>
