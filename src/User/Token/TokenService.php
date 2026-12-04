@@ -68,6 +68,16 @@ class TokenService
         return $deleted === 1 ? $record->user_id : null;
     }
 
+    /** Whether the user has a token of this subject expiring after $expiringAfter (timestamp). */
+    public function hasUserToken(string $userId, string $subject, int $expiringAfter): bool
+    {
+        return $this->userTokenRepository->exists([
+            'user_id' => ['eq' => $userId],
+            'token_type' => ['eq' => $subject],
+            'expires_at' => ['gt' => date('Y-m-d H:i:s', $expiringAfter)],
+        ]);
+    }
+
     public function revokeToken(string $token): bool
     {
         return $this->db->delete(

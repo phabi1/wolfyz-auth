@@ -2,7 +2,6 @@
 
 namespace App\Auth\Controller;
 
-use App\Auth\Email\EmailVerificationService;
 use App\Auth\Exception\EmailAlreadyExistsException;
 use App\Auth\Exception\InvalidRegistrationException;
 use App\Core\Http\Request;
@@ -134,10 +133,6 @@ class SignController extends AbstractController
                     'lastname' => $lastname,
                 ]);
                 $this->getService('auth.authentication')->login($user->id);
-                // Best effort: if it fails, the profile offers to send it again.
-                if ($this->getService('auth.email-verification')->sendLink($user->id)) {
-                    $this->getService('session')->set(EmailVerificationService::SESSION_SENT_AT, time());
-                }
                 return new RedirectResponse($this->redirectTarget());
             } catch (EmailAlreadyExistsException) {
                 $data['error'] = $this->translate('Email already exists');

@@ -18,8 +18,8 @@ class EmailVerificationService
 {
     public const SUBJECT = 'email-verification';
     public const TTL = 86400;
-    /** Session key: when this session last sent a link (to limit resending). */
-    public const SESSION_SENT_AT = 'email_verification_sent_at';
+    /** Seconds before another link can be sent to the same user. */
+    public const RESEND_DELAY = 60;
 
     private UserRepositoryInterface $users;
 
@@ -64,6 +64,16 @@ class EmailVerificationService
         }
 
         return $sent;
+    }
+
+    /**
+     * Whether a link was sent to the user less than RESEND_DELAY seconds ago.
+     * Links expire TTL seconds after they are sent: a link expiring after
+     * now + TTL - RESEND_DELAY is that recent.
+     */
+    public function sentRecently(string $userId): bool
+    {
+        return $this->tokens->hasUserToken($userId, self::SUBJECT, time() + self::TTL - self::RESEND_DELAY);
     }
 
     /** @return string|null the id of the user whose address is now verified */

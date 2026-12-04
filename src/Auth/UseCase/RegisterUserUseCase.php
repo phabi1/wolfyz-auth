@@ -2,6 +2,7 @@
 
 namespace App\Auth\UseCase;
 
+use App\Auth\Email\EmailVerificationService;
 use App\Auth\Exception\EmailAlreadyExistsException;
 use App\Auth\Exception\InvalidRegistrationException;
 use App\Core\Entity\EntityManager;
@@ -17,7 +18,7 @@ class RegisterUserUseCase implements UseCaseInterface
 
     private readonly EntityRepositoryInterface $authUserProvider;
 
-    public function __construct(EntityManager $entityManager)
+    public function __construct(EntityManager $entityManager, private readonly EmailVerificationService $emailVerification)
     {
         $this->userRepository = $entityManager->getRepository('user');
         $this->authUserProvider = $entityManager->getRepository('auth-user-provider');
@@ -26,8 +27,11 @@ class RegisterUserUseCase implements UseCaseInterface
     public function execute(array $params = []): \stdClass
     {
         $params = $this->validateUser($params);
+        $user = $this->registerUser($params);
+        // Best effort: if it fails, the profile offers to send it again.
+        $this->emailVerification->sendLink($user->id);
 
-        return $this->registerUser($params);
+        return $user;
     }
 
     private function validateUser(array $params): array

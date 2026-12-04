@@ -52,7 +52,7 @@ return [
     ],
     'auth.use-case.register-user' => [
         'class' => App\Auth\UseCase\RegisterUserUseCase::class,
-        'arguments' => ['@entity.manager'],
+        'arguments' => ['@entity.manager', '@auth.email-verification'],
         'tags' => [['name' => 'use-case', 'value' => 'auth.register-user']],
     ],
 ];

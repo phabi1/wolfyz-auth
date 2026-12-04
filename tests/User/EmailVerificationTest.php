@@ -184,10 +184,39 @@ class EmailVerificationTest extends UserTestCase
         self::assertCount(1, $this->sent, 'Not twice within a minute.');
         self::assertStringContainsString('patienter une minute', $this->sessionData['profile_flash']);
 
+        // The limit is per user, not per session.
+        $this->sessionData = ['csrf_token' => $this->sessionData['csrf_token']];
+        $this->profileController()->emailVerificationAction(Request::fromGlobals());
+        self::assertCount(1, $this->sent, 'Not twice within a minute, even from another session.');
+
+        $this->aMinutePasses();
         $_POST = ['csrf' => 'forged'];
-        $this->sessionData['email_verification_sent_at'] = 0;
         $this->profileController()->emailVerificationAction(Request::fromGlobals());
         self::assertCount(1, $this->sent, 'CSRF checked.');
+
+        $_POST = ['csrf' => $this->sessionData['csrf_token']];
+        $this->profileController()->emailVerificationAction(Request::fromGlobals());
+        self::assertCount(2, $this->sent, 'Allowed again after a minute.');
+    }
+
+    public function testSentRecently(): void
+    {
+        self::assertFalse($this->service()->sentRecently('user-123'));
+        $this->service()->sendLink('user-123');
+        self::assertTrue($this->service()->sentRecently('user-123'));
+        self::assertFalse($this->service()->sentRecently('other-user'));
+        $this->aMinutePasses();
+        self::assertFalse($this->service()->sentRecently('user-123'));
+    }
+
+    /** Ages the stored links by RESEND_DELAY + 1 seconds. */
+    private function aMinutePasses(): void
+    {
+        $expiresAt = $this->db->value("SELECT expires_at FROM auth_user_token WHERE token_type = 'email-verification'");
+        $this->db->getHandler()->execute(sprintf(
+            "UPDATE auth_user_token SET expires_at = '%s' WHERE token_type = 'email-verification'",
+            date('Y-m-d H:i:s', strtotime($expiresAt) - EmailVerificationService::RESEND_DELAY - 1),
+        ));
     }
 
     public function testSignupSendsALinkToTheNewAccount(): void
@@ -203,8 +232,8 @@ class EmailVerificationTest extends UserTestCase
 
         self::assertSame('/', $response->headers->get('Location'), 'Signed up and signed in.');
         self::assertSame('signup@example.com', $this->sent[0]['to'] ?? null);
-        self::assertArrayHasKey('email_verification_sent_at', $this->sessionData, 'Counts for the resend limit.');
         $userId = $this->authData['user_id'];
+        self::assertTrue($this->service()->sentRecently($userId), 'Counts for the resend limit.');
         self::assertSame($userId, $this->service()->verify($this->token()));
     }
 
@@ -221,7 +250,7 @@ class EmailVerificationTest extends UserTestCase
 
         self::assertSame('/', $response->headers->get('Location'));
         self::assertSame([], $this->sent);
-        self::assertArrayNotHasKey('email_verification_sent_at', $this->sessionData);
+        self::assertFalse($this->service()->sentRecently($this->authData['user_id']));
     }
 
     public function testNoResendButtonOnceVerified(): void
