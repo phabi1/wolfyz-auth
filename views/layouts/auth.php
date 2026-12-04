@@ -1,5 +1,5 @@
 <?php
-$title = $this->layout()->block('title', 'Wolf Auth');
+$title = $this->layout()->block('title', $this->authName());
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Tests\Auth;
+
+use App\Auth\AuthName;
+use App\Auth\Otp\OtpSecretCipher;
+use App\Auth\Otp\OtpService;
+use App\Core\Config\Parameters;
+use App\Core\Db\Db;
+use App\Core\Di\Container;
+use App\Core\Entity\EntityManager;
+use App\Core\Entity\EntityRepositoryInterface;
+use App\Core\Entity\Definition\Definition;
+use App\Core\Mail\Mailer;
+use PHPUnit\Framework\TestCase;
+
+/** The "auth.name" parameter names the server in pages, emails and authenticator apps. */
+final class AuthNameTest extends TestCase
+{
+    private Container $container;
+
+    protected function setUp(): void
+    {
+        if (!defined('APP_DIR')) {
+            define('APP_DIR', dirname(__DIR__, 2));
+        }
+        if (!defined('APP_ENV')) {
+            define('APP_ENV', 'development');
+        }
+        $this->container = $this->container(['auth' => ['name' => 'Club Auth']]);
+    }
+
+    public function testDefaultsToWolfAuth(): void
+    {
+        self::assertSame('Club Auth', (new AuthName('Club Auth'))());
+        self::assertSame('Wolf Auth', (new AuthName(''))());
+        self::assertSame('Wolf Auth', (new AuthName(null))());
+        self::assertSame('Wolf Auth', $this->container([])->get('auth.name')());
+    }
+
+    public function testOtpIssuerFallsBackToTheName(): void
+    {
+        self::assertStringContainsString('&issuer=Club%20Auth&', $this->otp('', new AuthName('Club Auth'))->provisioningUri('ABCDEFGH', 'jane@example.com'));
+        self::assertStringContainsString('&issuer=Club%20OTP&', $this->otp('Club OTP', new AuthName('Club Auth'))->provisioningUri('ABCDEFGH', 'jane@example.com'));
+        self::assertStringContainsString('&issuer=Wolf%20Auth&', $this->otp(null, null)->provisioningUri('ABCDEFGH', 'jane@example.com'));
+    }
+
+    public function testViewsUseTheName(): void
+    {
+        $view = $this->container->get('view');
+        self::assertSame('Réinitialisez votre mot de passe Club Auth', trim($view->render('mails/auth/password/reset.subject', [])));
+        $variables = ['url' => 'https://auth.example.com/auth/password/reset?token=abc'];
+        self::assertStringContainsString('pour votre compte Club Auth.', $view->render('mails/auth/password/reset.html', $variables));
+        self::assertStringContainsString('pour votre compte Club Auth.', $view->render('mails/auth/password/reset.text', $variables));
+        foreach (['default', 'auth'] as $layout) {
+            self::assertStringContainsString("\$this->layout()->block('title', \$this->authName())", file_get_contents(APP_DIR . "/views/layouts/$layout.php"));
+        }
+    }
+
+    public function testMailSenderNameDefaultsToTheName(): void
+    {
+        self::assertSame('Club Auth', $this->senderName(['auth' => ['name' => 'Club Auth'], 'mail' => ['from' => ['email' => 'no-reply@example.com', 'name' => '']]]));
+        self::assertSame('Le club', $this->senderName(['auth' => ['name' => 'Club Auth'], 'mail' => ['from' => ['email' => 'no-reply@example.com', 'name' => 'Le club']]]));
+    }
+
+    private function container(array $parameters): Container
+    {
+        return new Container(array_merge(
+            require APP_DIR . '/config/services/core.php',
+            require APP_DIR . '/config/services/user.php',
+            require APP_DIR . '/config/services/auth.php',
+            ['parameters' => ['factory' => fn () => new Parameters($parameters)]],
+        ));
+    }
+
+    private function otp(?string $issuer, ?AuthName $name): OtpService
+    {
+        $definition = $this->createMock(Definition::class);
+        $definition->method('getTable')->willReturn('auth_user_token');
+        $repository = $this->createMock(EntityRepositoryInterface::class);
+        $repository->method('getDefinition')->willReturn($definition);
+        $entities = $this->createMock(EntityManager::class);
+        $entities->method('getRepository')->willReturn($repository);
+        $entities->method('getDb')->willReturn($this->createMock(Db::class));
+
+        return new OtpService($entities, new OtpSecretCipher(new Parameters(['auth' => ['oidc' => ['encryption_key' => 'test-key']]])), $issuer, null, $name);
+    }
+
+    private function senderName(array $parameters): string
+    {
+        $mailer = new Mailer($this->container->get('view'), new Parameters($parameters));
+
+        return (new \ReflectionProperty(Mailer::class, 'from'))->getValue($mailer)['name'];
+    }
+}

@@ -9,6 +9,11 @@ return [
         'class' => App\Auth\Password\PasswordResetService::class,
         'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.password-changed-notifier', '@auth.club-contact'],
     ],
+    'auth.name' => [
+        'class' => App\Auth\AuthName::class,
+        'arguments' => ['!auth.name'],
+        'tags' => [['name' => 'view.helper', 'value' => 'authName']],
+    ],
     'auth.club-contact' => [
         'class' => App\Auth\Email\ClubContact::class,
         'arguments' => ['@parameters'],
@@ -47,7 +52,7 @@ return [
     ],
     'auth.otp' => [
         'class' => App\Auth\Otp\OtpService::class,
-        'arguments' => ['@entity.manager', '@auth.otp.cipher', '!auth.otp.issuer'],
+        'arguments' => ['@entity.manager', '@auth.otp.cipher', '!auth.otp.issuer', null, '@auth.name'],
     ],
     'auth.command.otp-disable' => [
         'class' => App\Auth\Command\DisableOtpCommand::class,

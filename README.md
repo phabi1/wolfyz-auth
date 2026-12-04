@@ -96,6 +96,9 @@ Email delivery uses the existing `mailer` service (`App\Core\Mail\Mailer`).
 Configure `mail.from` and `mail.smtp` in the active parameters file, following
 `config/parameters.example.php`: `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME`, `SMTP_HOST`,
 `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_ENCRYPTION`.
+`auth.name` (`AUTH_NAME`, "Wolf Auth" by default) is the server's name shown to
+users: page titles, emails (also the sender name when `mail.from.name` is
+empty) and authenticator apps when `auth.otp.issuer` (`OTP_ISSUER`) is empty.
 `contact.email` (`CONTACT_EMAIL`) is the club address given in security emails
 (the email change notice sent to the former address, the password change
 alert, the email verification link and the password reset link, also as their Reply-To); when empty, `mail.from.email` is used.

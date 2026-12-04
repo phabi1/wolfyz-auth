@@ -8,9 +8,12 @@ return [
         'password' => getenv('DB_PASSWORD'),
     ],
     'auth' => [
-        // Two-factor authentication (TOTP): name shown in authenticator apps.
+        // Name shown to users: page titles, emails, authenticator apps.
+        'name' => getenv('AUTH_NAME') ?: 'Wolf Auth',
+        // Two-factor authentication (TOTP): name shown in authenticator apps,
+        // auth.name when empty.
         'otp' => [
-            'issuer' => getenv('OTP_ISSUER') ?: 'Wolf Auth',
+            'issuer' => getenv('OTP_ISSUER') ?: '',
         ],
         'oidc' => [
             'cors' => [
@@ -36,7 +39,8 @@ return [
     'mail' => [
         'from' => [
             'email' => getenv('MAIL_FROM_EMAIL') ?: '',
-            'name' => getenv('MAIL_FROM_NAME') ?: 'Wolf Auth',
+            // auth.name when empty
+            'name' => getenv('MAIL_FROM_NAME') ?: '',
         ],
         'smtp' => [
             'host' => getenv('SMTP_HOST') ?: '',
