@@ -52,7 +52,12 @@ return [
     ],
     'view' => [
         'factory' => [App\Core\Mvc\View\ViewFactory::class, 'create'],
-        'arguments' => ['@view.helper', '!view.globals'],
+        'arguments' => ['@view.helper', '!view.globals', '@view.global'],
+    ],
+    // Services tagged "view.global" give a variable to every view.
+    'view.global' => [
+        'class' => App\Core\Di\Locator::class,
+        'arguments' => ['view.global'],
     ],
     'view.helper' => [
         'class' => App\Core\Di\Locator::class,

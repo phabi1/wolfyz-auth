@@ -377,6 +377,9 @@ php vendor/bin/phpunit --bootstrap vendor/autoload.php --do-not-cache-result tes
 e.g. `'view' => ['globals' => ['lang' => 'fr']]` (`VIEW_LANG`): the
 `<html lang>` of the pages and HTML emails (`fr` when unset; a page's `lang`
 block still wins). A template's own data take precedence over the globals.
+Services tagged `view.global` (tag value: the variable name) give one too: the
+service, or what it returns when it is invokable. `auth.name` is one, so every
+view has `$authName`. The `view.globals` parameter wins over these services.
 In code: `$view->addGlobal('name', $value)`, `setGlobals([...])`. Names must be
 valid PHP variable names, other than the renderer's own (`this`, `template`,
 `data`, `templatePath`, `content`).

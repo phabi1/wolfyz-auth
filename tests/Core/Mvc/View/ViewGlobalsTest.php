@@ -27,7 +27,7 @@ final class ViewGlobalsTest extends TestCase
     {
         $view = $this->view(['view' => ['globals' => ['lang' => 'en']]]);
 
-        self::assertSame(['lang' => 'en'], $view->getGlobals());
+        self::assertSame(['authName' => 'Wolf Auth', 'lang' => 'en'], $view->getGlobals());
         // The layout gets them too: the mail layout's <html lang>.
         self::assertStringStartsWith('<html lang="en">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
     }
@@ -36,8 +36,19 @@ final class ViewGlobalsTest extends TestCase
     {
         $view = $this->view([]);
 
-        self::assertSame([], $view->getGlobals());
+        self::assertSame(['authName' => 'Wolf Auth'], $view->getGlobals());
         self::assertStringStartsWith('<html lang="fr">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
+    }
+
+    public function testTaggedServicesGiveGlobals(): void
+    {
+        // auth.name is tagged "view.global": an invokable service gives its result.
+        self::assertSame('Club Auth', $this->view(['auth' => ['name' => 'Club Auth']])->getGlobals()['authName']);
+        // The view.globals parameter wins over the services.
+        self::assertSame('Autre nom', $this->view([
+            'auth' => ['name' => 'Club Auth'],
+            'view' => ['globals' => ['authName' => 'Autre nom']],
+        ])->getGlobals()['authName']);
     }
 
     public function testTheTemplateDataTakePrecedence(): void
