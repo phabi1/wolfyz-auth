@@ -97,8 +97,8 @@ Configure `mail.from` and `mail.smtp` in the active parameters file, following
 `config/parameters.example.php`: `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME`, `SMTP_HOST`,
 `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_ENCRYPTION`.
 `contact.email` (`CONTACT_EMAIL`) is the club address given in security emails
-(e.g. the email change notice sent to the former address, also as its
-Reply-To); when empty, `mail.from.email` is used.
+(the email change notice sent to the former address and the password change
+alert, also as their Reply-To); when empty, `mail.from.email` is used.
 The reset email has subject, HTML and text templates under
 `views/mails/auth/password/`.
 

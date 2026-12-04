@@ -2,6 +2,7 @@
 
 namespace App\Tests\Auth;
 
+use App\Auth\Email\ClubContact;
 use App\Auth\Email\EmailChangedNotifier;
 use App\Core\Config\Parameters;
 use App\Core\Di\Container;
@@ -101,7 +102,7 @@ class EmailChangedNotifierTest extends TestCase
 
     private function notifier(array $parameters): EmailChangedNotifier
     {
-        return new EmailChangedNotifier($this->mailer, new Parameters($parameters));
+        return new EmailChangedNotifier($this->mailer, new ClubContact(new Parameters($parameters)));
     }
 
     /** Runs $callback without letting error_log() write to the test output. */

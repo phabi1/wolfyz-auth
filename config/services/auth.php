@@ -9,9 +9,13 @@ return [
         'class' => App\Auth\Password\PasswordResetService::class,
         'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.password-changed-notifier'],
     ],
+    'auth.club-contact' => [
+        'class' => App\Auth\Email\ClubContact::class,
+        'arguments' => ['@parameters'],
+    ],
     'auth.password-changed-notifier' => [
         'class' => App\Auth\Password\PasswordChangedNotifier::class,
-        'arguments' => ['@mailer', '!base_url'],
+        'arguments' => ['@mailer', '!base_url', '@auth.club-contact'],
     ],
     'auth.email-verification' => [
         'class' => App\Auth\Email\EmailVerificationService::class,
@@ -19,7 +23,7 @@ return [
     ],
     'auth.email-changed-notifier' => [
         'class' => App\Auth\Email\EmailChangedNotifier::class,
-        'arguments' => ['@mailer', '@parameters'],
+        'arguments' => ['@mailer', '@auth.club-contact'],
     ],
     'auth.controller.email' => [
         'class' => App\Auth\Controller\EmailController::class,

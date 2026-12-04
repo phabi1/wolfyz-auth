@@ -5,4 +5,8 @@
 <?php echo $this->translate('If you made this change, you can ignore this email.') . "\n\n"; ?>
 <?php echo $this->translate('If you did not, someone may have access to your account: reset your password right away.') . "\n"; ?>
 <?php echo $resetUrl . "\n"; ?>
+<?php if ($contactEmail ?? null): ?>
+
+<?php echo $this->translate('If you need help, contact the club at') . ' ' . $contactEmail . ".\n"; ?>
+<?php endif; ?>
 <?php $this->layout()->endBlock(); ?>
