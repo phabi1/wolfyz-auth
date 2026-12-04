@@ -99,7 +99,7 @@ return [
     // Content-Language of the emails, translations.
     'language' => [
         'class' => \App\Core\Translation\Language::class,
-        'arguments' => ['!language', '@session'],
+        'arguments' => ['@session', '!language'],
         'tags' => [['name' => 'view.global', 'value' => 'lang']],
     ],
     'translator' => [

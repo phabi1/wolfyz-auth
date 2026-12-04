@@ -29,7 +29,7 @@ class TranslatorTest extends TestCase
 
     public function testFollowsTheCurrentLanguage(): void
     {
-        $language = new Language('fr', $this->session());
+        $language = new Language($this->session(), 'fr');
         $translator = new Translator($language);
         self::assertSame('Se connecter', $translator->translate('Sign in'));
 
@@ -45,13 +45,13 @@ class TranslatorTest extends TestCase
     public function testFindsTheCatalogueOfARegionalOrGenericTag(): void
     {
         // "fr-CA" has no catalogue of its own: the French one (fr_FR) is used.
-        self::assertSame('Se connecter', (new Translator(new Language('fr-CA', $this->session())))->translate('Sign in'));
-        self::assertSame('Se connecter', (new Translator(new Language('FR', $this->session())))->translate('Sign in'));
+        self::assertSame('Se connecter', (new Translator(new Language($this->session(), 'fr-CA')))->translate('Sign in'));
+        self::assertSame('Se connecter', (new Translator(new Language($this->session(), 'FR')))->translate('Sign in'));
     }
 
     public function testAForcedLocaleWinsOverTheLanguage(): void
     {
-        $translator = new Translator(new Language('en', $this->session()));
+        $translator = new Translator(new Language($this->session(), 'en'));
         self::assertSame('Se connecter', $translator->translate('Sign in', [], null, 'fr_FR'));
 
         $translator->setLocale('fr_FR');

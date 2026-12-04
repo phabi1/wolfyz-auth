@@ -21,7 +21,7 @@ final class Language
     /** The language when there is no session to keep it. */
     private ?string $current = null;
 
-    public function __construct(?string $default, private readonly Session $session)
+    public function __construct(private readonly Session $session, ?string $default = null)
     {
         $default = $default !== null && $default !== '' ? $default : self::DEFAULT;
         self::check($default);

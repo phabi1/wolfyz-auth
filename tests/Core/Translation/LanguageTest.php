@@ -11,14 +11,14 @@ final class LanguageTest extends TestCase
 {
     public function testDefaultsToFrench(): void
     {
-        self::assertSame('fr', (new Language(null, $this->session()))->get());
-        self::assertSame('fr', (new Language('', $this->session()))->get());
-        self::assertSame('fr', (new Language(null, $this->session()))());
+        self::assertSame('fr', (new Language($this->session()))->get());
+        self::assertSame('fr', (new Language($this->session(), ''))->get());
+        self::assertSame('fr', (new Language($this->session()))());
     }
 
     public function testHoldsTheCurrentLanguage(): void
     {
-        $language = new Language('en', $this->session());
+        $language = new Language($this->session(), 'en');
         self::assertSame('en', $language->get());
 
         $language->set('fr-CA');
@@ -29,13 +29,13 @@ final class LanguageTest extends TestCase
     public function testKeepsTheLanguageInTheSession(): void
     {
         $session = $this->session();
-        $language = new Language('fr', $session);
+        $language = new Language($session, 'fr');
 
         $language->set('en');
         self::assertSame('en', $session->get(Language::SESSION_KEY));
 
         // The next request: a new service, the same session.
-        self::assertSame('en', (new Language('fr', $session))->get());
+        self::assertSame('en', (new Language($session, 'fr'))->get());
     }
 
     public function testIgnoresAnInvalidStoredLanguage(): void
@@ -43,7 +43,7 @@ final class LanguageTest extends TestCase
         $session = $this->session();
         $session->set(Language::SESSION_KEY, '"><script>');
 
-        self::assertSame('fr', (new Language('fr', $session))->get());
+        self::assertSame('fr', (new Language($session, 'fr'))->get());
     }
 
     public static function invalidTags(): array
@@ -55,7 +55,7 @@ final class LanguageTest extends TestCase
     public function testRejectsWhatIsNotALanguageTag(string $code): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        (new Language(null, $this->session()))->set($code);
+        (new Language($this->session()))->set($code);
     }
 
     private function session(): Session
