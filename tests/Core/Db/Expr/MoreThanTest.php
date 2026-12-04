@@ -48,4 +48,13 @@ class MoreThanTest extends ExprTestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->db->expr()->gt(['age', 30]);
     }
+
+    public function testGteFactoryIncludesTheBoundary(): void
+    {
+        $expr = $this->db->expr()->gte('age', 30);
+        self::assertSame('age >= 30', $expr->build());
+        self::assertSame([1, 3], $this->ids($expr));
+        self::assertSame('age >= "30"', $this->db->expr()->gte('age', '30')->build());
+        self::assertSame('age >= id', $this->db->expr()->gte('age', $this->db->expr()->column('id'))->build());
+    }
 }

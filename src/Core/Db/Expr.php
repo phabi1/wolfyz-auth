@@ -6,6 +6,7 @@ class Expr implements DbAwareInterface
 {
     use DbAwareTrait;
 
+    /** method => class, or [class, named constructor arguments it always gets] */
     private $types = [
         'eq' => Expr\Eq::class,
         'neq' => Expr\Neq::class,
@@ -14,9 +15,9 @@ class Expr implements DbAwareInterface
         'and' => Expr\AndX::class,
         'or' => Expr\OrX::class,
         'gt' => Expr\MoreThan::class,
-        'gte' => Expr\MoreThanOrEqual::class,
+        'gte' => [Expr\MoreThan::class, ['equals' => true]],
         'lt' => Expr\LessThan::class,
-        'lte' => Expr\LessThanOrEqual::class,
+        'lte' => [Expr\LessThan::class, ['equals' => true]],
         'like' => Expr\Like::class,
         'notLike' => Expr\NotLike::class,
         'nlike' => Expr\NotLike::class,
@@ -29,8 +30,8 @@ class Expr implements DbAwareInterface
     public function __call($method, $args)
     {
         if (isset($this->types[$method])) {
-            $class = $this->types[$method];
-            $instance = new $class(...$args);
+            [$class, $preset] = is_array($this->types[$method]) ? $this->types[$method] : [$this->types[$method], []];
+            $instance = new $class(...$args, ...$preset);
             if ($instance instanceof DbAwareInterface) {
                 $instance->setDb($this->db);
             }
