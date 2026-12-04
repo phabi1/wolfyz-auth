@@ -1,11 +1,13 @@
 <?php
-$this->layout()->extend('default');
+$this->layout()->extend('auth');
 ?>
+<?php $this->layout()->startBlock('title'); ?>
+<?php echo $this->translate('User Profile'); ?>
+<?php $this->layout()->endBlock(); ?>
 <?php
 $this->layout()->startBlock('content');
 ?>
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-    <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('User Profile'); ?></h1>
     <?php if ($message ?? ''): ?>
         <p class="mb-4 text-sm text-green-700" role="status"><?php echo $this->escape($message); ?></p>
     <?php endif; ?>

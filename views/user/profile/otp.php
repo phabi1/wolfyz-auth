@@ -1,9 +1,11 @@
 <?php
-$this->layout()->extend('default');
+$this->layout()->extend('auth');
 ?>
+<?php $this->layout()->startBlock('title'); ?>
+<?php echo $this->translate('Two-factor authentication'); ?>
+<?php $this->layout()->endBlock(); ?>
 <?php $this->layout()->startBlock('content'); ?>
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-    <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('Two-factor authentication'); ?></h1>
     <?php if ($error): ?>
         <p class="mb-4 text-sm text-red-700" role="alert"><?php echo $this->escape($error); ?></p>
     <?php endif; ?>

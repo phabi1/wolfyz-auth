@@ -78,6 +78,7 @@ final class AuthNameTest extends TestCase
             'Se connecter' => $view->render('auth/signin', ['csrf' => 'token']),
             'S&#039;inscrire' => $view->render('auth/signup', ['csrf' => 'token']),
             'Demander la réinitialisation du mot de passe' => $view->render('auth/password-forgot', ['csrf' => 'token', 'email' => '', 'error' => null, 'message' => null]),
+            'Changer mon mot de passe' => $view->render('user/profile/password', ['csrf' => 'token', 'error' => null, 'errors' => []]),
         ];
         foreach ($pages as $title => $html) {
             self::assertStringContainsString("<title>$title – Club Auth</title>", $html);
@@ -86,8 +87,13 @@ final class AuthNameTest extends TestCase
             self::assertStringContainsString("font-semibold\">$title</h1>", $html);
             self::assertSame(3, substr_count($html, 'Club Auth'), $title);
         }
-        foreach (['signin', 'signup', 'password-forgot', 'password-reset', 'signin-otp', 'email-verified'] as $page) {
-            self::assertStringNotContainsString('authName', file_get_contents(APP_DIR . "/views/auth/$page.php"), $page);
+        $pages = ['auth/signin', 'auth/signup', 'auth/password-forgot', 'auth/password-reset', 'auth/signin-otp', 'auth/email-verified',
+            'user/profile/index', 'user/profile/edit', 'user/profile/password', 'user/profile/otp'];
+        foreach ($pages as $page) {
+            $source = file_get_contents(APP_DIR . "/views/$page.php");
+            self::assertStringContainsString("extend('auth')", $source, $page);
+            self::assertStringNotContainsString('authName', $source, $page);
+            self::assertStringNotContainsString('<h1', $source, $page);
         }
     }
 

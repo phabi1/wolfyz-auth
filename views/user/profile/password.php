@@ -1,5 +1,5 @@
 <?php
-$this->layout()->extend('default');
+$this->layout()->extend('auth');
 $input = 'mb-1 w-full rounded border p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600';
 // Border colour and ARIA attributes of an input, depending on its error.
 $state = fn (string $name) => isset($errors[$name])
@@ -9,9 +9,11 @@ $error = fn (string $name) => isset($errors[$name])
     ? '<p id="' . $name . '-error" class="mb-3 text-sm text-red-700">' . $this->escape($errors[$name]) . '</p>'
     : '<div class="mb-3"></div>';
 ?>
+<?php $this->layout()->startBlock('title'); ?>
+<?php echo $this->translate('Change my password'); ?>
+<?php $this->layout()->endBlock(); ?>
 <?php $this->layout()->startBlock('content'); ?>
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-    <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('Change my password'); ?></h1>
     <?php if (isset($errors['form'])): ?>
         <p class="mb-4 text-sm text-red-700" role="alert"><?php echo $this->escape($errors['form']); ?></p>
     <?php endif; ?>
