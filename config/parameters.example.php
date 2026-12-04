@@ -24,6 +24,11 @@ return [
         'refresh_token_ttl' => 'P1M',
         'auth_code_ttl' => 'PT10M',
     ],
+    // Club contact address given in security emails (e.g. "contact the
+    // club"); falls back to mail.from.email when empty.
+    'contact' => [
+        'email' => getenv('CONTACT_EMAIL') ?: '',
+    ],
     'mail' => [
         'from' => [
             'email' => getenv('MAIL_FROM_EMAIL') ?: '',

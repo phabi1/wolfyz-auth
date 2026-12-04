@@ -19,7 +19,7 @@ return [
     ],
     'auth.email-changed-notifier' => [
         'class' => App\Auth\Email\EmailChangedNotifier::class,
-        'arguments' => ['@mailer'],
+        'arguments' => ['@mailer', '@parameters'],
     ],
     'auth.controller.email' => [
         'class' => App\Auth\Controller\EmailController::class,

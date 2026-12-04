@@ -112,4 +112,5 @@ return [
     'The email address of your account was changed from {formerEmail} to {newEmail} on {date} at {time}.' => 'L\'adresse e-mail de votre compte a été changée de {formerEmail} en {newEmail} le {date} à {time}.',
     'This address will no longer receive the emails of your account.' => 'Cette adresse ne recevra plus les e-mails de votre compte.',
     'If you did not, someone may have taken over your account: contact the club right away.' => 'Sinon, quelqu\'un a peut-être pris le contrôle de votre compte : contactez le club sans attendre.',
+    'If you did not, someone may have taken over your account: contact the club right away at' => 'Sinon, quelqu\'un a peut-être pris le contrôle de votre compte : contactez le club sans attendre à',
 ];
