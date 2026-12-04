@@ -200,16 +200,21 @@ class UserAdminService
         }
         $this->assertCanManage($id, $this->actorPermissions($actorId));
 
-        $userId = $this->db->escape($id);
         try {
             $this->users->beginTransaction();
             $this->db->update(
                 'auth_oauth_refresh_token',
                 ['revoked' => 1],
-                'access_token_id IN (SELECT id FROM auth_oauth_access_token WHERE user_id = ' . $userId . ')',
+                $this->db->expr()->in(
+                    'access_token_id',
+                    $this->db->createQuery()
+                        ->select('id')
+                        ->from('auth_oauth_access_token')
+                        ->where($this->db->expr()->eq('user_id', $id)),
+                ),
             );
-            $this->db->update('auth_oauth_access_token', ['revoked' => 1], 'user_id = ' . $userId);
-            $this->db->update('auth_oauth_auth_code', ['revoked' => 1], 'user_id = ' . $userId);
+            $this->db->update('auth_oauth_access_token', ['revoked' => 1], $this->db->expr()->eq('user_id', $id));
+            $this->db->update('auth_oauth_auth_code', ['revoked' => 1], $this->db->expr()->eq('user_id', $id));
             // auth_user_token and auth_user_provider rows are removed by ON DELETE CASCADE.
             $this->roles->setUserRoles($id, []);
             $this->users->delete($id);
