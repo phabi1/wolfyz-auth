@@ -4,8 +4,8 @@ namespace App\Auth;
 
 /**
  * Name of the authentication server shown to users ("auth.name" parameter):
- * page titles, emails, default issuer in authenticator apps. Also the
- * "authName" view helper.
+ * page titles, emails, default issuer in authenticator apps. Every view gets
+ * it as $authName (global view variable).
  */
 final class AuthName
 {

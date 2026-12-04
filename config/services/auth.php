@@ -12,10 +12,7 @@ return [
     'auth.name' => [
         'class' => App\Auth\AuthName::class,
         'arguments' => ['!auth.name'],
-        'tags' => [
-            ['name' => 'view.helper', 'value' => 'authName'],
-            ['name' => 'view.global', 'value' => 'authName'],
-        ],
+        'tags' => [['name' => 'view.global', 'value' => 'authName']],
     ],
     'auth.club-contact' => [
         'class' => App\Auth\Email\ClubContact::class,
