@@ -377,7 +377,7 @@ php vendor/bin/phpunit --bootstrap vendor/autoload.php --do-not-cache-result tes
 
 ### Language
 
-The `language` service (`App\Core\Translation\Language`) holds the current
+The `language` service (`App\Core\Localization\Language`) holds the current
 language: `get()`, `set('en')`. It is kept in the `session` service
 (key `language`), so it lasts for the visitor's next requests; until it is
 set, it is the `language` parameter (`APP_LANGUAGE`, `fr` when unset). It gives the `<html lang>` of the pages and HTML emails

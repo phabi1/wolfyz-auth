@@ -3,7 +3,7 @@
 namespace App\Tests\Translation;
 
 use App\Core\Session\Session;
-use App\Core\Translation\Language;
+use App\Core\Localization\Language;
 use App\Core\Translation\Translator;
 use PHPUnit\Framework\TestCase;
 

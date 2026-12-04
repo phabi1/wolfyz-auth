@@ -4,7 +4,7 @@ namespace App\Core\Mail;
 
 use App\Core\Config\Parameters;
 use App\Core\Mvc\View\View;
-use App\Core\Translation\Language;
+use App\Core\Localization\Language;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 

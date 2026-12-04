@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Translation;
+namespace App\Core\Localization;
 
 use App\Core\Session\Session;
 

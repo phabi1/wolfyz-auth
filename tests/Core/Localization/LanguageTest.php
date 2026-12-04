@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Tests\Core\Translation;
+namespace App\Tests\Core\Localization;
 
 use App\Core\Session\Session;
-use App\Core\Translation\Language;
+use App\Core\Localization\Language;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -2,6 +2,8 @@
 
 namespace App\Core\Translation;
 
+use App\Core\Localization\Language;
+
 class Translator
 {
     /** A locale forced with setLocale(); otherwise the current language decides. */
