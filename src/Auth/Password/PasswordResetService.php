@@ -2,6 +2,7 @@
 
 namespace App\Auth\Password;
 
+use App\Auth\Email\ClubContact;
 use App\Core\Entity\EntityManager;
 use App\Core\Mail\Mailer;
 use App\User\Token\TokenService;
@@ -18,7 +19,14 @@ class PasswordResetService
     public const TTL = 3600;
 
 
-    public function __construct(EntityManager $entityManager, private TokenService $tokens, private Mailer $mailer, string $baseUrl)
+    public function __construct(
+        EntityManager $entityManager,
+        private TokenService $tokens,
+        private Mailer $mailer,
+        string $baseUrl,
+        private ?PasswordChangedNotifier $changedNotifier = null,
+        private ?ClubContact $contact = null,
+    )
     {
         $this->baseUrl = $baseUrl;
         $userRepository = $entityManager->getRepository('user');
@@ -69,7 +77,8 @@ class PasswordResetService
         $this->userRepository->beginTransaction();
         try {
             $userId = $this->tokens->consumeToken($token, self::SUBJECT);
-            if ($userId === null || $this->userRepository->findById($userId) === null) {
+            $user = $userId === null ? null : $this->userRepository->findById($userId);
+            if ($user === null) {
                 $this->userRepository->rollback();
                 return false;
             }
@@ -80,6 +89,8 @@ class PasswordResetService
             $this->userRepository->rollback();
             throw $exception;
         }
+        // Once committed only: the alert must describe a change that happened.
+        $this->changedNotifier?->notify($user->email);
 
         return true;
     }
@@ -87,7 +98,10 @@ class PasswordResetService
     private function sendResetEmail(string $email, string $url): void
     {
         try {
-            $sent = $this->mailer->sendMail($email, 'auth/password/reset', ['url' => $url]);
+            $sent = $this->mailer->sendMail($email, 'auth/password/reset', [
+                'url' => $url,
+                'contactEmail' => $this->contact?->email(),
+            ], $this->contact?->replyToOptions() ?? []);
         } catch (MailException $exception) {
             throw new PasswordResetMailException('Password reset email could not be sent.', 0, $exception);
         }

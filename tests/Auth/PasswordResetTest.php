@@ -3,6 +3,7 @@
 namespace App\Tests\Auth;
 
 use App\Auth\Controller\PasswordController;
+use App\Auth\Password\PasswordChangedNotifier;
 use App\Auth\Password\PasswordResetMailException;
 use App\Auth\Password\PasswordResetService;
 use App\Core\Config\Parameters;
@@ -34,6 +35,7 @@ class PasswordResetTest extends TestCase
     private array $sessionData;
     private array $globals;
     private Mailer&MockObject $mailer;
+    private PasswordChangedNotifier&MockObject $notifier;
     private bool $mailConfigured;
 
     protected function setUp(): void
@@ -65,6 +67,7 @@ class PasswordResetTest extends TestCase
         $this->sessionData = [];
         $this->mailConfigured = false;
         $this->mailer = $this->createMock(Mailer::class);
+        $this->notifier = $this->createMock(PasswordChangedNotifier::class);
         $this->mailer->method('isConfigured')->willReturnCallback(fn () => $this->mailConfigured);
         $session = $this->createMock(Session::class);
         $session->method('get')->willReturnCallback(fn ($key, $default = null) => $this->sessionData[$key] ?? $default);
@@ -81,7 +84,11 @@ class PasswordResetTest extends TestCase
                 'entity.definition' => ['factory' => fn () => $definitions],
                 'session' => ['factory' => fn () => $session],
                 'mailer' => ['factory' => fn () => $this->mailer],
-                'parameters' => ['factory' => fn () => new Parameters(['base_url' => 'https://auth.example.com/'])],
+                'auth.password-changed-notifier' => ['factory' => fn () => $this->notifier],
+                'parameters' => ['factory' => fn () => new Parameters([
+                    'base_url' => 'https://auth.example.com/',
+                    'contact' => ['email' => 'contact@club.example'],
+                ])],
             ],
         );
         $this->container = new Container($this->definitions);
@@ -133,6 +140,28 @@ class PasswordResetTest extends TestCase
                 return true;
             }))->willReturn(true);
         $this->service->requestReset('jane@example.com');
+    }
+
+    public function testResetEmailGivesTheClubContact(): void
+    {
+        $this->mailer->expects(self::once())->method('sendMail')
+            ->with('jane@example.com', 'auth/password/reset', self::callback(function (array $variables): bool {
+                self::assertSame('contact@club.example', $variables['contactEmail']);
+                return true;
+            }), ['reply_to' => ['email' => 'contact@club.example']])
+            ->willReturn(true);
+        $this->service->requestReset('jane@example.com');
+
+        $view = $this->container->get('view');
+        $variables = ['url' => 'https://auth.example.com/auth/password/reset?token=abc', 'contactEmail' => 'contact@club.example'];
+        $html = $view->render('mails/auth/password/reset.html', $variables);
+        self::assertStringContainsString('href="https://auth.example.com/auth/password/reset?token=abc"', $html);
+        self::assertStringContainsString('à <a href="mailto:contact@club.example">contact@club.example</a>.', $html);
+        self::assertStringContainsString("Si vous avez besoin d'aide, contactez le club à contact@club.example.", $view->render('mails/auth/password/reset.text', $variables));
+
+        $withoutContact = ['contactEmail' => null] + $variables;
+        self::assertStringNotContainsString('contactez le club', $view->render('mails/auth/password/reset.text', $withoutContact));
+        self::assertStringNotContainsString('mailto', $view->render('mails/auth/password/reset.html', $withoutContact));
     }
 
     public function testUnknownEmailDoesNotCreateTokenOrSendEmail(): void
@@ -191,6 +220,8 @@ class PasswordResetTest extends TestCase
         $token = $this->token();
         $other = $this->token();
         $unrelated = $this->tokens->generateToken('user-123', 'another-subject');
+        // Once: the replayed link below changes nothing, so it sends no alert.
+        $this->notifier->expects(self::once())->method('notify')->with('jane@example.com');
         self::assertTrue($this->service->resetPassword($token, 'new-password'));
         $user = $this->entities->getRepository('user')->findById('user-123');
         $encoder = new PasswordEncoder();
@@ -204,6 +235,7 @@ class PasswordResetTest extends TestCase
     #[DataProvider('invalidTokenProvider')]
     public function testRejectsInvalidOrExpiredTokens(string $kind): void
     {
+        $this->notifier->expects(self::never())->method('notify');
         $token = $this->token();
         if ($kind === 'expired' || $kind === 'at-expiry') {
             $this->db->update('auth_user_token', [
@@ -242,7 +274,8 @@ class PasswordResetTest extends TestCase
         $manager = $this->createMock(EntityManager::class);
         $manager->method('getRepository')->with('user')->willReturn($users);
         $manager->method('getDb')->willReturn($this->db);
-        $service = new PasswordResetService($manager, $this->tokens, $this->mailer, 'https://auth.example.com');
+        $this->notifier->expects(self::never())->method('notify');
+        $service = new PasswordResetService($manager, $this->tokens, $this->mailer, 'https://auth.example.com', $this->notifier);
         try {
             $service->resetPassword($token, 'new-password');
             self::fail('Database failure should propagate.');

@@ -2,6 +2,8 @@
 
 namespace App\User\Admin;
 
+use App\Auth\Email\EmailChangedNotifier;
+use App\Auth\Email\EmailVerificationService;
 use App\Core\Db\Db;
 use App\Core\Entity\EntityManager;
 use App\Core\Entity\EntityRepositoryInterface;
@@ -37,8 +39,11 @@ class UserAdminService
     private readonly EntityRepositoryInterface $userProviders;
     private readonly Db $db;
 
-    public function __construct(EntityManager $entityManager, private readonly RoleService $roles)
-    {
+    public function __construct(
+        EntityManager $entityManager,
+        private readonly RoleService $roles,
+        private readonly ?EmailChangedNotifier $emailChangedNotifier = null,
+    ) {
         $users = $entityManager->getRepository('user');
         if (!$users instanceof UserRepository) {
             throw new \RuntimeException('The "user" repository must be an instance of ' . UserRepository::class . '.');
@@ -154,6 +159,11 @@ class UserAdminService
                 $this->roles->setUserRoles($id, $roleIds);
             }
             if (isset($values['email']) && $values['email'] !== $current->email) {
+                // Verification links sent to the former address must not verify the new one.
+                $this->db->delete('auth_user_token', $this->db->expr()->and([
+                    $this->db->expr()->eq('user_id', $id),
+                    $this->db->expr()->eq('token_type', EmailVerificationService::SUBJECT),
+                ]));
                 $this->db->update(
                     'auth_user_provider',
                     ['value' => $values['email']],
@@ -171,6 +181,10 @@ class UserAdminService
             $this->users->rollback();
             throw $e;
         }
+        // Once committed only: the notice must describe a change that happened.
+        if (isset($values['email']) && $values['email'] !== $current->email) {
+            $this->emailChangedNotifier?->notify($current->email, $values['email']);
+        }
 
         return $this->serializeWithRoles($user);
     }
@@ -186,16 +200,21 @@ class UserAdminService
         }
         $this->assertCanManage($id, $this->actorPermissions($actorId));
 
-        $userId = $this->db->escape($id);
         try {
             $this->users->beginTransaction();
             $this->db->update(
                 'auth_oauth_refresh_token',
                 ['revoked' => 1],
-                'access_token_id IN (SELECT id FROM auth_oauth_access_token WHERE user_id = ' . $userId . ')',
+                $this->db->expr()->in(
+                    'access_token_id',
+                    $this->db->createQuery()
+                        ->select('id')
+                        ->from('auth_oauth_access_token')
+                        ->where($this->db->expr()->eq('user_id', $id)),
+                ),
             );
-            $this->db->update('auth_oauth_access_token', ['revoked' => 1], 'user_id = ' . $userId);
-            $this->db->update('auth_oauth_auth_code', ['revoked' => 1], 'user_id = ' . $userId);
+            $this->db->update('auth_oauth_access_token', ['revoked' => 1], $this->db->expr()->eq('user_id', $id));
+            $this->db->update('auth_oauth_auth_code', ['revoked' => 1], $this->db->expr()->eq('user_id', $id));
             // auth_user_token and auth_user_provider rows are removed by ON DELETE CASCADE.
             $this->roles->setUserRoles($id, []);
             $this->users->delete($id);

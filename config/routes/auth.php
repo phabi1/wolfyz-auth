@@ -25,6 +25,12 @@ return [
             'controller' => 'auth.sign',
             'action' => 'signin',
         ],
+    'auth-email-verify' => [
+        'type' => 'literal',
+        'path' => '/auth/email/verify',
+        'controller' => 'auth.email',
+        'action' => 'verify',
+    ],
     'auth-signin-otp' => [
         'type' => 'literal',
         'path' => '/signin/otp',

@@ -7,6 +7,24 @@ return [
         'controller' => 'user.profile',
         'action' => 'index',
     ],
+    'user-profile-edit' => [
+        'type' => 'literal',
+        'path' => '/profile/edit',
+        'controller' => 'user.profile',
+        'action' => 'edit',
+    ],
+    'user-profile-email-verification' => [
+        'type' => 'literal',
+        'path' => '/profile/email/verification',
+        'controller' => 'user.profile',
+        'action' => 'emailVerification',
+    ],
+    'user-profile-password' => [
+        'type' => 'literal',
+        'path' => '/profile/password',
+        'controller' => 'user.profile',
+        'action' => 'password',
+    ],
     'user-profile-otp' => [
         'type' => 'literal',
         'path' => '/profile/otp',

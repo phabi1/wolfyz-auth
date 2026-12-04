@@ -7,7 +7,27 @@ return [
     ],
     'auth.password-reset' => [
         'class' => App\Auth\Password\PasswordResetService::class,
-        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url'],
+        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.password-changed-notifier', '@auth.club-contact'],
+    ],
+    'auth.club-contact' => [
+        'class' => App\Auth\Email\ClubContact::class,
+        'arguments' => ['@parameters'],
+    ],
+    'auth.password-changed-notifier' => [
+        'class' => App\Auth\Password\PasswordChangedNotifier::class,
+        'arguments' => ['@mailer', '!base_url', '@auth.club-contact'],
+    ],
+    'auth.email-verification' => [
+        'class' => App\Auth\Email\EmailVerificationService::class,
+        'arguments' => ['@entity.manager', '@user.token', '@mailer', '!base_url', '@auth.club-contact'],
+    ],
+    'auth.email-changed-notifier' => [
+        'class' => App\Auth\Email\EmailChangedNotifier::class,
+        'arguments' => ['@mailer', '@auth.club-contact'],
+    ],
+    'auth.controller.email' => [
+        'class' => App\Auth\Controller\EmailController::class,
+        'tags' => [['name' => 'controller', 'value' => 'auth.email']],
     ],
     'auth.controller.password' => [
         'class' => App\Auth\Controller\PasswordController::class,
@@ -40,7 +60,7 @@ return [
     ],
     'auth.use-case.register-user' => [
         'class' => App\Auth\UseCase\RegisterUserUseCase::class,
-        'arguments' => ['@entity.manager'],
+        'arguments' => ['@entity.manager', '@auth.email-verification'],
         'tags' => [['name' => 'use-case', 'value' => 'auth.register-user']],
     ],
 ];

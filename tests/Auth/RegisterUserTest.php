@@ -9,6 +9,9 @@ use App\Core\Db\Handler\PdoHandler;
 use App\Core\Di\Container;
 use App\Core\Entity\EntityDefinition;
 use App\Core\UseCase\UseCaseBus;
+use App\Core\Config\Parameters;
+use App\Core\Mail\Mailer;
+use PHPUnit\Framework\MockObject\MockObject;
 use App\Core\Session\Session;
 use App\User\Password\PasswordEncoder;
 use PHPUnit\Framework\TestCase;
@@ -17,6 +20,7 @@ class RegisterUserTest extends TestCase
 {
     private Db $db;
     private UseCaseBus $bus;
+    private Mailer&MockObject $mailer;
 
     protected function setUp(): void
     {
@@ -33,6 +37,9 @@ class RegisterUserTest extends TestCase
             id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, password_hash TEXT,
             email_verified INTEGER DEFAULT 0, firstname TEXT, lastname TEXT
         )');
+        $handler->execute('CREATE TABLE auth_user_token (
+            id TEXT PRIMARY KEY, user_id TEXT, token_type TEXT, token TEXT UNIQUE, expires_at DATETIME
+        )');
         $handler->execute('CREATE TABLE auth_user_provider (
             user_id TEXT, auth_provider_id TEXT, value TEXT, PRIMARY KEY (user_id, auth_provider_id)
         )');
@@ -44,6 +51,7 @@ class RegisterUserTest extends TestCase
         ) as $name => $definition) {
             $definitions->register($name, $definition);
         }
+        $this->mailer = $this->createMock(Mailer::class);
         $session = $this->createMock(Session::class);
         $container = new Container(array_merge(
             require APP_DIR . '/config/services/core.php',
@@ -53,6 +61,9 @@ class RegisterUserTest extends TestCase
                 'db' => ['factory' => fn () => $this->db],
                 'entity.definition' => ['factory' => fn () => $definitions],
                 'session' => ['factory' => fn () => $session],
+                // Never the real mailer: with the development configuration it would send.
+                'mailer' => ['factory' => fn () => $this->mailer],
+                'parameters' => ['factory' => fn () => new Parameters(['base_url' => 'https://auth.example.com'])],
             ],
         ));
         $this->bus = $container->get('use-case-bus');
@@ -83,6 +94,32 @@ class RegisterUserTest extends TestCase
         self::assertSame($user->id, $provider->user_id);
         self::assertSame('local', $provider->auth_provider_id);
         self::assertSame('jane@example.com', $provider->value);
+    }
+
+    public function testSendsTheVerificationLink(): void
+    {
+        $this->mailer->method('isConfigured')->willReturn(true);
+        $this->mailer->expects(self::once())->method('sendMail')
+            ->with('jane@example.com', 'auth/email/verify', self::callback(
+                fn (array $variables) => str_starts_with($variables['url'], 'https://auth.example.com/auth/email/verify?token='),
+            ))->willReturn(true);
+
+        $user = $this->register();
+        self::assertFalse((bool) $user->email_verified);
+    }
+
+    public function testRegistersEvenIfTheLinkCannotBeSent(): void
+    {
+        $this->mailer->method('isConfigured')->willReturn(true);
+        $this->mailer->method('sendMail')->willThrowException(new \PHPMailer\PHPMailer\Exception('SMTP down'));
+
+        $previous = ini_set('error_log', '/dev/null');
+        try {
+            $user = $this->register();
+        } finally {
+            ini_set('error_log', (string) $previous);
+        }
+        self::assertSame('jane@example.com', $user->email);
     }
 
     public function testRejectsDuplicateEmail(): void

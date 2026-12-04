@@ -6,9 +6,9 @@
 <?php $this->layout()->startBlock('content'); ?>
 <form method="post" action="/signin" class="w-full max-w-sm rounded-lg bg-white p-8 shadow-md">
     <?php if ($error ?? null): ?>
-        <p class="mb-4 text-sm text-red-700"><?php echo htmlspecialchars($error); ?></p>
+        <p class="mb-4 text-sm text-red-700"><?php echo $this->escape($error); ?></p>
     <?php endif; ?>
-    <input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf); ?>">
+    <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
     <label for="email" class="mb-1 block text-sm"><?php echo $this->translate('Email'); ?></label>
     <input type="email" id="email" name="email" required autofocus
         class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">

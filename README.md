@@ -21,6 +21,10 @@ session-based login page) is hand-written under [`src/`](src).
 | GET    | `/oidc/authorize`                       | Authorization endpoint (code + PKCE)  |
 | GET/POST | `/signin`                              | Login form                            |
 | GET/POST | `/signin/otp`                          | Second sign-in step (OTP code)        |
+| GET/POST | `/profile/edit`                         | Edit own first name, last name, email |
+| GET    | `/auth/email/verify`                    | Email verification link target         |
+| POST   | `/profile/email/verification`           | Send the verification email again      |
+| GET/POST | `/profile/password`                     | Change own password (current required) |
 | GET/POST | `/profile/otp`                         | Two-factor authentication settings    |
 | GET/POST | `/auth/password/forgot`               | Request a password reset link         |
 | GET/POST | `/auth/password/reset`                | Set a new password using a reset token |
@@ -92,6 +96,9 @@ Email delivery uses the existing `mailer` service (`App\Core\Mail\Mailer`).
 Configure `mail.from` and `mail.smtp` in the active parameters file, following
 `config/parameters.example.php`: `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME`, `SMTP_HOST`,
 `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_ENCRYPTION`.
+`contact.email` (`CONTACT_EMAIL`) is the club address given in security emails
+(the email change notice sent to the former address, the password change
+alert, the email verification link and the password reset link, also as their Reply-To); when empty, `mail.from.email` is used.
 The reset email has subject, HTML and text templates under
 `views/mails/auth/password/`.
 

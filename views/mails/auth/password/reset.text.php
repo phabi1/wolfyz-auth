@@ -7,4 +7,8 @@
 
 <?php echo $this->translate('This link expires in one hour and can be used only once.') . "\n"; ?>
 <?php echo $this->translate('If you did not request this reset, you can ignore this email.') . "\n"; ?>
+<?php if ($contactEmail ?? null): ?>
+
+<?php echo $this->translate('If you need help, contact the club at') . ' ' . $contactEmail . ".\n"; ?>
+<?php endif; ?>
 <?php $this->layout()->endBlock(); ?>

@@ -6,10 +6,10 @@
 <?php $this->layout()->startBlock('content'); ?>
 <form method="post" action="<?php echo $this->route('auth-signin-otp'); ?>" class="w-full max-w-sm rounded-lg bg-white p-8 shadow-md">
     <?php if ($error): ?>
-        <p class="mb-4 text-sm text-red-700" role="alert"><?php echo htmlspecialchars($error); ?></p>
+        <p class="mb-4 text-sm text-red-700" role="alert"><?php echo $this->escape($error); ?></p>
     <?php endif; ?>
     <p class="mb-4 text-sm text-gray-700"><?php echo $this->translate('Enter the code shown by your authenticator app, or one of your recovery codes.'); ?></p>
-    <input type="hidden" name="csrf" value="<?php echo htmlspecialchars($csrf); ?>">
+    <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
     <label for="code" class="mb-1 block text-sm"><?php echo $this->translate('Code'); ?></label>
     <input type="text" id="code" name="code" required autofocus autocomplete="one-time-code" inputmode="text" maxlength="16"
         class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">

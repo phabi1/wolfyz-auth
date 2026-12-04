@@ -7,12 +7,12 @@
 <?php $this->layout()->startBlock('content'); ?>
 <main class="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-md sm:p-10">
     <header class="text-center">
-        <img src="<?php echo htmlspecialchars($this->asset('img/logo.png'), ENT_QUOTES, 'UTF-8'); ?>" alt="Roller Les Loups" class="mx-auto mb-6 h-20 w-20">
+        <img src="<?php echo $this->escape($this->asset('img/logo.png')); ?>" alt="Roller Les Loups" class="mx-auto mb-6 h-20 w-20">
         <h1 class="mb-4 text-3xl font-semibold"><?php echo $this->translate('Welcome'); ?></h1>
         <p class="text-gray-600"><?php echo $this->translate('Your account for services.'); ?></p>
     </header>
 
-    <nav aria-label="<?php echo htmlspecialchars($this->translate('Account navigation'), ENT_QUOTES, 'UTF-8'); ?>" class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+    <nav aria-label="<?php echo $this->escape($this->translate('Account navigation')); ?>" class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <?php if ($isLoggedIn): ?>
             <a href="<?php echo $this->route('user-profile'); ?>" class="rounded bg-blue-600 px-6 py-3 text-center font-medium text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><?php echo $this->translate('View my profile'); ?></a>
             <a href="<?php echo $this->route('auth-signout'); ?>" class="rounded border border-gray-300 px-6 py-3 text-center font-medium hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><?php echo $this->translate('Sign Out'); ?></a>
