@@ -21,6 +21,19 @@ return [
             '@session'
         ]
     ],
+    'auth.otp.cipher' => [
+        'class' => App\Auth\Otp\OtpSecretCipher::class,
+        'arguments' => ['@parameters'],
+    ],
+    'auth.otp' => [
+        'class' => App\Auth\Otp\OtpService::class,
+        'arguments' => ['@entity.manager', '@auth.otp.cipher', 'Wolf Auth'],
+    ],
+    'auth.command.otp-disable' => [
+        'class' => App\Auth\Command\DisableOtpCommand::class,
+        'arguments' => ['@entity.manager', '@auth.otp'],
+        'tags' => [['name' => 'command', 'command' => 'user:otp-disable']],
+    ],
     'auth.controller.sign' => [
         'class' => App\Auth\Controller\SignController::class,
         'tags' => [['name' => 'controller', 'value' => 'auth.sign']]
