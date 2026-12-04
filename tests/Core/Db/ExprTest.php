@@ -15,13 +15,14 @@ class ExprTest extends ExprTestCase
             'in' => ['in', ['id', [1]], Expr\In::class],
             'and' => ['and', [[]], Expr\AndX::class],
             'or' => ['or', [[]], Expr\OrX::class],
-            'gt' => ['gt', [['age', 1]], Expr\MoreThan::class],
-            'lt' => ['lt', [['age', 1]], Expr\LessThan::class],
+            'gt' => ['gt', ['age', 1], Expr\MoreThan::class],
+            'lt' => ['lt', ['age', 1], Expr\LessThan::class],
             'like' => ['like', ['name', 'A%'], Expr\Like::class],
             'notLike' => ['notLike', ['name', 'A%'], Expr\NotLike::class],
             'isNull' => ['isNull', ['age'], Expr\IsNull::class],
             'isNotNull' => ['isNotNull', ['age'], Expr\IsNotNull::class],
             'match' => ['match', [['name'], 'alice'], Expr\Matches::class],
+            'column' => ['column', ['age'], Expr\Column::class],
         ];
     }
 

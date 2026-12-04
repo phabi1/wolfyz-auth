@@ -18,7 +18,7 @@ class IsNullTest extends ExprTestCase
     public function testCombinedInAnOr(): void
     {
         // The classic "never set or lower than" condition.
-        $expr = $this->db->expr()->or([$this->db->expr()->isNull('age'), $this->db->expr()->lt(['age', 26])]);
+        $expr = $this->db->expr()->or([$this->db->expr()->isNull('age'), $this->db->expr()->lt('age', 26)]);
         self::assertSame('(age IS NULL) OR (age < 26)', $expr->build());
         self::assertSame([2, 4], $this->ids($expr));
     }

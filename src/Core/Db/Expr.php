@@ -18,6 +18,7 @@ class Expr implements DbAwareInterface
         'isNull' => Expr\IsNull::class,
         'isNotNull' => Expr\IsNotNull::class,
         'match' => Expr\Matches::class,
+        'column' => Expr\Column::class,
     ];
 
     public function __call($method, $args)

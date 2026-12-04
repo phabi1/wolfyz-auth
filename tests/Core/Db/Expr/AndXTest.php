@@ -31,7 +31,7 @@ class AndXTest extends ExprTestCase
     {
         // Without the parentheses, "age = 25 AND id = 1 OR id = 3" would select 3 alone.
         $expr = $this->db->expr()->and([
-            $this->db->expr()->gt(['age', 20]),
+            $this->db->expr()->gt('age', 20),
             $this->db->expr()->or([$this->db->expr()->eq('id', 1), $this->db->expr()->eq('id', 3)]),
         ]);
         self::assertSame('(age > 20) AND ((id = 1) OR (id = 3))', $expr->build());
