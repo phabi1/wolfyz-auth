@@ -7,6 +7,12 @@ return [
         'controller' => 'user.profile',
         'action' => 'index',
     ],
+    'user-profile-edit' => [
+        'type' => 'literal',
+        'path' => '/profile/edit',
+        'controller' => 'user.profile',
+        'action' => 'edit',
+    ],
     'user-profile-otp' => [
         'type' => 'literal',
         'path' => '/profile/otp',

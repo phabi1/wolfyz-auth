@@ -7,6 +7,9 @@ $this->layout()->startBlock('content');
 ?>
 <main class="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
     <h1 class="mb-4 text-xl font-semibold"><?php echo $this->translate('User Profile'); ?></h1>
+    <?php if ($message ?? ''): ?>
+        <p class="mb-4 text-sm text-green-700" role="status"><?php echo $e($message); ?></p>
+    <?php endif; ?>
 
     <dl class="mb-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         <dt class="text-gray-600"><?php echo $this->translate('Firstname'); ?></dt>
@@ -42,6 +45,7 @@ $this->layout()->startBlock('content');
         </dd>
     </dl>
 
+    <p class="mb-4 text-sm"><a href="<?php echo $this->route('user-profile-edit'); ?>" class="text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Edit my information'); ?></a></p>
     <a href="/signout" class="text-blue-700 underline hover:text-blue-800"><?php echo $this->translate('Sign Out'); ?></a>
 </main>
 <?php $this->layout()->endBlock(); ?>

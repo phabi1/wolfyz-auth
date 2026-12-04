@@ -21,6 +21,7 @@ session-based login page) is hand-written under [`src/`](src).
 | GET    | `/oidc/authorize`                       | Authorization endpoint (code + PKCE)  |
 | GET/POST | `/signin`                              | Login form                            |
 | GET/POST | `/signin/otp`                          | Second sign-in step (OTP code)        |
+| GET/POST | `/profile/edit`                         | Edit own first name, last name, email |
 | GET/POST | `/profile/otp`                         | Two-factor authentication settings    |
 | GET/POST | `/auth/password/forgot`               | Request a password reset link         |
 | GET/POST | `/auth/password/reset`                | Set a new password using a reset token |

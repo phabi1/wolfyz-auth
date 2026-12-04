@@ -80,4 +80,13 @@ return [
     'Roles' => 'Rôles',
     'Member since' => 'Inscrit le',
     'Manage' => 'Gérer',
+    'Edit my information' => 'Modifier mes informations',
+    'Current password' => 'Mot de passe actuel',
+    'Required only to change your email.' => 'Nécessaire uniquement pour changer votre adresse e-mail.',
+    'Save' => 'Enregistrer',
+    'Your information has been updated.' => 'Vos informations ont été mises à jour.',
+    'Your current password is required to change your email.' => 'Votre mot de passe actuel est nécessaire pour changer votre adresse e-mail.',
+    'This field is required.' => 'Ce champ est obligatoire.',
+    'This value is too long (190 characters max).' => 'Cette valeur est trop longue (190 caractères maximum).',
+    'An account with this email already exists.' => 'Un compte existe déjà avec cette adresse e-mail.',
 ];

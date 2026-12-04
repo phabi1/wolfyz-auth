@@ -6,13 +6,17 @@ use App\Core\Http\RedirectResponse;
 use App\Core\Http\Request;
 use App\Core\Http\Response;
 use App\Core\Mvc\Controller\AbstractController;
+use App\User\Exception\UserValidationException;
 
 class ProfileController extends AbstractController
 {
     /** Secret being enrolled, kept in the session until the user confirms a code. */
     private const OTP_SETUP_SECRET = 'otp_setup_secret';
+    /** One-time message shown on the profile page after a redirect. */
+    private const FLASH = 'profile_flash';
+    private const EDITABLE_FIELDS = ['firstname', 'lastname', 'email'];
 
-    public function indexAction()
+    public function indexAction(Request $request): Response
     {
         $authenticationService = $this->getService('auth.authentication');
         if (!$authenticationService->isLoggedIn()) {
@@ -27,10 +31,86 @@ class ProfileController extends AbstractController
             return new RedirectResponse('/signin');
         }
 
+        $session = $this->getService('session');
+        $message = $session->get(self::FLASH, '');
+        $session->remove(self::FLASH);
+
         return $this->render('user/profile/index', [
+            'message' => is_string($message) ? $message : '',
             'user' => $user,
             'roles' => array_column($this->getService('user.roles')->rolesForUsers([$userId], true)[$userId] ?? [], 'label'),
             'otpEnabled' => $this->getService('auth.otp')->isEnabled($userId),
+        ]);
+    }
+
+    /**
+     * The user edits their own first name, last name and email. Changing the
+     * email requires the current password and marks it as not verified.
+     */
+    public function editAction(Request $request): Response
+    {
+        $authenticationService = $this->getService('auth.authentication');
+        if (!$authenticationService->isLoggedIn()) {
+            return new RedirectResponse('/signin');
+        }
+        if (!in_array($request->method, ['GET', 'HEAD', 'POST'], true)) {
+            return new Response('', 405, ['Allow' => 'GET, POST']);
+        }
+        $userId = $authenticationService->getIdentity()->getId();
+        $user = $this->getService('entity.manager')->getRepository('user')->findById($userId);
+        if ($user === null) {
+            $authenticationService->logout();
+
+            return new RedirectResponse('/signin');
+        }
+
+        $data = ['errors' => [], 'csrf' => $this->csrfToken()->generate()];
+        foreach (self::EDITABLE_FIELDS as $field) {
+            $data[$field] = (string) ($user->$field ?? '');
+        }
+        $status = 200;
+
+        if ($request->method === 'POST') {
+            $values = [];
+            foreach (self::EDITABLE_FIELDS as $field) {
+                $value = $request->body->get($field);
+                $values[$field] = is_string($value) ? trim($value) : '';
+                $data[$field] = $values[$field];
+            }
+            $password = $request->body->get('password');
+            $password = is_string($password) ? $password : '';
+            $emailChanged = $values['email'] !== $user->email;
+
+            if (!$this->csrfToken()->validate((string) ($request->body->get('csrf') ?? ''))) {
+                $status = 403;
+                $data['errors']['form'] = $this->translate('Your session has expired. Please try again.');
+            } elseif ($emailChanged && !$authenticationService->verifyPassword($userId, $password)) {
+                $status = 400;
+                $data['errors']['password'] = $this->translate('Your current password is required to change your email.');
+            } else {
+                if ($emailChanged) {
+                    // Nobody checked that the new address belongs to the user.
+                    $values['email_verified'] = false;
+                } else {
+                    unset($values['email']);
+                }
+                try {
+                    // System call (null actor): the user only changes their own whitelisted fields.
+                    $this->getService('user.admin')->update($userId, $values, null);
+                    $this->getService('session')->set(self::FLASH, $this->translate('Your information has been updated.'));
+
+                    return $this->redirectToRoute('user-profile');
+                } catch (UserValidationException $exception) {
+                    $status = 400;
+                    foreach ($exception->getErrors() as $field => $error) {
+                        $data['errors'][$field] = $this->translate($error);
+                    }
+                }
+            }
+        }
+
+        return new Response($this->getService('view')->render('user/profile/edit', $data), $status, [
+            'Cache-Control' => 'no-store',
         ]);
     }
 
