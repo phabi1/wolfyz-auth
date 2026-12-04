@@ -41,6 +41,10 @@ class Db
         if ($value === null) {
             return 'NULL';
         }
+        if (is_bool($value)) {
+            // Returned as is, false would build "field = " (invalid SQL).
+            return $value ? 1 : 0;
+        }
         if (is_string($value)) {
             return $this->_handler->escape($value);
         }
