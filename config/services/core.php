@@ -45,6 +45,11 @@ return [
         'arguments' => ['@translator'],
         'tags' => [['name' => 'controller.helper', 'value' => 'translate']]
     ],
+    'controller.helper.use_case_bus' => [
+        'class' => App\Core\Mvc\Controller\Helper\UseCaseBus::class,
+        'arguments' => ['@use-case-bus'],
+        'tags' => [['name' => 'controller.helper', 'value' => 'use-case-bus']]
+    ],
     'view' => [
         'factory' => [App\Core\Mvc\View\ViewFactory::class, 'create'],
         'arguments' => ['@view.helper'],

@@ -55,7 +55,7 @@ abstract class AbstractController implements ContainerAwareInterface
 
     protected function redirectToRoute($route, $parameters = [])
     {
-        $router = $this->getService('router-generator');
+        $router = $this->getService('route.generator');
         $url = $router->generate($route, $parameters);
         return new RedirectResponse($url);
     }
