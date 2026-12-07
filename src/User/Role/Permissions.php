@@ -25,6 +25,8 @@ final class Permissions
         'membership.request.edit' => 'Process membership requests',
         'membership.subscription.view' => 'View members and their subscriptions',
         'membership.subscription.edit' => 'Edit members and their subscriptions',
+        'membership.attendance.view' => 'View the attendance register of the lessons',
+        'membership.attendance.edit' => 'Take the attendance of the lessons',
         'membership.registration' => 'Use the membership registration form (website)',
         'event.registration' => 'Use the event registration form (website)',
         'event.view' => 'View events',

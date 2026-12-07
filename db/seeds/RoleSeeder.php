@@ -27,6 +27,7 @@ final class RoleSeeder extends AbstractSeed
             'permissions' => [
                 'billing.view', 'event.view',
                 'membership.campaign.view', 'membership.request.view', 'membership.subscription.view',
+                'membership.attendance.view',
             ],
         ],
         'tresorier' => [
@@ -44,7 +45,13 @@ final class RoleSeeder extends AbstractSeed
                 'event.view',
                 'membership.campaign.view', 'membership.request.view', 'membership.subscription.view',
                 'membership.campaign.edit', 'membership.request.edit', 'membership.subscription.edit',
+                'membership.attendance.view', 'membership.attendance.edit',
             ],
+        ],
+        'encadrant' => [
+            'label' => 'Encadrant',
+            'description' => 'Pointage des présences aux cours.',
+            'permissions' => ['membership.attendance.view', 'membership.attendance.edit'],
         ],
         'evenements' => [
             'label' => 'Responsable événements',
