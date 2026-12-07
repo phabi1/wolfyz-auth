@@ -74,6 +74,7 @@ class UserRepository implements UserRepositoryInterface
             (bool) ($row->email_verified ?? false),
             $roles,
             $this->roles?->permissionsOfRoles($roles) ?? [],
+            $row->updated_at ?? null,
         );
     }
 }

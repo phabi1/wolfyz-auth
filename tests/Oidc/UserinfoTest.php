@@ -49,11 +49,12 @@ class UserinfoTest extends TestCase
 
     public static function claimsProvider(): array
     {
-        $user = new UserEntity('user-123', 'jane@example.com', 'Jane Doe', 'Jane', 'Doe');
+        $user = new UserEntity('user-123', 'jane@example.com', 'Jane Doe', 'Jane', 'Doe', updatedAt: 1765000000);
         return [
             'openid only' => [['openid'], $user, ['sub' => 'user-123']],
             'profile' => [['openid', 'profile'], $user, [
-                'sub' => 'user-123', 'name' => 'Jane Doe', 'given_name' => 'Jane', 'family_name' => 'Doe',
+                'sub' => 'user-123', 'name' => 'Jane Doe', 'preferred_username' => 'jane@example.com', 'given_name' => 'Jane', 'family_name' => 'Doe',
+                'locale' => 'fr-FR', 'updated_at' => 1765000000,
             ]],
             'email' => [['openid', 'email'], $user, [
                 'sub' => 'user-123', 'email' => 'jane@example.com', 'email_verified' => false,
@@ -65,11 +66,12 @@ class UserinfoTest extends TestCase
                 'user-123', 'jane@example.com', emailVerified: true
             ), ['sub' => 'user-123']],
             'all claims' => [['openid', 'profile', 'email'], $user, [
-                'sub' => 'user-123', 'name' => 'Jane Doe', 'given_name' => 'Jane', 'family_name' => 'Doe',
+                'sub' => 'user-123', 'name' => 'Jane Doe', 'preferred_username' => 'jane@example.com', 'given_name' => 'Jane', 'family_name' => 'Doe',
+                'locale' => 'fr-FR', 'updated_at' => 1765000000,
                 'email' => 'jane@example.com', 'email_verified' => false,
             ]],
             'optional names omitted' => [['openid', 'profile'], new UserEntity('user-123', '', 'Jane Doe'), [
-                'sub' => 'user-123', 'name' => 'Jane Doe',
+                'sub' => 'user-123', 'name' => 'Jane Doe', 'locale' => 'fr-FR',
             ]],
             'unrelated scope' => [['openid', 'api'], $user, ['sub' => 'user-123']],
         ];

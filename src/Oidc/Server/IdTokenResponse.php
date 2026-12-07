@@ -49,9 +49,7 @@ class IdTokenResponse extends BearerTokenResponse
 
         if ($user instanceof UserEntity) {
             if (in_array('profile', $scopes, true)) {
-                $claims['name'] = $user->name;
-                $claims['given_name'] = $user->givenName;
-                $claims['family_name'] = $user->familyName;
+                $claims += $user->profileClaims();
             }
             if (in_array('email', $scopes, true)) {
                 $claims['email'] = $user->email;

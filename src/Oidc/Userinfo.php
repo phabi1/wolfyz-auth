@@ -36,13 +36,7 @@ class Userinfo
 
         $claims = ['sub' => $user->getIdentifier()];
         if (in_array('profile', $scopes, true)) {
-            $claims['name'] = $user->name;
-            if ($user->givenName !== null) {
-                $claims['given_name'] = $user->givenName;
-            }
-            if ($user->familyName !== null) {
-                $claims['family_name'] = $user->familyName;
-            }
+            $claims += $user->profileClaims();
         }
         if (in_array('email', $scopes, true)) {
             $claims['email'] = $user->email;

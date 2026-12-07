@@ -15,6 +15,7 @@ return [
             'firstname' => ['type' => Field::TYPE_STRING],
             'lastname' => ['type' => Field::TYPE_STRING],
             'created_at' => ['type' => Field::TYPE_DATETIME],
+            'updated_at' => ['type' => Field::TYPE_DATETIME],
         ],
     ],
     'user-token' => [
