@@ -20,6 +20,16 @@ class Introspection
             'userinfo_endpoint' => $this->issuer . '/oidc/userinfo',
             'end_session_endpoint' => $this->issuer . '/signout',
             'grant_types_supported' => $this->getGrantTypesSupported(),
+            'response_types_supported' => ['code'],
+            'subject_types_supported' => ['public'],
+            'id_token_signing_alg_values_supported' => ['RS256'],
+            'scopes_supported' => ['openid', 'profile', 'email', 'roles', 'api', 'users'],
+            'claims_supported' => [
+                'iss', 'sub', 'aud', 'exp', 'iat', 'nonce',
+                'name', 'preferred_username', 'given_name', 'family_name', 'locale', 'updated_at',
+                'email', 'email_verified',
+                'roles', 'permissions',
+            ],
         ];
     }
 
