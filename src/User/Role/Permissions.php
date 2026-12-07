@@ -29,6 +29,7 @@ final class Permissions
         'event.registration' => 'Use the event registration form (website)',
         'event.view' => 'View events',
         'event.edit' => 'Edit events',
+        'dashboard.edit' => 'Edit the default dashboards',
     ];
 
     /** @return string[] */
