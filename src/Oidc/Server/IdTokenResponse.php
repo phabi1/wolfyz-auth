@@ -47,6 +47,10 @@ class IdTokenResponse extends BearerTokenResponse
             $claims['nonce'] = $accessToken->getNonce();
         }
 
+        if ($accessToken instanceof AccessTokenEntity && $accessToken->getImpersonator() !== null) {
+            $claims['impersonator'] = $accessToken->getImpersonator();
+        }
+
         if ($user instanceof UserEntity) {
             if (in_array('profile', $scopes, true)) {
                 $claims += $user->profileClaims();

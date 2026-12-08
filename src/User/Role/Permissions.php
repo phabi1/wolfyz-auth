@@ -12,11 +12,13 @@ final class Permissions
 {
     public const USERS_MANAGE = 'users.manage';
     public const ROLES_MANAGE = 'roles.manage';
+    public const USERS_IMPERSONATE = 'users.impersonate';
 
     /** permission => English description (translated by the clients) */
     public const ALL = [
         self::USERS_MANAGE => 'Manage user accounts and their roles',
         self::ROLES_MANAGE => 'Manage roles and their permissions',
+        self::USERS_IMPERSONATE => 'Sign in as another user (impersonation)',
         'billing.view' => 'View billing',
         'billing.edit' => 'Edit billing',
         'membership.campaign.view' => 'View membership campaigns, their periods, lessons and settings',

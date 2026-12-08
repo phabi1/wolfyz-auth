@@ -29,6 +29,9 @@ class AccessTokenEntity implements AccessTokenEntityInterface
     /** @var array<string, mixed> other claims about the user (email) */
     private array $userClaims = [];
 
+    /** @var array{id: string, username?: string}|null */
+    private ?array $impersonator = null;
+
     public function setNonce(?string $nonce): void
     {
         $this->nonce = $nonce;
@@ -79,6 +82,24 @@ class AccessTokenEntity implements AccessTokenEntityInterface
     }
 
     /**
+     * The administrator signed in as the user ("impersonator" claim, same
+     * shape as Keycloak's: {"id": ..., "username": ...}).
+     */
+    public function setImpersonator(string $id, ?string $username = null): void
+    {
+        $this->impersonator = ['id' => $id];
+        if ($username !== null && $username !== '') {
+            $this->impersonator['username'] = $username;
+        }
+    }
+
+    /** @return array{id: string, username?: string}|null */
+    public function getImpersonator(): ?array
+    {
+        return $this->impersonator;
+    }
+
+    /**
      * Same claims as league's AccessTokenTrait::convertToJWT() (private, so it
      * cannot be extended), plus "iss", "permissions", the user claims and the
      * "kid" header.
@@ -111,6 +132,9 @@ class AccessTokenEntity implements AccessTokenEntityInterface
         }
         foreach ($this->userClaims as $name => $value) {
             $builder = $builder->withClaim($name, $value);
+        }
+        if ($this->impersonator !== null) {
+            $builder = $builder->withClaim('impersonator', $this->impersonator);
         }
 
         return $builder->getToken($this->jwtConfiguration->signer(), $this->jwtConfiguration->signingKey())->toString();

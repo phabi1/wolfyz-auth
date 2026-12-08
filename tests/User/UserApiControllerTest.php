@@ -15,6 +15,7 @@ use App\User\Controller\UserApiController;
 use App\User\Exception\UserNotFoundException;
 use App\User\Exception\UserOperationForbiddenException;
 use App\User\Exception\UserValidationException;
+use App\User\Impersonation\ImpersonationService;
 use League\OAuth2\Server\Exception\OAuthServerException;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -169,5 +170,39 @@ class UserApiControllerTest extends TestCase
         $response = $cors->preflight(Request::fromGlobals(), new RouteMatched('user-api-item', 'user.api', 'item'));
         self::assertSame(204, $this->httpStatus($response));
         self::assertSame('GET, PUT, PATCH, DELETE', $response->headers->get('Access-Control-Allow-Methods'));
+    }
+
+    public function testImpersonationReturnsTheUrlThatStartsIt(): void
+    {
+        $guard = $this->createMock(UserApiGuard::class);
+        $guard->method('authorize')->with(self::anything(), ['users.impersonate'])->willReturn('admin-id');
+        $impersonation = $this->createMock(ImpersonationService::class);
+        $impersonation->expects(self::once())->method('createTicket')
+            ->with('admin-id', 'u1', 'club', 'https://club.example.com/')
+            ->willReturn('https://auth.example.com/impersonate?ticket=abc');
+        $controller = new UserApiController();
+        $controller->setContainer(new Container([
+            'user.impersonation' => ['factory' => fn () => $impersonation],
+            'user.api.guard' => ['factory' => fn () => $guard],
+        ]));
+
+        $request = $this->request('POST', '/api/users/u1/impersonation', [], 'u1');
+        $request->body->set('client_id', 'club');
+        $request->body->set('redirect_uri', 'https://club.example.com/');
+        $response = $controller->impersonationAction($request);
+
+        self::assertSame(200, $this->httpStatus($response));
+        self::assertSame(['redirect' => 'https://auth.example.com/impersonate?ticket=abc'], $this->body($response));
+        self::assertSame(405, $this->httpStatus($controller->impersonationAction($this->request('GET', '/api/users/u1/impersonation', [], 'u1'))));
+    }
+
+    public function testImpersonationRouteAndCors(): void
+    {
+        $routes = require dirname(__DIR__, 2) . '/config/routes/user.php';
+        $route = RouteFactory::create('user-api-impersonation', $routes['user-api-impersonation']);
+        self::assertSame('u1', $route->match($this->request('POST', '/api/users/u1/impersonation'))->parameters->get('id'));
+
+        $cors = new Cors(new Parameters(['auth' => ['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200']]]]]));
+        self::assertTrue($cors->supports(new RouteMatched('user-api-impersonation', 'user.api', 'impersonation')));
     }
 }

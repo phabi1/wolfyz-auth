@@ -54,6 +54,15 @@ return [
         'arguments' => ['@entity.manager', '@auth.otp'],
         'tags' => [['name' => 'command', 'command' => 'user:otp-disable']],
     ],
+    'auth.controller.impersonation' => [
+        'class' => App\Auth\Controller\ImpersonationController::class,
+        'tags' => [['name' => 'controller', 'value' => 'auth.impersonation']],
+    ],
+    // $impersonation in the views: the banner of an impersonated session.
+    'auth.impersonation.banner' => [
+        'class' => App\Auth\Impersonation\ImpersonationBanner::class,
+        'tags' => [['name' => 'view.global', 'value' => 'impersonation']],
+    ],
     'auth.controller.sign' => [
         'class' => App\Auth\Controller\SignController::class,
         'tags' => [['name' => 'controller', 'value' => 'auth.sign']]

@@ -22,6 +22,7 @@ class Cors
         'user.api' => [
             'collection' => ['GET', 'POST'],
             'item' => ['GET', 'PUT', 'PATCH', 'DELETE'],
+            'impersonation' => ['POST'],
         ],
         'user.role-api' => [
             'permissions' => ['GET'],

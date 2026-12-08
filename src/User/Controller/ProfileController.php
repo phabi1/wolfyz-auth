@@ -173,6 +173,9 @@ class ProfileController extends AbstractController
         if (!in_array($request->method, ['GET', 'HEAD', 'POST'], true)) {
             return new Response('', 405, ['Allow' => 'GET, POST']);
         }
+        if ($authenticationService->getIdentity()->isImpersonated()) {
+            return $this->impersonationForbidden();
+        }
         $userId = $authenticationService->getIdentity()->getId();
         $data = ['errors' => [], 'csrf' => $this->csrfToken()->generate()];
         $status = 200;
@@ -225,6 +228,9 @@ class ProfileController extends AbstractController
             return new Response('', 405, ['Allow' => 'GET, POST']);
         }
 
+        if ($authenticationService->getIdentity()->isImpersonated()) {
+            return $this->impersonationForbidden();
+        }
         $userId = $authenticationService->getIdentity()->getId();
         $otp = $this->getService('auth.otp');
         $session = $this->getService('session');
@@ -296,5 +302,19 @@ class ProfileController extends AbstractController
             'Cache-Control' => 'no-store',
             'Referrer-Policy' => 'no-referrer',
         ]);
+    }
+
+    /**
+     * The password and the second factor belong to the user: an administrator
+     * signed in as them cannot change them.
+     */
+    private function impersonationForbidden(): Response
+    {
+        $this->getService('session')->set(
+            self::FLASH,
+            $this->translate('This page is not available while you are signed in as another user.'),
+        );
+
+        return $this->redirectToRoute('user-profile');
     }
 }

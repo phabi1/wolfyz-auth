@@ -31,7 +31,7 @@ class AccessTokenEntityTest extends TestCase
         @unlink(self::$privateKeyPath);
     }
 
-    private function token(?array $permissions, ?string $issuer): array
+    private function token(?array $permissions, ?string $issuer, ?string $impersonator = null): array
     {
         $token = new AccessTokenEntity();
         $token->setIdentifier('token-1');
@@ -44,6 +44,9 @@ class AccessTokenEntityTest extends TestCase
         if ($permissions !== null) {
             $token->setPermissions($permissions);
             $token->setUserClaims(['email' => 'jane@example.com', 'email_verified' => true]);
+        }
+        if ($impersonator !== null) {
+            $token->setImpersonator($impersonator, 'admin@example.com');
         }
         $token->setIssuer($issuer);
         $token->setKeyId($issuer === null ? null : 'key-1');
@@ -78,5 +81,14 @@ class AccessTokenEntityTest extends TestCase
         self::assertArrayNotHasKey('permissions', $claims);
         self::assertArrayNotHasKey('kid', $this->header);
         self::assertArrayNotHasKey('email', $claims);
+        self::assertArrayNotHasKey('impersonator', $claims);
+    }
+
+    public function testNamesTheImpersonatorLikeKeycloak(): void
+    {
+        $claims = $this->token(null, null, 'admin-1');
+
+        self::assertSame('user-1', $claims['sub']);
+        self::assertSame(['id' => 'admin-1', 'username' => 'admin@example.com'], (array) $claims['impersonator']);
     }
 }

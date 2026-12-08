@@ -29,6 +29,8 @@ session-based login page) is hand-written under [`src/`](src).
 | GET/POST | `/auth/password/forgot`               | Request a password reset link         |
 | GET/POST | `/auth/password/reset`                | Set a new password using a reset token |
 | GET    | `/logout`                               | Clears the session (end_session)      |
+| GET    | `/impersonate?ticket=…`                 | Start an impersonation (see below)    |
+| GET    | `/impersonate/stop`                     | Back to the administrator's session   |
 | POST   | `/oidc/token`                           | Token endpoint                        |
 | GET/POST | `/oidc/userinfo`                      | OIDC UserInfo endpoint                |
 
@@ -290,6 +292,7 @@ the required permission. Otherwise the API returns 401 (`invalid_token`) or 403
 | GET | `/api/users/{id}` | `users.manage` | Read |
 | PUT / PATCH | `/api/users/{id}` | `users.manage` | Partial update: only the fields sent are changed |
 | DELETE | `/api/users/{id}` | `users.manage` | Delete (204) and revoke the user's tokens and codes |
+| POST | `/api/users/{id}/impersonation` | `users.impersonate` | Ticket to sign in as the user: `{redirect}` (see Impersonation) |
 | GET | `/api/permissions` | `roles.manage` or `users.manage` | Catalogue of permissions |
 | GET | `/api/roles` | `roles.manage` or `users.manage` | Every role with its permissions and `user_count` |
 | POST | `/api/roles` | `roles.manage` | Create (201); the identifier is derived from `label` unless `id` is given |
@@ -318,6 +321,34 @@ installations.
 ```sh
 php vendor/bin/phpunit --bootstrap vendor/autoload.php --do-not-cache-result tests/User
 ```
+
+### Impersonation
+
+Like Keycloak's *Impersonate*: an administrator with the `users.impersonate`
+permission signs in as another user, e.g. to see what a member sees.
+
+1. The client (club) calls `POST /api/users/{id}/impersonation` with
+   `{"client_id": "club", "redirect_uri": "…"}`. The `redirect_uri` must be a
+   registered redirect URI of the client (422 otherwise). The answer is
+   `{"redirect": "https://auth…/impersonate?ticket=…"}`.
+2. The client clears its own tokens and sends the browser to that URL. The
+   ticket works once, for one minute, and only in a browser signed in as the
+   administrator who asked for it (a guest signs in first). The auth session
+   becomes the user's, the administrator's own sign-in being kept aside; the
+   browser goes on to `redirect_uri`.
+3. The client signs in again (silently, through the SSO session) and gets
+   tokens for the user. The access token and the ID token carry
+   `"impersonator": {"id": "…", "username": "<email>"}`, also after refreshes.
+4. `GET /impersonate/stop?client_id=…&redirect_uri=…` restores the
+   administrator's session, revokes the tokens issued during the
+   impersonation and redirects (registered URIs only, otherwise `/profile`).
+   `/signout` ends both sessions.
+
+Rules: nobody impersonates themselves, nor a user having a permission they do
+not have; no nested impersonation; the permissions are checked again when the
+ticket is used. During an impersonation the account pages show a banner with a
+"stop" link, and the password and two-factor pages are not available. Start and
+stop are recorded in `auth_watchdog_log`.
 
 ## Local setup
 

@@ -114,4 +114,13 @@ return [
     'If you did not, someone may have taken over your account: contact the club right away.' => 'Sinon, quelqu\'un a peut-être pris le contrôle de votre compte : contactez le club sans attendre.',
     'If you did not, someone may have taken over your account: contact the club right away at' => 'Sinon, quelqu\'un a peut-être pris le contrôle de votre compte : contactez le club sans attendre à',
     'If you need help, contact the club at' => 'Si vous avez besoin d\'aide, contactez le club à',
+    'Sign in as another user' => 'Se connecter en tant qu\'un autre utilisateur',
+    'Back to home' => 'Retour à l\'accueil',
+    'This impersonation link is invalid or has expired.' => 'Ce lien d\'impersonation est invalide ou a expiré.',
+    'You are already signed in as another user. Stop that impersonation first.' => 'Vous êtes déjà connecté en tant qu\'un autre utilisateur. Arrêtez d\'abord cette impersonation.',
+    'This impersonation link was created by another administrator.' => 'Ce lien d\'impersonation a été créé par un autre administrateur.',
+    'You cannot sign in as this user.' => 'Vous ne pouvez pas vous connecter en tant que cet utilisateur.',
+    'You are signed in as {user}, by {impersonator}.' => 'Vous êtes connecté en tant que {user}, par {impersonator}.',
+    'Stop the impersonation' => 'Arrêter l\'impersonation',
+    'This page is not available while you are signed in as another user.' => 'Cette page n\'est pas disponible quand vous êtes connecté en tant qu\'un autre utilisateur.',
 ];

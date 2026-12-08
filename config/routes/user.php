@@ -44,6 +44,13 @@ return [
         'controller' => 'user.api',
         'action' => 'item',
     ],
+    'user-api-impersonation' => [
+        'type' => 'segment',
+        'path' => '/api/users/{id}/impersonation',
+        'constraints' => ['id' => '[A-Za-z0-9_-]{1,64}'],
+        'controller' => 'user.api',
+        'action' => 'impersonation',
+    ],
     'user-api-permissions' => [
         'type' => 'literal',
         'path' => '/api/permissions',
