@@ -6,6 +6,7 @@ use App\Core\Db\Db;
 use App\Core\Entity\EntityManager;
 use App\Core\Entity\EntityRepositoryInterface;
 use App\Oidc\Server\Entity\AuthCodeEntity;
+use App\Oidc\Server\ImpersonationContext;
 use App\Oidc\Server\NonceContext;
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
 use League\OAuth2\Server\Repositories\AuthCodeRepositoryInterface;
@@ -32,6 +33,7 @@ class AuthCodeRepository implements AuthCodeRepositoryInterface
                 'id' => $authCodeEntity->getIdentifier(),
                 'client_id' => $authCodeEntity->getClient()->getIdentifier(),
                 'user_id' => $authCodeEntity->getUserIdentifier(),
+                'impersonator_id' => ImpersonationContext::get(),
                 'scopes' => $scopes,
                 'redirect_uri' => $authCodeEntity->getRedirectUri(),
                 'nonce' => NonceContext::get(),
@@ -56,6 +58,7 @@ class AuthCodeRepository implements AuthCodeRepositoryInterface
         // Make the nonce available to AccessTokenRepository::persistNewAccessToken(),
         // which runs immediately afterwards within the same /token request.
         NonceContext::set($row->nonce);
+        ImpersonationContext::set($row->impersonator_id ?? null);
 
         return (bool) $row->revoked;
     }

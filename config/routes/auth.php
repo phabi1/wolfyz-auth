@@ -44,6 +44,18 @@ return [
             'controller' => 'auth.sign',
             'action' => 'signup',
         ],
+    'auth-impersonate' => [
+        'type' => 'literal',
+        'path' => '/impersonate',
+        'controller' => 'auth.impersonation',
+        'action' => 'start',
+    ],
+    'auth-impersonate-stop' => [
+        'type' => 'literal',
+        'path' => '/impersonate/stop',
+        'controller' => 'auth.impersonation',
+        'action' => 'stop',
+    ],
     'auth-signout' =>
         [
             'type' => 'literal',

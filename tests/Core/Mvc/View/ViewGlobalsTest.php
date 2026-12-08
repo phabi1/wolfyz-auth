@@ -29,7 +29,7 @@ final class ViewGlobalsTest extends TestCase
         $view = $this->view(['view' => ['globals' => ['siteColor' => 'red', 'lang' => 'en']]]);
 
         // The parameter wins over the services (here the language's "lang").
-        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'en', 'siteColor' => 'red'], $view->getGlobals());
+        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'en', 'impersonation' => null, 'siteColor' => 'red'], $view->getGlobals());
         // The layout gets them too: the mail layout's <html lang>.
         self::assertStringStartsWith('<html lang="en">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
     }
@@ -38,7 +38,7 @@ final class ViewGlobalsTest extends TestCase
     {
         $view = $this->view([]);
 
-        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'fr'], $view->getGlobals());
+        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'fr', 'impersonation' => null], $view->getGlobals());
         self::assertStringStartsWith('<html lang="fr">', trim($view->render('mails/auth/password/reset.html', ['url' => self::RESET_URL])));
     }
 
@@ -91,7 +91,7 @@ final class ViewGlobalsTest extends TestCase
         $view->setGlobals(['siteColor' => 'blue']);
 
         // The services' globals stay.
-        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'fr', 'siteColor' => 'blue'], $view->getGlobals());
+        self::assertSame(['appName' => 'Wolf Auth', 'lang' => 'fr', 'impersonation' => null, 'siteColor' => 'blue'], $view->getGlobals());
     }
 
     public static function invalidNames(): array

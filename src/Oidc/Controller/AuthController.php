@@ -50,6 +50,7 @@ class AuthController extends ApiController
         $authRequest->setAuthorizationApproved(true);
 
         \App\Oidc\Server\NonceContext::set($psrRequest->getQueryParams()['nonce'] ?? null);
+        \App\Oidc\Server\ImpersonationContext::set($identity->getImpersonatorId());
 
         try {
             $response = $server->completeAuthorizationRequest($authRequest, Psr7::blankResponse());

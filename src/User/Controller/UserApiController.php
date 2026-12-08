@@ -15,10 +15,13 @@ use App\User\Role\Permissions;
  *   GET    /api/users/{id}       read
  *   PUT    /api/users/{id}       partial update (PATCH is an alias)
  *   DELETE /api/users/{id}       delete
+ *   POST   /api/users/{id}/impersonation  ticket to sign in as the user
+ *          ("users.impersonate"; body: client_id, redirect_uri)
  */
 class UserApiController extends AbstractUserApiController
 {
     private const PERMISSION = [Permissions::USERS_MANAGE];
+    private const IMPERSONATE = [Permissions::USERS_IMPERSONATE];
 
     public function collectionAction(Request $request): Response
     {
@@ -51,6 +54,26 @@ class UserApiController extends AbstractUserApiController
             return new JsonResponse($request->method === 'GET'
                 ? $users->get($id)
                 : $users->update($id, $request->body->all(), $actorId));
+        });
+    }
+
+    /**
+     * Returns {"redirect": url}: the client sends the administrator's browser
+     * there to start the impersonation (see ImpersonationService).
+     */
+    public function impersonationAction(Request $request): Response
+    {
+        return $this->handle($request, ['POST' => self::IMPERSONATE], function (string $actorId) use ($request) {
+            $clientId = $request->body->get('client_id');
+            $redirectUri = $request->body->get('redirect_uri');
+            $redirect = $this->getService('user.impersonation')->createTicket(
+                $actorId,
+                (string) $request->attributes->get('id'),
+                is_string($clientId) ? $clientId : '',
+                is_string($redirectUri) ? $redirectUri : '',
+            );
+
+            return new JsonResponse(['redirect' => $redirect]);
         });
     }
 }

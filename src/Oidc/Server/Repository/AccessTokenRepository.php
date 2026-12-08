@@ -5,6 +5,7 @@ namespace App\Oidc\Server\Repository;
 use App\Core\Entity\EntityManager;
 use App\Core\Entity\EntityRepositoryInterface;
 use App\Oidc\Server\Entity\AccessTokenEntity;
+use App\Oidc\Server\ImpersonationContext;
 use App\Oidc\Server\NonceContext;
 use App\Oidc\Jwks;
 use App\Oidc\Server\Entity\UserEntity;
@@ -56,6 +57,10 @@ class AccessTokenRepository implements AccessTokenRepositoryInterface
                 $accessToken->setUserClaims(['email' => $user->email, 'email_verified' => $user->emailVerified]);
             }
         }
+        $impersonatorId = ImpersonationContext::get();
+        if ($userIdentifier !== null && $impersonatorId !== null) {
+            $accessToken->setImpersonator($impersonatorId, $this->impersonatorUsername($impersonatorId));
+        }
         $accessToken->setIssuer($this->issuer);
         if ($this->jwks !== null && $this->publicKeyPath !== null && is_file($this->publicKeyPath)) {
             $accessToken->setKeyId($this->jwks->keyId($this->publicKeyPath));
@@ -63,6 +68,13 @@ class AccessTokenRepository implements AccessTokenRepositoryInterface
         $accessToken->setNonce(NonceContext::get());
 
         return $accessToken;
+    }
+
+    private function impersonatorUsername(string $impersonatorId): ?string
+    {
+        $user = $this->users?->getUserEntityByIdentifier($impersonatorId);
+
+        return $user instanceof UserEntity && $user->email !== '' ? $user->email : null;
     }
 
     /** @param \League\OAuth2\Server\Entities\ScopeEntityInterface[] $scopes */
@@ -85,6 +97,9 @@ class AccessTokenRepository implements AccessTokenRepositoryInterface
             'id' => $accessTokenEntity->getIdentifier(),
             'client_id' => $accessTokenEntity->getClient()->getIdentifier(),
             'user_id' => $accessTokenEntity->getUserIdentifier(),
+            'impersonator_id' => $accessTokenEntity instanceof AccessTokenEntity
+                ? $accessTokenEntity->getImpersonator()['id'] ?? null
+                : null,
             'scopes' => $scopes,
             'expires_at' => $accessTokenEntity->getExpiryDateTime()->getTimestamp(),
         ]);

@@ -31,6 +31,10 @@ return [
         'class' => App\User\Admin\UserAdminService::class,
         'arguments' => ['@entity.manager', '@user.roles', '@auth.email-changed-notifier'],
     ],
+    'user.impersonation' => [
+        'class' => App\User\Impersonation\ImpersonationService::class,
+        'arguments' => ['@entity.manager', '@user.roles', '@oidc.post-logout-redirect', '!base_url'],
+    ],
     'user.api.guard' => [
         'class' => App\User\Api\UserApiGuard::class,
         'arguments' => ['@oidc.access-token-validator', '@user.roles'],
