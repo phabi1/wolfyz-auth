@@ -46,9 +46,7 @@ $this->layout()->extend('auth');
             <label for="disable-password" class="mb-1 block text-sm"><?php echo $this->translate('Password'); ?></label>
             <input type="password" id="disable-password" name="password" required autocomplete="current-password"
                 class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">
-            <label for="disable-code" class="mb-1 block text-sm"><?php echo $this->translate('Code'); ?></label>
-            <input type="text" id="disable-code" name="code" required autocomplete="one-time-code" maxlength="16"
-                class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">
+            <?php echo $this->render('partials/otp-code', ['id' => 'disable-code', 'recovery' => true]); ?>
             <button type="submit"
                 class="w-full cursor-pointer rounded bg-red-600 px-4 py-2.5 text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"><?php echo $this->translate('Disable'); ?></button>
         </form>
@@ -63,9 +61,7 @@ $this->layout()->extend('auth');
         <form method="post" action="<?php echo $this->route('user-profile-otp'); ?>" class="mb-4">
             <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
             <input type="hidden" name="action" value="confirm">
-            <label for="code" class="mb-1 block text-sm"><?php echo $this->translate('Code'); ?></label>
-            <input type="text" id="code" name="code" required autofocus autocomplete="one-time-code" inputmode="numeric" maxlength="7"
-                class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">
+            <?php echo $this->render('partials/otp-code', ['id' => 'code', 'autofocus' => true]); ?>
             <button type="submit" class="w-full cursor-pointer rounded bg-blue-600 px-4 py-2.5 text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><?php echo $this->translate('Enable'); ?></button>
         </form>
         <form method="post" action="<?php echo $this->route('user-profile-otp'); ?>" class="text-center">

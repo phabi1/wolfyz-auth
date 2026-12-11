@@ -26,6 +26,22 @@ class OtpService
 
     private const RECOVERY_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 
+    /**
+     * The code a form posted: a recovery code when one was typed, otherwise
+     * the digits of the app's code, one input each (code[]) or all in one.
+     */
+    public static function submittedCode(mixed $code, mixed $recoveryCode = null): string
+    {
+        if (is_string($recoveryCode) && trim($recoveryCode) !== '') {
+            return $recoveryCode;
+        }
+        if (is_array($code)) {
+            return implode('', array_filter($code, 'is_string'));
+        }
+
+        return is_string($code) ? $code : '';
+    }
+
     private Db $db;
     private string $tokenTable;
     private \Closure $clock;

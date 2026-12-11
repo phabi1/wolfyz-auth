@@ -285,6 +285,44 @@ class OtpTest extends TestCase
         self::assertArrayNotHasKey('otp_pending', $this->sessionData);
     }
 
+    public function testSignInWithOtpTakesOneInputPerDigit(): void
+    {
+        $this->otp()->enable('user-123', self::RFC_SECRET, $this->code());
+        $this->now += Totp::PERIOD;
+        $this->signIn();
+
+        $_SERVER = ['REQUEST_METHOD' => 'GET', 'REQUEST_URI' => '/signin/otp'];
+        $_POST = [];
+        $body = $this->body($this->signController()->otpAction(Request::fromGlobals()));
+        self::assertSame(Totp::DIGITS, substr_count($body, 'name="code[]"'));
+        self::assertStringContainsString('name="recovery_code"', $body);
+
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+        $_POST = ['csrf' => $this->sessionData['csrf_token'], 'code' => str_split($this->code())];
+        $this->signController()->otpAction(Request::fromGlobals());
+        self::assertSame('user-123', $this->authData['user_id']);
+    }
+
+    public function testSignInWithOtpTakesARecoveryCodeOverEmptyDigits(): void
+    {
+        $codes = $this->otp()->enable('user-123', self::RFC_SECRET, $this->code());
+        $this->signIn();
+
+        $_SERVER = ['REQUEST_METHOD' => 'POST', 'REQUEST_URI' => '/signin/otp'];
+        $_POST = ['csrf' => $this->sessionData['csrf_token'], 'code' => ['', '', '', '', '', ''], 'recovery_code' => $codes[0]];
+        $this->signController()->otpAction(Request::fromGlobals());
+        self::assertSame('user-123', $this->authData['user_id'] ?? null);
+    }
+
+    public function testSubmittedCode(): void
+    {
+        self::assertSame('123456', OtpService::submittedCode(['1', '2', '3', '4', '5', '6']));
+        self::assertSame('123456', OtpService::submittedCode('123456', ' '));
+        self::assertSame('abcde-fghjk', OtpService::submittedCode(['1', '2'], 'abcde-fghjk'));
+        self::assertSame('12', OtpService::submittedCode(['1', ['x'], '2']));
+        self::assertSame('', OtpService::submittedCode(null));
+    }
+
     public function testOtpStepWithoutOrWithExpiredPasswordStepGoesBackToSignIn(): void
     {
         $_SERVER = ['REQUEST_METHOD' => 'GET', 'REQUEST_URI' => '/signin/otp'];
@@ -309,8 +347,9 @@ class OtpTest extends TestCase
         $page = $this->profileController()->otpAction(Request::fromGlobals());
         $secret = $this->sessionData['otp_setup_secret'];
         self::assertStringContainsString('<svg', $this->body($page));
+        self::assertSame(Totp::DIGITS, substr_count($this->body($page), 'name="code[]"'));
 
-        $_POST = ['csrf' => $this->sessionData['csrf_token'], 'action' => 'confirm', 'code' => Totp::code($secret, Totp::timeStep($this->now))];
+        $_POST = ['csrf' => $this->sessionData['csrf_token'], 'action' => 'confirm', 'code' => str_split(Totp::code($secret, Totp::timeStep($this->now)))];
         $page = $this->profileController()->otpAction(Request::fromGlobals());
         self::assertSame(200, $this->responseStatus($page));
         self::assertTrue($this->otp()->isEnabled('user-123'));
