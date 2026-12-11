@@ -239,8 +239,7 @@ class ProfileController extends AbstractController
 
         if ($request->method === 'POST') {
             $action = $request->body->get('action');
-            $code = $request->body->get('code');
-            $code = is_string($code) ? $code : '';
+            $code = \App\Auth\Otp\OtpService::submittedCode($request->body->get('code'), $request->body->get('recovery_code'));
             $password = $request->body->get('password');
             $password = is_string($password) ? $password : '';
             $enabled = $otp->isEnabled($userId);

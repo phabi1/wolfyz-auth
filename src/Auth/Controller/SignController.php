@@ -75,8 +75,7 @@ class SignController extends AbstractController
         $data = ['error' => '', 'csrf' => $this->csrfToken()->generate()];
         if ($request->method === 'POST') {
             $csrf = (string) ($request->body->get('csrf') ?? '');
-            $code = $request->body->get('code');
-            $code = is_string($code) ? $code : '';
+            $code = \App\Auth\Otp\OtpService::submittedCode($request->body->get('code'), $request->body->get('recovery_code'));
             /** @var \App\Auth\Otp\OtpService $otp */
             $otp = $this->getService('auth.otp');
             $userId = $pending['user_id'];

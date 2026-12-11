@@ -3,4 +3,5 @@
 @source "../../views/auth";
 @source "../../views/layouts";
 @source "../../views/user";
+@source "../../views/partials";
 @source "../js";

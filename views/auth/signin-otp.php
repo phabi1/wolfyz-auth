@@ -10,9 +10,7 @@
     <?php endif; ?>
     <p class="mb-4 text-sm text-gray-700"><?php echo $this->translate('Enter the code shown by your authenticator app, or one of your recovery codes.'); ?></p>
     <input type="hidden" name="csrf" value="<?php echo $this->escape($csrf); ?>">
-    <label for="code" class="mb-1 block text-sm"><?php echo $this->translate('Code'); ?></label>
-    <input type="text" id="code" name="code" required autofocus autocomplete="one-time-code" inputmode="text" maxlength="16"
-        class="mb-4 w-full rounded border border-gray-300 p-2 focus:border-blue-600 focus:outline-2 focus:outline-blue-600">
+    <?php echo $this->render('partials/otp-code', ['id' => 'code', 'autofocus' => true, 'recovery' => true]); ?>
     <button type="submit"
         class="w-full cursor-pointer rounded bg-blue-600 px-4 py-2.5 text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><?php echo $this->translate('Verify'); ?></button>
     <p class="mt-4 text-center text-sm"><a href="<?php echo $this->route('auth-signin'); ?>"
