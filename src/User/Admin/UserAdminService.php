@@ -75,6 +75,42 @@ class UserAdminService
         ];
     }
 
+    /**
+     * Users holding a permission, sorted by name: only what identifies them
+     * (e.g. the coaches to assign to a lesson, read by the campaign managers)
+     *
+     * @return array<array{id: string, name: ?string, firstname: ?string, lastname: ?string, email: ?string}>
+     */
+    public function withPermission(string $permission): array
+    {
+        $ids = $this->roles->userIdsWithPermission($permission);
+        if ($ids === []) {
+            return [];
+        }
+        $rows = $this->db->rows(
+            'SELECT id, name, firstname, lastname, email FROM auth_user WHERE '
+            . $this->db->expr()->in('id', array_values($ids))->build()
+        );
+        $users = array_map(fn ($row) => [
+            'id' => (string) $row->id,
+            'name' => $row->name,
+            'firstname' => $row->firstname,
+            'lastname' => $row->lastname,
+            'email' => $row->email,
+        ], $rows);
+        usort($users, fn ($a, $b) => strcasecmp(self::sortName($a), self::sortName($b)) ?: strcmp($a['id'], $b['id']));
+
+        return $users;
+    }
+
+    /** @param array{name: ?string, firstname: ?string, lastname: ?string, email: ?string} $user */
+    private static function sortName(array $user): string
+    {
+        $name = trim(($user['lastname'] ?? '') . ' ' . ($user['firstname'] ?? ''));
+
+        return $name !== '' ? $name : (string) ($user['name'] ?: $user['email']);
+    }
+
     public function get(string $id): array
     {
         return $this->serializeWithRoles($this->load($id));

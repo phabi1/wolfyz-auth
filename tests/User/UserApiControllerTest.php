@@ -196,6 +196,31 @@ class UserApiControllerTest extends TestCase
         self::assertSame(405, $this->httpStatus($controller->impersonationAction($this->request('GET', '/api/users/u1/impersonation', [], 'u1'))));
     }
 
+    public function testListsTheCoachesForTheCampaignManagers(): void
+    {
+        $service = $this->createMock(UserAdminService::class);
+        $service->expects(self::once())->method('withPermission')->with('membership.attendance.edit')
+            ->willReturn([['id' => 'u1', 'name' => 'Jane Doe', 'firstname' => 'Jane', 'lastname' => 'Doe', 'email' => 'jane@example.com']]);
+        $guard = $this->createMock(UserApiGuard::class);
+        $guard->expects(self::once())->method('authorize')
+            ->with(self::anything(), ['membership.campaign.edit', 'users.manage'])->willReturn('manager-id');
+        $controller = new UserApiController();
+        $controller->setContainer(new Container([
+            'user.admin' => ['factory' => fn () => $service],
+            'user.api.guard' => ['factory' => fn () => $guard],
+        ]));
+
+        $response = $controller->coachesAction($this->request('GET', '/api/coaches'));
+
+        self::assertSame(200, $this->httpStatus($response));
+        self::assertSame(1, $this->body($response)['total']);
+        self::assertSame('u1', $this->body($response)['items'][0]['id']);
+        self::assertSame(405, $this->httpStatus($controller->coachesAction($this->request('POST', '/api/coaches'))));
+
+        $cors = new Cors(new Parameters(['auth' => ['oidc' => ['cors' => ['allowed_origins' => ['http://localhost:4200']]]]]));
+        self::assertTrue($cors->supports(new RouteMatched('user-api-coaches', 'user.api', 'coaches')));
+    }
+
     public function testImpersonationRouteAndCors(): void
     {
         $routes = require dirname(__DIR__, 2) . '/config/routes/user.php';
