@@ -17,11 +17,15 @@ use App\User\Role\Permissions;
  *   DELETE /api/users/{id}       delete
  *   POST   /api/users/{id}/impersonation  ticket to sign in as the user
  *          ("users.impersonate"; body: client_id, redirect_uri)
+ *   GET    /api/coaches          users who can take the attendance of the
+ *          lessons, to assign them to lessons ("membership.campaign.edit"
+ *          or "users.manage"): id, names and email only
  */
 class UserApiController extends AbstractUserApiController
 {
     private const PERMISSION = [Permissions::USERS_MANAGE];
     private const IMPERSONATE = [Permissions::USERS_IMPERSONATE];
+    private const COACHES = ['membership.campaign.edit', Permissions::USERS_MANAGE];
 
     public function collectionAction(Request $request): Response
     {
@@ -34,6 +38,15 @@ class UserApiController extends AbstractUserApiController
             }
 
             return new JsonResponse($users->create($request->body->all(), $actorId), 201);
+        });
+    }
+
+    public function coachesAction(Request $request): Response
+    {
+        return $this->handle($request, ['GET' => self::COACHES], function () {
+            $items = $this->getService('user.admin')->withPermission('membership.attendance.edit');
+
+            return new JsonResponse(['items' => $items, 'total' => count($items)]);
         });
     }
 

@@ -117,6 +117,27 @@ class RoleService
         return array_values(array_intersect(Permissions::ids(), array_map(fn ($row) => $row->permission, $rows)));
     }
 
+    /**
+     * Users holding a permission through one of their roles (the admin role
+     * holds every permission)
+     *
+     * @return string[] user ids
+     */
+    public function userIdsWithPermission(string $permission): array
+    {
+        if (!Permissions::exists($permission)) {
+            return [];
+        }
+        $rows = $this->db->rows(
+            'SELECT DISTINCT ur.user_id FROM auth_user_role ur'
+            . ' WHERE ur.role_id = ' . $this->db->escape(self::ADMIN)
+            . ' OR ur.role_id IN (SELECT rp.role_id FROM auth_role_permission rp'
+            . ' WHERE rp.permission = ' . $this->db->escape($permission) . ')'
+        );
+
+        return array_map(fn ($row) => (string) $row->user_id, $rows);
+    }
+
     /** @return string[] */
     public function userPermissions(string $userId): array
     {

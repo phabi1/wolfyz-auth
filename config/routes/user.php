@@ -37,6 +37,12 @@ return [
         'controller' => 'user.api',
         'action' => 'collection',
     ],
+    'user-api-coaches' => [
+        'type' => 'literal',
+        'path' => '/api/coaches',
+        'controller' => 'user.api',
+        'action' => 'coaches',
+    ],
     'user-api-item' => [
         'type' => 'segment',
         'path' => '/api/users/{id}',

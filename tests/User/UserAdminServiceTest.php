@@ -9,6 +9,7 @@ use App\User\Exception\UserNotFoundException;
 use App\User\Exception\UserOperationForbiddenException;
 use App\User\Exception\UserValidationException;
 use App\User\Password\PasswordEncoder;
+use App\User\Role\Permissions;
 use App\User\Role\RoleService;
 
 class UserAdminServiceTest extends UserTestCase
@@ -92,6 +93,27 @@ class UserAdminServiceTest extends UserTestCase
         $all = $this->service->list(['sort' => 'firstname|desc', 'size' => 500]);
         self::assertSame(100, $all['size']);
         self::assertSame(['Carl', 'Bob', 'Alice'], array_column($all['items'], 'firstname'));
+    }
+
+    public function testListsTheUsersHoldingAPermissionByName(): void
+    {
+        $coach = $this->roles->create(['label' => 'Coach', 'permissions' => ['membership.attendance.edit']], Permissions::ids());
+        $viewer = $this->roles->create(['label' => 'Viewer', 'permissions' => ['membership.attendance.view']], Permissions::ids());
+        $zed = $this->create(['email' => 'z@example.com', 'firstname' => 'Alice', 'lastname' => 'Zed']);
+        $young = $this->create(['email' => 'y@example.com', 'firstname' => 'Bob', 'lastname' => 'Young']);
+        $admin = $this->create(['email' => 'admin@example.com', 'firstname' => 'Carl', 'lastname' => 'Admin']);
+        $other = $this->create(['email' => 'o@example.com', 'firstname' => 'Dan', 'lastname' => 'Other']);
+        $this->create(['email' => 'none@example.com', 'firstname' => 'Eve', 'lastname' => 'None']);
+        $this->roles->setUserRoles($zed['id'], [$coach['id']]);
+        $this->roles->setUserRoles($young['id'], [$coach['id'], $viewer['id']]);
+        $this->roles->setUserRoles($admin['id'], ['admin']);
+        $this->roles->setUserRoles($other['id'], [$viewer['id']]);
+
+        $coaches = $this->service->withPermission('membership.attendance.edit');
+
+        self::assertSame(['Admin', 'Young', 'Zed'], array_column($coaches, 'lastname'));
+        self::assertSame(['id', 'name', 'firstname', 'lastname', 'email'], array_keys($coaches[0]));
+        self::assertSame([], $this->service->withPermission('not.a.permission'));
     }
 
     public function testRejectsUnknownSortField(): void
