@@ -136,6 +136,39 @@ class UserAdminServiceTest extends UserTestCase
         self::assertTrue((new PasswordEncoder())->verify('new-password', $hash));
     }
 
+    public function testTemporaryPassword(): void
+    {
+        $user = $this->create(['password_temporary' => true]);
+        self::assertTrue($user['password_temporary']);
+
+        // A new password without the flag is definitive.
+        self::assertFalse($this->service->update($user['id'], ['password' => 'new-password'])['password_temporary']);
+        self::assertTrue($this->service->update($user['id'], ['password' => 'other-password', 'password_temporary' => true])['password_temporary']);
+        // The flag alone keeps the password.
+        self::assertFalse($this->service->update($user['id'], ['password_temporary' => false])['password_temporary']);
+        self::assertTrue($this->service->update($user['id'], ['password_temporary' => 'true'])['password_temporary']);
+        $hash = $this->db->value('SELECT password_hash FROM auth_user');
+        self::assertTrue((new PasswordEncoder())->verify('other-password', $hash));
+        // Other changes keep it.
+        self::assertTrue($this->service->update($user['id'], ['lastname' => 'Smith'])['password_temporary']);
+        self::assertTrue($this->service->get($user['id'])['password_temporary']);
+
+        self::assertFalse($this->create(['email' => 'john@example.com'])['password_temporary']);
+    }
+
+    public function testATemporaryPasswordNeedsAPassword(): void
+    {
+        foreach ([['password' => null, 'password_temporary' => true], ['password_temporary' => 'maybe']] as $overrides) {
+            try {
+                $this->create($overrides);
+                self::fail('The creation must fail.');
+            } catch (UserValidationException $exception) {
+                self::assertArrayHasKey('password_temporary', $exception->getErrors());
+            }
+        }
+        self::assertSame(0, (int) $this->db->value('SELECT COUNT(*) FROM auth_user'));
+    }
+
     public function testUpdateRejectsEmailOfAnotherUser(): void
     {
         $this->create(['email' => 'other@example.com']);

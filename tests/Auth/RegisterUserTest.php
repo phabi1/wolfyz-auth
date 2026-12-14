@@ -34,7 +34,7 @@ class RegisterUserTest extends TestCase
             }
         };
         $handler->execute('CREATE TABLE auth_user (
-            id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, password_hash TEXT,
+            id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, password_hash TEXT, password_temporary INTEGER NOT NULL DEFAULT 0,
             email_verified INTEGER DEFAULT 0, firstname TEXT, lastname TEXT
         )');
         $handler->execute('CREATE TABLE auth_user_token (

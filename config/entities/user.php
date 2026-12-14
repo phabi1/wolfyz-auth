@@ -10,6 +10,7 @@ return [
             'id' => ['type' => Field::TYPE_STRING],
             'name' => ['type' => Field::TYPE_STRING],
             'password_hash' => ['type' => Field::TYPE_STRING],
+            'password_temporary' => ['type' => Field::TYPE_BOOLEAN],
             'email' => ['type' => Field::TYPE_STRING],
             'email_verified' => ['type' => Field::TYPE_BOOLEAN],
             'firstname' => ['type' => Field::TYPE_STRING],

@@ -4,6 +4,7 @@ namespace App\Auth\Controller;
 
 use App\Auth\Exception\EmailAlreadyExistsException;
 use App\Auth\Exception\InvalidRegistrationException;
+use App\Auth\Password\PasswordResetService;
 use App\Core\Http\Request;
 use App\Core\Http\Response;
 use App\Core\Http\RedirectResponse;
@@ -14,6 +15,10 @@ class SignController extends AbstractController
     private const OTP_PENDING = 'otp_pending';
     /** Time allowed to type the OTP code once the password is checked. */
     private const OTP_PENDING_TTL = 300;
+    /** Signed-in user still to replace their temporary password. */
+    private const PASSWORD_CHANGE_PENDING = 'password_change_pending';
+    /** Time allowed to choose the new password once the temporary one is checked. */
+    private const PASSWORD_CHANGE_PENDING_TTL = 900;
 
     public function signinAction(Request $request): Response
     {
@@ -47,9 +52,8 @@ class SignController extends AbstractController
 
                     return $this->redirectToRoute('auth-signin-otp');
                 }
-                $authenticationService->login($res->user->id);
 
-                return new RedirectResponse($this->redirectTarget());
+                return $this->completeSignin($res->user->id);
             }
 
             $data['error'] = $this->translate('Invalid email or password.');
@@ -86,9 +90,8 @@ class SignController extends AbstractController
                 $data['error'] = $this->translate('Too many invalid codes. Please try again in a few minutes.');
             } elseif ($otp->verify($userId, $code)) {
                 $session->remove(self::OTP_PENDING);
-                $this->getService('auth.authentication')->login($userId, 'local', ['mfa' => 'otp']);
 
-                return new RedirectResponse($this->redirectTarget());
+                return $this->completeSignin($userId, ['mfa' => 'otp']);
             } else {
                 // The failed attempt may just have locked the code.
                 $data['error'] = $otp->isLocked($userId)
@@ -98,6 +101,66 @@ class SignController extends AbstractController
         }
 
         return new Response($this->getService('view')->render('auth/signin-otp', $data), 200, [
+            'Cache-Control' => 'no-store',
+        ]);
+    }
+
+    /**
+     * The user signed in with a temporary password: they choose their own
+     * before getting in. The temporary password stops working.
+     */
+    public function passwordAction(Request $request): Response
+    {
+        if ($this->checkIsAlreadyLoggedIn()) {
+            return new RedirectResponse($this->redirectTarget());
+        }
+        if (!in_array($request->method, ['GET', 'HEAD', 'POST'], true)) {
+            return new Response('', 405, ['Allow' => 'GET, POST']);
+        }
+
+        $session = $this->getService('session');
+        $pending = $session->get(self::PASSWORD_CHANGE_PENDING);
+        $users = $this->getService('entity.manager')->getRepository('user');
+        $user = is_array($pending) && ($pending['expires_at'] ?? 0) >= time()
+            ? $users->findById((string) ($pending['user_id'] ?? '')) : null;
+        if ($user === null || empty($user->password_temporary)) {
+            $session->remove(self::PASSWORD_CHANGE_PENDING);
+
+            return $this->redirectToRoute('auth-signin');
+        }
+
+        $data = ['errors' => [], 'csrf' => $this->csrfToken()->generate()];
+        $status = 200;
+        if ($request->method === 'POST') {
+            $fields = [];
+            foreach (['password', 'password_confirmation'] as $field) {
+                $value = $request->body->get($field);
+                $fields[$field] = is_string($value) ? $value : '';
+            }
+            $status = 400;
+            if (!$this->csrfToken()->validate((string) ($request->body->get('csrf') ?? ''))) {
+                $status = 403;
+                $data['errors']['form'] = $this->translate('Your session has expired. Please try again.');
+            } elseif (strlen($fields['password']) < 8 || strlen($fields['password']) > 72) {
+                // bcrypt ignores everything after 72 bytes.
+                $data['errors']['password'] = $this->translate('Password must contain between 8 and 72 bytes.');
+            } elseif ($fields['password'] !== $fields['password_confirmation']) {
+                $data['errors']['password_confirmation'] = $this->translate('The passwords do not match.');
+            } elseif ($this->getService('auth.authentication')->verifyPassword($user->id, $fields['password'])) {
+                $data['errors']['password'] = $this->translate('Choose a password different from the temporary one.');
+            } else {
+                // The repository hashes password_hash.
+                $users->update($user->id, ['password_hash' => $fields['password'], 'password_temporary' => false]);
+                $this->getService('user.token')->revokeUserTokens($user->id, PasswordResetService::SUBJECT);
+                $session->remove(self::PASSWORD_CHANGE_PENDING);
+                $loginData = is_array($pending['login_data'] ?? null) ? $pending['login_data'] : [];
+                $this->getService('auth.authentication')->login($user->id, 'local', $loginData);
+
+                return new RedirectResponse($this->redirectTarget());
+            }
+        }
+
+        return new Response($this->getService('view')->render('auth/signin-password', $data), $status, [
             'Cache-Control' => 'no-store',
         ]);
     }
@@ -161,6 +224,29 @@ class SignController extends AbstractController
         );
 
         return new RedirectResponse($redirect ?? '/signin');
+    }
+
+    /**
+     * Every factor is checked: signs the user in, unless their password is
+     * temporary and must be replaced first.
+     *
+     * @param array<string, mixed> $loginData
+     */
+    private function completeSignin(string $userId, array $loginData = []): Response
+    {
+        $user = $this->getService('entity.manager')->getRepository('user')->findById($userId);
+        if ($user !== null && !empty($user->password_temporary)) {
+            $this->getService('session')->set(self::PASSWORD_CHANGE_PENDING, [
+                'user_id' => $userId,
+                'login_data' => $loginData,
+                'expires_at' => time() + self::PASSWORD_CHANGE_PENDING_TTL,
+            ]);
+
+            return $this->redirectToRoute('auth-signin-password');
+        }
+        $this->getService('auth.authentication')->login($userId, 'local', $loginData);
+
+        return new RedirectResponse($this->redirectTarget());
     }
 
     private function stringParam(mixed $value): ?string
