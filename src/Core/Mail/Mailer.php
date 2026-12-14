@@ -40,6 +40,50 @@ class Mailer
         return $this->send($to, $subject, $html, $text, $options);
     }
 
+    /**
+     * Sends a plain test message, without templates, to check the SMTP
+     * settings. $debug receives the SMTP conversation (client and server
+     * lines) when given.
+     *
+     * @param callable(string): void|null $debug
+     */
+    public function sendTest(string $to, string $subject, string $text, ?callable $debug = null): bool
+    {
+        if (!$this->isConfigured()) {
+            throw new \PHPMailer\PHPMailer\Exception('Mail sender or SMTP server is not configured.');
+        }
+        $message = $this->createMessage($to, $subject, '', $text);
+        $message->isHTML(false);
+        $message->Body = $text;
+        $message->AltBody = '';
+        if ($debug !== null) {
+            $message->SMTPDebug = SMTP::DEBUG_SERVER;
+            $message->Debugoutput = static function (string $line) use ($debug): void {
+                $debug(rtrim($line, "\r\n"));
+            };
+        }
+
+        return $message->send();
+    }
+
+    /**
+     * The settings in use, the password hidden: for diagnostics.
+     *
+     * @return array<string, string|int|bool>
+     */
+    public function describe(): array
+    {
+        return [
+            'from' => (string) ($this->from['email'] ?? ''),
+            'from_name' => (string) ($this->from['name'] ?? ''),
+            'host' => (string) ($this->smtp['host'] ?? ''),
+            'port' => (int) ($this->smtp['port'] ?? 0),
+            'encryption' => (string) ($this->smtp['encryption'] ?? ''),
+            'username' => (string) ($this->smtp['username'] ?? ''),
+            'password' => !empty($this->smtp['password']),
+        ];
+    }
+
     public function isConfigured(): bool
     {
         return is_array($this->from) && is_array($this->smtp)

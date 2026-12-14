@@ -123,6 +123,11 @@ return [
         'class' => \App\Core\Mail\Mailer::class,
         'arguments' => ['@view', '@parameters', '@language']
     ],
+    'mail.command.test' => [
+        'class' => \App\Core\Mail\Command\MailTestCommand::class,
+        'arguments' => ['@mailer'],
+        'tags' => [['name' => 'command', 'command' => 'mail:test']],
+    ],
     'helper.string' => [
         'class' => \App\Core\Helper\StringHelper::class,
     ],
