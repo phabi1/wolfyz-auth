@@ -126,4 +126,9 @@ return [
     'You are signed in as {user}, by {impersonator}.' => 'Vous êtes connecté en tant que {user}, par {impersonator}.',
     'Stop the impersonation' => 'Arrêter l\'impersonation',
     'This page is not available while you are signed in as another user.' => 'Cette page n\'est pas disponible quand vous êtes connecté en tant qu\'un autre utilisateur.',
+    'Choose your password' => 'Choisissez votre mot de passe',
+    'Your password is temporary. Choose a new password to continue.' => 'Votre mot de passe est temporaire. Choisissez un nouveau mot de passe pour continuer.',
+    'Continue' => 'Continuer',
+    'Choose a password different from the temporary one.' => 'Choisissez un mot de passe différent du mot de passe temporaire.',
+    'A temporary password requires a password.' => 'Un mot de passe temporaire nécessite un mot de passe.',
 ];

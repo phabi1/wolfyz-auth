@@ -94,7 +94,7 @@ final class AppNameTest extends TestCase
             self::assertStringContainsString("font-semibold\">$title</h1>", $html);
             self::assertSame(3, substr_count($html, 'Club Auth'), $title);
         }
-        $pages = ['auth/home', 'auth/signin', 'auth/signup', 'auth/password-forgot', 'auth/password-reset', 'auth/signin-otp', 'auth/email-verified',
+        $pages = ['auth/home', 'auth/signin', 'auth/signup', 'auth/password-forgot', 'auth/password-reset', 'auth/signin-otp', 'auth/signin-password', 'auth/email-verified',
             'user/profile/index', 'user/profile/edit', 'user/profile/password', 'user/profile/otp'];
         foreach ($pages as $page) {
             $source = file_get_contents(APP_DIR . "/views/$page.php");

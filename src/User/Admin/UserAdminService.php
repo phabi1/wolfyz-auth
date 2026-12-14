@@ -25,6 +25,10 @@ use App\User\Role\RoleService;
  * To prevent privilege escalation, an actor may only modify or delete users
  * whose permissions are all among the actor's own permissions, may only grant
  * or revoke roles within those permissions, and cannot change their own roles.
+ *
+ * "password_temporary": the user must replace the password at their next
+ * sign-in. Setting a password without it makes the password definitive;
+ * setting it alone forces the change of the current password.
  */
 class UserAdminService
 {
@@ -127,6 +131,9 @@ class UserAdminService
 
         $password = $values['password'] ?? null;
         unset($values['password']);
+        if (!empty($values['password_temporary']) && $password === null) {
+            throw new UserValidationException(['password_temporary' => 'A temporary password requires a password.']);
+        }
 
         try {
             $this->users->beginTransaction();
@@ -137,6 +144,7 @@ class UserAdminService
                 'id' => bin2hex(random_bytes(16)),
                 'password_hash' => $password ?? bin2hex(random_bytes(32)),
                 'email_verified' => $values['email_verified'] ?? false,
+                'password_temporary' => $values['password_temporary'] ?? false,
             ]));
             $this->userProviders->insert([
                 'user_id' => $user->id,
@@ -183,6 +191,8 @@ class UserAdminService
         if (array_key_exists('password', $values)) {
             $values['password_hash'] = $values['password'];
             unset($values['password']);
+            // A new password without the flag is definitive.
+            $values['password_temporary'] ??= false;
         }
         if ($values === [] && $roleIds === null) {
             return $this->serializeWithRoles($current);
@@ -358,7 +368,7 @@ class UserAdminService
             }
         }
 
-        foreach (['email_verified'] as $field) {
+        foreach (['email_verified', 'password_temporary'] as $field) {
             if (!array_key_exists($field, $data)) {
                 continue;
             }
@@ -419,6 +429,7 @@ class UserAdminService
             'id' => $user->id,
             'email' => $user->email,
             'email_verified' => (bool) $user->email_verified,
+            'password_temporary' => (bool) ($user->password_temporary ?? false),
             'name' => $user->name,
             'firstname' => $user->firstname,
             'lastname' => $user->lastname,

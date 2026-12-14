@@ -82,7 +82,7 @@ class PasswordResetService
                 $this->userRepository->rollback();
                 return false;
             }
-            $this->userRepository->update($userId, ['password_hash' => $password]);
+            $this->userRepository->update($userId, ['password_hash' => $password, 'password_temporary' => false]);
             $this->tokens->revokeUserTokens($userId, self::SUBJECT);
             $this->userRepository->commit();
         } catch (\Throwable $exception) {

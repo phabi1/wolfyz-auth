@@ -37,6 +37,12 @@ return [
         'controller' => 'auth.sign',
         'action' => 'otp',
     ],
+    'auth-signin-password' => [
+        'type' => 'literal',
+        'path' => '/signin/password',
+        'controller' => 'auth.sign',
+        'action' => 'password',
+    ],
     'auth-signup' =>
         [
             'type' => 'literal',

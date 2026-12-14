@@ -200,7 +200,7 @@ class ProfileController extends AbstractController
             } else {
                 // The repository hashes password_hash.
                 $user = $this->getService('entity.manager')->getRepository('user')
-                    ->update($userId, ['password_hash' => $fields['password']]);
+                    ->update($userId, ['password_hash' => $fields['password'], 'password_temporary' => false]);
                 $this->getService('user.token')->revokeUserTokens($userId, PasswordResetService::SUBJECT);
                 $this->getService('auth.password-changed-notifier')->notify($user->email);
                 $this->getService('session')->set(self::FLASH, $this->translate('Your password has been changed.'));
