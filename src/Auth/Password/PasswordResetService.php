@@ -103,9 +103,11 @@ class PasswordResetService
                 'contactEmail' => $this->contact?->email(),
             ], $this->contact?->replyToOptions() ?? []);
         } catch (MailException $exception) {
+            error_log(sprintf('Password reset email not sent: %s', $exception->getMessage()));
             throw new PasswordResetMailException('Password reset email could not be sent.', 0, $exception);
         }
         if (!$sent) {
+            error_log('Password reset email not sent.');
             throw new PasswordResetMailException('Password reset email could not be sent.');
         }
     }
